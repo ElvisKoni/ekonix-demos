@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra Alba — Produkte nga fshati shqiptar</title>
+<meta name="description" content="Terra Alba — vaj ulliri, mjaltë mali, çaj mali, raki dhe reçele direkt nga fermerët shqiptarë. Pagesë në dorëzim, dërgesë në 24–48 orë.">
+<meta name="theme-color" content="#1f2a1b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,100;0,9..144,600,100;1,9..144,400,100;1,9..144,600,100&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   TERRA ALBA — demo nga EKONIX
+========================================================= */
+:root {
+    --paper: #f7f3ea;
+    --cream: #efe8d8;
+    --field: #e7e4d2;
+    --forest: #1f2a1b;
+    --forest-2: #2c3b26;
+    --olive: #5e6e2a;
+    --honey: #d39a3c;
+    --honey-2: #e6b25c;
+    --plum: #6a2c3e;
+    --ink: #1c2219;
+    --muted: #64695a;
+    --line: rgba(31, 42, 27, .14);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Karla", system-ui, sans-serif;
+    --wrap: min(1280px, calc(100% - 48px));
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; overflow-x: clip; }
+body.locked { overflow: hidden; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: var(--wrap); margin: 0 auto; }
+:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; line-height: 1.04; letter-spacing: -.025em; font-variation-settings: "SOFT" 100; }
+h2 { font-size: clamp(36px, 4.8vw, 64px); }
+h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--olive); }
+.kicker { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--olive); }
+.kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.lead { font-size: 19px; color: var(--muted); max-width: 48ch; margin: 20px 0 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; transition: background .25s ease, transform .2s ease, box-shadow .25s ease; }
+.btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(4px); }
+.btn:active { transform: scale(.97); }
+.btn-forest { background: var(--forest); color: #fff; }
+.btn-forest:hover { background: var(--forest-2); box-shadow: 0 12px 28px rgba(31, 42, 27, .25); }
+.btn-honey { background: var(--honey); color: var(--ink); }
+.btn-honey:hover { background: var(--honey-2); box-shadow: 0 12px 28px rgba(211, 154, 60, .35); }
+.btn-ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--forest); color: var(--forest); }
+.btn-ghost:hover { background: var(--forest); color: #fff; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Foto (ilustrimi mbetet poshtë si rezervë) ---------- */
+.ph { position: absolute; inset: 0; overflow: hidden; }
+.ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph img, .ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph img.missing { display: none; }
+.ph video { opacity: 0; transition: opacity 1.2s ease; }
+.ph video.ready { opacity: 1; }
+
+/* ---------- Shfaqja gjatë scroll ---------- */
+.rv { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.wipe { position: relative; overflow: hidden; }
+.wipe::after { content: ""; position: absolute; inset: 0; z-index: 4; background: var(--cream); transform-origin: top; transition: transform 1.2s var(--ease); transition-delay: var(--d, 0s); pointer-events: none; }
+.wipe.in::after { transform: scaleY(0); }
+
+/* ---------- Shiriti lart ---------- */
+.announce { background: var(--forest); color: #e9edd9; font-size: 14px; padding: 10px 0; overflow: hidden; }
+.announce-track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.announce span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; }
+.announce span::after { content: "✦"; color: var(--honey); font-size: 11px; }
+.announce b { color: var(--honey-2); font-weight: 700; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Header ---------- */
+.header { position: sticky; top: 0; z-index: 40; background: rgba(247, 243, 234, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { width: var(--wrap); margin: 0 auto; height: 76px; display: flex; align-items: center; gap: 28px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--forest); margin-right: auto; }
+.logo svg { width: 34px; height: 34px; flex: none; }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-text b { font-family: var(--serif); font-weight: 600; font-size: 25px; letter-spacing: -.02em; font-variation-settings: "SOFT" 100; }
+.logo-text b i { font-weight: 400; }
+.logo-text small { margin-top: 4px; font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+.nav { display: flex; gap: 28px; font-weight: 500; font-size: 15px; }
+.nav a { position: relative; text-decoration: none; padding: 4px 0; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--honey); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.nav a:hover::after { transform: scaleX(1); }
+.cart-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--forest); color: #fff; font-weight: 700; cursor: pointer; transition: background .2s ease; }
+.cart-btn:hover { background: var(--forest-2); }
+.cart-btn svg { width: 20px; height: 20px; }
+.cart-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--honey); color: var(--ink); font-size: 13px; display: grid; place-items: center; }
+.cart-btn.bump { animation: bump .45s var(--ease); }
+@keyframes bump { 40% { transform: scale(1.12); } }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(860px, calc(100svh - 116px)); }
+.hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 64px 64px 64px max(24px, calc((100vw - 1280px) / 2)); }
+.hero h1 { font-size: clamp(48px, 6vw, 96px); color: var(--forest); }
+.hero .lead { font-size: 20px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--line); }
+.hero-stats b { display: block; font-family: var(--serif); font-size: 38px; font-weight: 600; line-height: 1; color: var(--forest); }
+.hero-stats span { font-size: 14px; color: var(--muted); }
+.intro { opacity: 0; transform: translateY(36px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
+.go .intro { opacity: 1; transform: none; }
+.hero-media { position: relative; border-top-left-radius: 220px; overflow: hidden; background: var(--cream); }
+.hero-media .ph { transform: scale(1.08); transition: transform 2.4s var(--ease); }
+.go .hero-media .ph { transform: none; }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(31, 42, 27, .35)); pointer-events: none; }
+.hero-card { position: absolute; z-index: 3; left: 32px; bottom: 32px; width: min(340px, calc(100% - 64px)); display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px; border-radius: 22px; background: rgba(247, 243, 234, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 50px -16px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease) 1s, transform 1.1s var(--ease) 1s; }
+.go .hero-card { opacity: 1; transform: none; }
+.hero-card .thumb { position: relative; width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--field); }
+.hero-card small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--olive); }
+.hero-card b { display: block; font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.15; margin: 3px 0; }
+.hero-card span { font-weight: 700; font-size: 15px; }
+.hero-card button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--forest); color: #fff; font-size: 22px; cursor: pointer; transition: background .2s ease, transform .3s var(--ease); }
+.hero-card button:hover { background: var(--olive); transform: rotate(90deg); }
+
+/* ---------- Avantazhet ---------- */
+.perks { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--cream); }
+.perks ul { list-style: none; margin: 0 auto; padding: 26px 0; width: var(--wrap); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.perks li { display: flex; gap: 16px; align-items: center; font-size: 15px; color: var(--muted); }
+.perks svg { width: 36px; height: 36px; flex: none; color: var(--olive); }
+.perks b { display: block; font-size: 16px; color: var(--ink); }
+
+/* ---------- Kategoritë ---------- */
+.catwalk { padding: 110px 0 20px; }
+.cat-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+.cat-tile { border: 0; background: none; padding: 0; text-align: center; cursor: pointer; }
+.cat-tile .circle { position: relative; display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--field); margin-bottom: 14px; box-shadow: 0 0 0 0 var(--honey); transition: box-shadow .35s var(--ease); }
+.cat-tile .circle img { transition: transform 1s var(--ease); }
+.cat-tile:hover .circle img { transform: scale(1.1); }
+.cat-tile[aria-pressed="true"] .circle { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--honey); }
+.cat-tile b { font-family: var(--serif); font-size: 19px; font-weight: 600; }
+.cat-tile span { display: block; font-size: 13px; color: var(--muted); }
+
+/* ---------- Dyqani ---------- */
+.shop { padding: 80px 0 120px; }
+.shop-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.search { position: relative; }
+.search input { min-height: 48px; width: 260px; padding: 0 16px 0 44px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 15px; }
+.search svg { position: absolute; left: 16px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--muted); }
+.search input:focus, .sort:focus { outline: none; border-color: var(--forest); }
+.sort { min-height: 48px; padding: 0 38px 0 18px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231f2a1b' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 15px center; -webkit-appearance: none; appearance: none; font-size: 15px; }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 36px; scrollbar-width: none; }
+.cats button { flex: none; min-height: 42px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; font-weight: 700; font-size: 15px; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.cats button:hover { border-color: var(--forest); }
+.cats button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 22px; }
+.prod { display: flex; flex-direction: column; animation: prodIn .7s var(--ease) backwards; animation-delay: var(--d, 0s); }
+@keyframes prodIn { from { opacity: 0; transform: translateY(24px); } }
+.prod-media { position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; margin-bottom: 16px; background: var(--field); }
+.prod-media .ph img { transition: transform 1.2s var(--ease); }
+.prod:hover .prod-media .ph img { transform: scale(1.07); }
+.prod-open { position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; z-index: 2; }
+.prod-tag { position: absolute; left: 14px; top: 14px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: var(--paper); font-size: 12px; font-weight: 700; }
+.prod-tag.low { background: var(--plum); color: #fff; }
+.prod-quick { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 3; min-height: 48px; border: 0; border-radius: 999px; background: var(--forest); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .45s var(--ease), background .2s ease; }
+.prod:hover .prod-quick, .prod-quick:focus-visible { opacity: 1; transform: none; }
+.prod-quick:hover { background: var(--olive); }
+.prod-origin { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); }
+.prod h3 { font-size: 21px; line-height: 1.15; }
+.prod-price { margin-top: 8px; font-weight: 700; font-size: 17px; }
+.prod-price small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 60px 20px; border: 1.5px dashed var(--line); border-radius: 26px; }
+
+/* ---------- Brezi me foto ---------- */
+.band { position: relative; min-height: 78vh; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; background: var(--forest); }
+.band-media { position: absolute; inset: -14% 0; }
+.band::after { content: ""; position: absolute; inset: 0; background: rgba(20, 28, 17, .45); }
+.band blockquote { position: relative; z-index: 2; margin: 0; width: min(980px, calc(100% - 48px)); }
+.band p { margin: 0; font-family: var(--serif); font-size: clamp(34px, 5.4vw, 76px); line-height: 1.08; letter-spacing: -.02em; font-variation-settings: "SOFT" 100; }
+.band p em { color: var(--honey-2); }
+.band cite { display: block; margin-top: 28px; font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+
+/* ---------- Origjina (rajonet) ---------- */
+.origin { background: var(--forest); color: #eef0e4; padding: 120px 0; }
+.origin-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.origin h2 { color: #fff; }
+.origin h2 em { color: var(--honey-2); }
+.origin .lead { color: #c4ccb4; }
+.origin .kicker { color: var(--honey-2); }
+.regions { list-style: none; margin: 40px 0 0; padding: 0; }
+.regions button { width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0; border: 0; border-top: 1px solid rgba(238, 240, 228, .15); background: none; color: inherit; text-align: left; cursor: pointer; }
+.regions li:last-child button { border-bottom: 1px solid rgba(238, 240, 228, .15); }
+.regions .n { font-family: var(--serif); font-size: 15px; color: rgba(238, 240, 228, .45); padding-top: 8px; }
+.regions b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 600; color: rgba(255, 255, 255, .55); transition: color .35s ease; }
+.regions span.t { display: grid; grid-template-rows: 0fr; color: #c4ccb4; transition: grid-template-rows .5s var(--ease); }
+.regions span.t > span { overflow: hidden; }
+.regions button[aria-pressed="true"] b { color: #fff; }
+.regions button[aria-pressed="true"] .n { color: var(--honey-2); }
+.regions button[aria-pressed="true"] span.t { grid-template-rows: 1fr; padding-top: 8px; }
+.origin-media { position: relative; aspect-ratio: 4 / 5; border-radius: 200px 200px 28px 28px; overflow: hidden; background: var(--forest-2); }
+.origin-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1s ease, transform 1.6s var(--ease); }
+.origin-media img.on { opacity: 1; transform: none; }
+.origin-media figcaption { position: absolute; z-index: 2; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 999px; background: rgba(247, 243, 234, .92); color: var(--forest); font-weight: 700; font-size: 14px; }
+
+/* ---------- Kutia dhuratë ---------- */
+.gift { padding: 120px 0; }
+.gift-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.gift-media { position: relative; aspect-ratio: 5 / 4; border-radius: 30px; overflow: hidden; background: var(--field); }
+.gift-badge { position: absolute; z-index: 5; right: 24px; top: 24px; width: 118px; height: 118px; border-radius: 50%; background: var(--honey); display: grid; place-items: center; text-align: center; font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 1.1; transform: rotate(-10deg); box-shadow: 0 14px 30px rgba(0, 0, 0, .2); }
+.gift-badge b { display: block; font-size: 30px; }
+.gift ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+.gift li { display: flex; gap: 12px; align-items: center; }
+.gift li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--honey); flex: none; }
+.gift-price { display: flex; align-items: baseline; gap: 14px; margin: 32px 0 26px; font-family: var(--serif); font-size: 40px; font-weight: 600; color: var(--forest); }
+.gift-price s { font-family: var(--sans); font-size: 18px; color: var(--muted); font-weight: 400; }
+
+/* ---------- Footer ---------- */
+.foot { background: var(--forest); color: #b8bfa9; padding: 90px 0 84px; font-size: 15px; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+.foot .logo { color: #fff; margin-bottom: 20px; }
+.foot .logo-text small { color: #8d957c; }
+.foot-about p { margin: 0 0 24px; max-width: 34ch; }
+.foot h3 { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+.foot p { margin: 0 0 7px; }
+.foot a { text-decoration: none; transition: color .2s ease; }
+.foot a:hover { color: var(--honey-2); }
+.foot-bottom { margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(238, 240, 228, .14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; }
+
+/* ---------- Produkti ---------- */
+dialog { border: 0; padding: 0; color: var(--ink); background: var(--paper); }
+dialog::backdrop { background: rgba(28, 34, 25, .6); backdrop-filter: blur(4px); }
+.pd { width: min(980px, calc(100% - 24px)); max-height: calc(100% - 24px); border-radius: 30px; overflow: auto; }
+.pd[open] { animation: pdIn .45s var(--ease); }
+@keyframes pdIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.pd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pd-media { position: relative; min-height: 520px; background: var(--field); }
+.pd-body { position: relative; padding: 44px 40px; display: flex; flex-direction: column; gap: 18px; }
+.pd-close { position: absolute; right: 16px; top: 16px; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cream); font-size: 22px; cursor: pointer; }
+.pd-origin { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--olive); }
+.pd h2 { font-size: 36px; padding-right: 40px; }
+.pd-desc { margin: 0; color: var(--muted); }
+.pd-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: block; }
+.variants { display: flex; flex-wrap: wrap; gap: 8px; }
+.variants button { min-height: 50px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; font-weight: 700; cursor: pointer; }
+.variants button small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.variants button[aria-pressed="true"] { border-color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest); }
+.pd-buy { display: flex; gap: 10px; align-items: center; }
+.pd-buy .btn { flex: 1; }
+.qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; }
+.qty button { width: 44px; height: 48px; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer; border-radius: 999px; }
+.qty output { min-width: 26px; text-align: center; font-weight: 700; }
+.pd-price { font-family: var(--serif); font-size: 34px; font-weight: 600; }
+.pd-facts { list-style: none; padding: 0; margin: 0; font-size: 15px; color: var(--muted); }
+.pd-facts li { padding: 8px 0; border-top: 1px solid var(--line); }
+
+/* ---------- Shporta ---------- */
+.drawer { margin: 0 0 0 auto; width: min(460px, 100%); max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; flex-direction: column; }
+.drawer:not([open]) { display: none; }
+.drawer[open] { display: flex; animation: drIn .45s var(--ease); }
+@keyframes drIn { from { transform: translateX(40px); opacity: 0; } }
+.dr-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+.dr-head h2 { font-size: 30px; }
+.dr-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cream); font-size: 22px; cursor: pointer; }
+.ship-bar { padding: 16px 24px; background: var(--cream); font-size: 14px; }
+.ship-track { height: 8px; border-radius: 999px; background: #fff; margin-top: 8px; overflow: hidden; }
+.ship-fill { height: 100%; background: var(--olive); border-radius: 999px; transition: width .5s var(--ease); }
+.dr-body { flex: 1; overflow: auto; padding: 8px 24px; }
+.line { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.line-thumb { position: relative; width: 68px; height: 84px; border-radius: 14px; overflow: hidden; background: var(--field); }
+.line b { display: block; font-size: 15px; line-height: 1.25; }
+.line small { display: block; color: var(--muted); font-size: 13px; }
+.line .qty { margin-top: 6px; }
+.line .qty button { width: 36px; height: 36px; font-size: 17px; }
+.line-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-weight: 700; }
+.line-rm { border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px 0; }
+.dr-empty { text-align: center; padding: 60px 10px; color: var(--muted); }
+.dr-foot { padding: 20px 24px 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.sum { display: flex; justify-content: space-between; font-size: 15px; }
+.sum.total { font-size: 19px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--line); }
+.co { display: flex; flex-direction: column; gap: 12px; padding: 16px 0; }
+.co label { font-size: 13px; font-weight: 700; display: block; margin-bottom: 5px; }
+.co input, .co select, .co textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; font-size: 16px; }
+.co textarea { min-height: 72px; resize: vertical; }
+.co input:focus, .co select:focus, .co textarea:focus { outline: none; border-color: var(--forest); }
+.pay { display: grid; gap: 8px; }
+.pay label { display: flex; gap: 10px; align-items: center; min-height: 50px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; font-weight: 500; font-size: 15px; margin: 0; cursor: pointer; }
+.pay label:has(input:checked) { border-color: var(--forest); background: var(--cream); }
+.pay input { width: auto; min-height: 0; accent-color: var(--forest); }
+.co-err { color: #a3341f; font-size: 14px; min-height: 1.2em; margin: 0; }
+.back { border: 0; background: none; text-decoration: underline; color: var(--muted); cursor: pointer; padding: 8px 0; font-size: 14px; align-self: flex-start; }
+.done { text-align: center; padding: 50px 10px; }
+.done .ok { width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%; background: var(--olive); color: #fff; display: grid; place-items: center; font-size: 30px; animation: pop .6s var(--ease); }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.done h3 { font-size: 30px; margin-bottom: 10px; }
+.done p { color: var(--muted); }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 80; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .35s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 56; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--honey); color: var(--ink); cursor: pointer; box-shadow: 0 12px 30px rgba(31, 42, 27, .25); display: grid; place-items: center; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .4s ease, transform .5s var(--ease); }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.to-top .ring circle { fill: none; stroke-width: 2.5; }
+.to-top .ring .bg { stroke: rgba(31, 42, 27, .15); }
+.to-top .ring .fg { stroke: var(--forest); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: 163.4; }
+.to-top .arrow { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+.to-top:hover .arrow { transform: translateY(-3px); }
+
+.concept-badge { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #08090d; color: #f5f7fb; font: 600 12px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.concept-badge b { color: #9f8bff; }
+
+/* ---------- Përgjegjshmëria ---------- */
+@media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; }
+}
+@media (max-width: 900px) {
+    .nav { display: none; }
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-copy { padding: 48px 24px 56px; }
+    .hero-media { aspect-ratio: 4 / 5; max-height: 80vh; border-top-left-radius: 140px; }
+    .origin-grid, .gift-grid, .pd-grid { grid-template-columns: minmax(0, 1fr); }
+    .origin-media { max-width: 520px; width: 100%; }
+    .perks ul { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pd-media { min-height: 0; aspect-ratio: 4 / 3; }
+    .foot-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .foot-about { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    :root { --wrap: calc(100% - 28px); }
+    body { font-size: 16px; }
+    .header-inner { height: 68px; gap: 12px; }
+    .logo-text b { font-size: 21px; }
+    .logo-text small { font-size: 7.5px; letter-spacing: .2em; }
+    .logo svg { width: 30px; height: 30px; }
+    .cart-btn { padding: 0 14px; }
+    .cart-btn span.lbl { display: none; }
+    .hero-copy { padding: 36px 14px 48px; }
+    .hero .lead { font-size: 17px; }
+    .hero-stats { gap: 22px; margin-top: 40px; }
+    .hero-stats b { font-size: 30px; }
+    .hero-card { left: 14px; bottom: 14px; width: calc(100% - 28px); }
+    .catwalk { padding: 80px 0 10px; }
+    .cat-row { gap: 20px 12px; }
+    .cat-tile b { font-size: 16px; }
+    .shop, .origin, .gift { padding: 80px 0; }
+    .tools, .search, .search input { width: 100%; }
+    .sort { width: 100%; }
+    .grid { gap: 30px 12px; }
+    .prod-media { border-radius: 18px; }
+    .prod h3 { font-size: 17px; }
+    .prod-origin { font-size: 10.5px; letter-spacing: .1em; }
+    .prod-quick { opacity: 1; transform: none; left: auto; right: 10px; bottom: 10px; width: 44px; min-height: 44px; padding: 0; font-size: 0; }
+    .prod-quick::before { content: "+"; font-size: 24px; }
+    .regions b { font-size: 24px; }
+    .gift-badge { width: 92px; height: 92px; font-size: 13px; right: 14px; top: 14px; }
+    .gift-badge b { font-size: 24px; }
+    .gift-price { font-size: 32px; }
+    .pd-body { padding: 26px 20px; }
+    .pd h2 { font-size: 28px; }
+    .foot { padding: 70px 0 90px; }
+    .foot-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .to-top { right: 14px; bottom: 16px; width: 50px; height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .rv, .intro, .hero-card { opacity: 1; transform: none; }
+    .wipe::after { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announce" aria-label="Njoftime"><div class="announce-track" id="announce"></div></div>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="#top" class="logo" aria-label="Terra Alba">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1f2a1b"/><path d="M9 23c3-8 9-12 16-12-1 7-6 12-14 13" fill="#d39a3c"/><path d="M9 25l8-8" stroke="#f7f3ea" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="logo-text"><b>Terra <i>Alba</i></b><small>Nga fshati shqiptar</small></span>
+        </a>
+        <nav class="nav" aria-label="Kryesore">
+            <a href="#shop">Dyqani</a>
+            <a href="#origin">Origjina</a>
+            <a href="#gift">Dhurata</a>
+            <a href="#contact">Kontakt</a>
+        </nav>
+        <button class="cart-btn" type="button" id="cartBtn" aria-label="Shporta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="lbl">Shporta</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-copy">
+        <span class="kicker intro" style="--d:.1s">Direkt nga fermerët · që nga 2019</span>
+        <h1 class="intro" style="--d:.2s">Shija e fshatit, <em>në derën tuaj.</em></h1>
+        <p class="lead intro" style="--d:.35s">Vaj ulliri nga Kanina, mjaltë nga Tropoja, çaj nga Tomorri. Pa ndërmjetës, të paketuara me dorë dhe të dërguara brenda 48 orëve.</p>
+        <div class="hero-actions intro" style="--d:.5s">
+            <a href="#shop" class="btn btn-forest">Bli tani <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#gift" class="btn btn-ghost">Kutia dhuratë</a>
+        </div>
+        <div class="hero-stats intro" style="--d:.65s">
+            <div><b data-count="32">0</b><span>fermerë partnerë</span></div>
+            <div><b data-count="9">0</b><span>rajone të Shqipërisë</span></div>
+            <div><b>24–48h</b><span>dërgesë në derë</span></div>
+        </div>
+    </div>
+    <div class="hero-media">
+        <div class="ph" data-photo="hero" id="heroMedia"></div>
+        <div class="hero-card">
+            <div class="thumb"><div class="ph" data-photo="honey-mountain"></div></div>
+            <div><small>Më i shituri</small><b>Mjaltë</b><span id="heroPrice"></span></div>
+            <button type="button" id="heroAdd" aria-label="Shto mjaltin në shportë">+</button>
+        </div>
+    </div>
+</section>
+
+<div class="perks">
+    <ul>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26c4-12 12-18 20-18-2 10-8 16-18 17"/><path d="M6 26l9-9"/></svg><div><b>Nga fermerët direkt</b>32 prodhues nga 9 rajone</div></li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="24" height="15" rx="3"/><path d="M4 14h24M9 19h4"/></svg><div><b>Pagesë në dorëzim</b>Ose me transfertë bankare</div></li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/></svg><div><b>Dërgesë në 24–48 orë</b>Tiranë brenda ditës për porositë para orës 12</div></li>
+    </ul>
+</div>
+
+<!-- KATEGORITË -->
+<section class="catwalk">
+    <div class="wrap">
+        <div class="rv">
+            <span class="kicker">Kategoritë</span>
+            <h2>Çfarë sjell <em>toka</em> këtë stinë</h2>
+        </div>
+        <div class="cat-row" id="catRow"></div>
+    </div>
+</section>
+
+<!-- DYQANI -->
+<section class="shop" id="shop">
+    <div class="wrap">
+        <div class="shop-head">
+            <div class="rv">
+                <span class="kicker">Dyqani</span>
+                <h2>Të gjitha produktet</h2>
+            </div>
+            <div class="tools rv" style="--d:.1s">
+                <label class="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input type="search" id="q" placeholder="Kërko produkte…" aria-label="Kërko produkte">
+                </label>
+                <select class="sort" id="sort" aria-label="Rendit">
+                    <option value="pop">Më të shiturat</option>
+                    <option value="asc">Çmimi: nga më i ulëti</option>
+                    <option value="desc">Çmimi: nga më i larti</option>
+                </select>
+            </div>
+        </div>
+        <div class="cats" id="cats" role="group" aria-label="Kategoritë"></div>
+        <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+</section>
+
+<!-- BREZI -->
+<section class="band" aria-label="Terra Alba">
+    <div class="band-media" id="bandMedia"><div class="ph" data-photo="band"></div></div>
+    <blockquote class="rv">
+        <p>Nga dora e fermerit, <em>direkt në tryezën tuaj.</em></p>
+        <cite>— Terra Alba</cite>
+    </blockquote>
+</section>
+
+<!-- ORIGJINA -->
+<section class="origin" id="origin">
+    <div class="wrap origin-grid">
+        <div>
+            <span class="kicker rv">Origjina</span>
+            <h2 class="rv" style="--d:.05s">Çdo produkt ka <em>një emër</em> dhe një fshat pas.</h2>
+            <p class="lead rv" style="--d:.1s">I njohim fermerët personalisht, i vizitojmë çdo sezon dhe u paguajmë një çmim të drejtë, para se produkti të arrijë te ju.</p>
+            <ul class="regions rv" style="--d:.15s" id="regions"></ul>
+        </div>
+        <figure class="origin-media rv" style="--d:.1s; margin: 0" id="originMedia"><figcaption id="originCap"></figcaption></figure>
+    </div>
+</section>
+
+<!-- KUTIA DHURATË -->
+<section class="gift" id="gift">
+    <div class="wrap gift-grid">
+        <div class="gift-media wipe">
+            <div class="ph" data-photo="gift"></div>
+            <span class="gift-badge"><span><b>−400</b>Lekë</span></span>
+        </div>
+        <div>
+            <span class="kicker rv">Dhurata</span>
+            <h2 class="rv" style="--d:.05s">Kutia <em>Terra Alba</em></h2>
+            <p class="lead rv" style="--d:.1s">Dhurata që të gjithë e presin me kënaqësi: më të mirat e stinës, në një kuti druri me kartolinë të shkruar me dorë.</p>
+            <ul class="rv" style="--d:.15s">
+                <li>Vaj ulliri ekstra i virgjër 0,5 L · Kaninë</li>
+                <li>Mjaltë 500 g · Tropojë</li>
+                <li>Çaj mali 50 g · Tomorr</li>
+                <li>Reçel fiku 350 g · Lushnjë</li>
+            </ul>
+            <div class="gift-price rv" style="--d:.2s"><span id="giftPrice"></span><s id="giftWas"></s></div>
+            <div class="hero-actions rv" style="--d:.25s; margin-top: 0">
+                <button class="btn btn-honey" type="button" id="giftAdd">Shto në shportë</button>
+                <button class="btn btn-ghost" type="button" id="giftOpen">Shiko variantet</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+    <div class="wrap">
+        <div class="foot-top">
+            <div class="foot-about">
+                <a href="#top" class="logo" aria-label="Terra Alba">
+                    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#f7f3ea" fill-opacity=".1"/><path d="M9 23c3-8 9-12 16-12-1 7-6 12-14 13" fill="#d39a3c"/><path d="M9 25l8-8" stroke="#f7f3ea" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span class="logo-text"><b>Terra <i>Alba</i></b><small>Nga fshati shqiptar</small></span>
+                </a>
+                <p>Vaj ulliri, mjaltë, çajra dhe raki nga fermerë që i njohim me emër. Pagesë në dorëzim në gjithë Shqipërinë.</p>
+                <a href="#shop" class="btn btn-honey">Bli tani</a>
+            </div>
+            <div><h3>Dyqani</h3><p><a href="#shop">Të gjitha produktet</a></p><p><a href="#gift">Kutia dhuratë</a></p><p><a href="#origin">Fermerët</a></p></div>
+            <div><h3>Ndihmë</h3><p>Dërgesa & kthimet</p><p>Pyetje të shpeshta</p><p>Porosi për biznese</p></div>
+            <div><h3>Kontakt</h3><p><a href="tel:+355000000000">+355 00 000 0000</a></p><p><a href="mailto:pershendetje@terraalba.al">pershendetje@terraalba.al</a></p><p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗︎</a></p></div>
+        </div>
+        <div class="foot-bottom">
+            <span>© <span id="year"></span> Terra Alba</span>
+            <span>Dyqan fiktiv · faqe demonstruese, porositë nuk dërgohen</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Produkti -->
+<dialog class="pd" id="pd" aria-labelledby="pdTitle"></dialog>
+
+<!-- Shporta -->
+<dialog class="drawer" id="drawer" aria-labelledby="drTitle">
+    <div class="dr-head">
+        <h2 id="drTitle">Shporta</h2>
+        <button class="dr-close" type="button" id="drClose" aria-label="Mbyll">×</button>
+    </div>
+    <div class="ship-bar" id="shipBar"></div>
+    <div class="dr-body" id="drBody"></div>
+    <div class="dr-foot" id="drFoot"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<button type="button" class="to-top" id="toTop" aria-label="Kthehu lart">
+    <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="26"/><circle class="fg" id="toTopRing" cx="28" cy="28" r="26"/></svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<a class="concept-badge" href="https://ekonixstudio.com/#work">Koncept nga <b>EKONIX ↗︎</b></a>
+
+<script>
+(() => {
+    /* ================= KONFIGURIMI ================= */
+    const WHATSAPP = "355000000000";
+    const FREE_SHIP = 5000;
+    const SHIPPING = { tirana: 200, other: 400 };
+    const CITIES = ["Tiranë", "Durrës", "Vlorë", "Shkodër", "Elbasan", "Korçë", "Fier", "Berat", "Lushnjë", "Kavajë", "Pogradec", "Gjirokastër", "Sarandë", "Lezhë", "Kukës", "Tjetër"];
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const CATS = [
+        { id: "all", n: "Të gjitha" }, { id: "oil", n: "Vaj & ullinj" }, { id: "honey", n: "Mjaltë" },
+        { id: "herbs", n: "Çajra & erëza" }, { id: "drinks", n: "Raki" }, { id: "jams", n: "Reçele" }, { id: "gift", n: "Dhurata" }
+    ];
+
+    // shape: bottle | clear | jar | bag | box (për ilustrimin rezervë) ; c = ngjyra ; bg = sfondi
+    const PRODUCTS = [
+        { id: "oil-kanina", cat: "oil", pop: 1, shape: "bottle", c: "#9aa33a", bg: "#e9ecd5", tag: "Më i shituri",
+          n: "Vaj ulliri ekstra i virgjër", o: "Kaninë, Vlorë", d: "I shtrydhur në të ftohtë nga ullinj Kalinjot. Shije frutore me pak djegësi në fund, ideal për sallata dhe bukë.",
+          facts: ["Aciditet nën 0,3%", "Vjelja e nëntorit", "Shishe qelqi e errët"], v: [{ l: "0,5 L", p: 900 }, { l: "1 L", p: 1600 }, { l: "3 L", p: 4200 }] },
+        { id: "oil-berat", cat: "oil", pop: 6, shape: "bottle", c: "#6d7a24", bg: "#e4e8d0",
+          n: "Vaj ulliri organik", o: "Berat", d: "Nga ullishte të certifikuara organike në kodrat e Beratit. Shije e butë dhe e rrumbullakët.",
+          facts: ["Certifikim organik", "Shtrydhje e vetme", "Pa filtrim"], v: [{ l: "1 L", p: 1900 }] },
+        { id: "olives", cat: "oil", pop: 9, shape: "jar", c: "#4b4232", bg: "#e7e5da",
+          n: "Ullinj të zinj në kripë", o: "Delvinë", d: "Ullinj të pjekur natyrshëm, të ruajtur vetëm me kripë deti dhe pak rigon.",
+          facts: ["Pa ngjyrues", "Me bërthamë", "Ruajeni në frigorifer pasi hapet"], v: [{ l: "500 g", p: 600 }] },
+        { id: "honey-mountain", cat: "honey", pop: 2, shape: "jar", c: "#e8a33d", bg: "#f6ead2", tag: "Më i shituri",
+          n: "Mjaltë", o: "Tropojë", d: "Mjaltë lulesh mali nga livadhet e Valbonës. Kristalizohet natyrshëm në dimër, shenjë që është i pastër.",
+          facts: ["I papasterizuar", "Vjelja e korrikut", "Kavanoz qelqi"], v: [{ l: "500 g", p: 1200 }, { l: "1 kg", p: 2200 }] },
+        { id: "honey-chestnut", cat: "honey", pop: 7, shape: "jar", c: "#8a4f1d", bg: "#efe2d2", stock: 4,
+          n: "Mjaltë gështenje", o: "Tropojë", d: "I errët dhe pak i hidhur, me aromë të fortë. Shkon shumë mirë me djathë.",
+          facts: ["Sasi e kufizuar", "I papasterizuar"], v: [{ l: "500 g", p: 1400 }] },
+        { id: "tea", cat: "herbs", pop: 3, shape: "bag", c: "#7c8a4a", bg: "#e8ecdc",
+          n: "Çaj mali", o: "Tomorr", d: "Sideritis i egër, i mbledhur me dorë dhe i tharë në hije. Çaji klasik i dimrit shqiptar.",
+          facts: ["100% i egër", "Rreth 25 filxhanë", "Lidhje me dorë"], v: [{ l: "50 g", p: 350 }, { l: "150 g", p: 900 }] },
+        { id: "oregano", cat: "herbs", pop: 8, shape: "bag", c: "#5d6b33", bg: "#e5e9d8",
+          n: "Rigon i egër", o: "Kurvelesh", d: "Rigon mali me aromë shumë më të fortë se ai i kultivuar. Për pica, mish në skarë dhe sallata.",
+          facts: ["I mbledhur në qershor", "Gjethe të plota"], v: [{ l: "50 g", p: 300 }] },
+        { id: "raki-grape", cat: "drinks", pop: 4, shape: "clear", c: "#cfd8dc", bg: "#e6ebee",
+          n: "Raki rrushi", o: "Skrapar", d: "E distiluar dy herë në kazan bakri nga rrush Shesh. E butë, me aromë të pastër rrushi.",
+          facts: ["42% alkool", "Vetëm për 18+", "Shishe 0,7 L"], v: [{ l: "0,7 L", p: 1500 }] },
+        { id: "raki-mulberry", cat: "drinks", pop: 10, shape: "clear", c: "#b9a3b7", bg: "#ece4ea", tag: "E re",
+          n: "Raki mani", o: "Skrapar", d: "Nga mana të bardha të vjelura vonë në verë. Pak e ëmbël, me aromë frutash.",
+          facts: ["40% alkool", "Vetëm për 18+", "Prodhim i vogël"], v: [{ l: "0,7 L", p: 1700 }] },
+        { id: "fig-jam", cat: "jams", pop: 5, shape: "jar", c: "#6a2c3e", bg: "#efdfe2",
+          n: "Reçel fiku", o: "Lushnjë", d: "Fiq të zinj të gatuar ngadalë me pak sheqer dhe një fetë limoni.",
+          facts: ["65% fruta", "Pa konservues"], v: [{ l: "350 g", p: 650 }] },
+        { id: "cherry", cat: "jams", pop: 11, shape: "jar", c: "#a32638", bg: "#f2dcdf",
+          n: "Gliko qershie", o: "Korçë", d: "Qershi të plota në shurup, sipas recetës së gjysheve korçare. Shërbehet me ujë të ftohtë.",
+          facts: ["Qershi të plota", "Pa konservues"], v: [{ l: "350 g", p: 700 }] },
+        { id: "gift", cat: "gift", pop: 13, shape: "box", c: "#1f2a1b", bg: "#f3ecd9", tag: "Dhuratë",
+          n: "Kutia Terra Alba", o: "Përzgjedhje", d: "Vaj ulliri 0,5 L, mjaltë mali 500 g, çaj mali dhe reçel fiku, në një kuti druri me kartolinë me dorë.",
+          facts: ["4 produkte", "Kartolinë falas", "Kursen rreth 400 L"], v: [{ l: "Standarde", p: 3200 }, { l: "Me raki", p: 4500 }] }
+    ];
+
+    /* ================= FOTOT & VIDEO =================
+       Foto nga Unsplash, video nga Mixkit (Free License: falas edhe për përdorim komercial).
+       Për dyqan real: vendos fotot e produkteve te "images/" dhe ndrysho adresat këtu. */
+    const U = (id, w = 1000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+    const PHOTO_ID = {
+        "oil-kanina": "1474979266404-7eaacbcd87c5", "oil-berat": "1758524152359-26a749c92234", "olives": "1755404389864-6f6cc98c29ac",
+        "honey-mountain": "1587049352851-8d4e89133924", "honey-chestnut": "1558642452-9d2a7deb7f62",
+        "tea": "1653937855510-ec3fd2036d98", "oregano": "1737099099970-448f8740df90",
+        "raki-grape": "1703013131836-362d5f600eef", "raki-mulberry": "1701456486231-e0f798dfae34",
+        "fig-jam": "1747337403867-4140d119c168", "cherry": "1707092009843-2b5a919d17b0", "gift": "1773450970959-cef81e9b1053",
+        hero: "1613548058193-1cd24c1bebcf", band: "1696848962059-a7e577ca7e6b"
+    };
+    const CAT_PHOTO = { oil: "oil-kanina", honey: "honey-mountain", herbs: "tea", drinks: "raki-grape", jams: "fig-jam", gift: "gift" };
+    const HERO_VIDEO = "https://assets.mixkit.co/videos/2801/2801-720.mp4";   // mjaltë që rrjedh nga luga prej druri
+    const REGIONS = [
+        { n: "Kaninë", p: "Vaj ulliri", t: "Ullinj shekullorë mbi gjirin e Vlorës, të shtrydhur në të ftohtë brenda 24 orësh nga vjelja.", img: "1695470393142-4c14422ffb9a" },
+        { n: "Tropojë", p: "Mjaltë mali", t: "Bletë që kullosin në livadhet e Valbonës. Mjaltë pa ngrohje dhe pa filtrim industrial.", img: "1697567829439-2d7750384d38" },
+        { n: "Tomorr", p: "Çaj mali", t: "Çaj i egër i mbledhur me dorë në korrik, mbi 1.500 metra lartësi.", img: "1694270944126-ac24c9cae853" },
+        { n: "Skrapar", p: "Raki", t: "Raki rrushi dhe mani sipas recetës së familjes, në kazanë bakri pranë kanionit të Osumit.", img: "1672317982222-74f4b408ef8a" }
+    ];
+
+    /* ================= ILUSTRIMET (rezervë kur foto nuk ngarkohet) ================= */
+    function art(p) {
+        const c = p.c, bg = p.bg;
+        let s = "";
+        switch (p.shape) {
+            case "bottle": s = `<path d="M146 60h28v40c22 12 30 30 30 52v178a12 12 0 0 1-12 12h-64a12 12 0 0 1-12-12V152c0-22 8-40 30-52z" fill="${c}"/><rect x="144" y="48" width="32" height="18" rx="4" fill="#1f2a1b"/><rect x="126" y="230" width="68" height="84" rx="6" fill="#f7f3ea"/>`; break;
+            case "clear": s = `<path d="M148 56h24v52c18 10 26 26 26 44v178a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12V152c0-18 8-34 26-44z" fill="${c}" opacity=".9"/><rect x="146" y="42" width="28" height="18" rx="4" fill="#6a2c3e"/><rect x="128" y="236" width="64" height="76" rx="6" fill="#f7f3ea"/>`; break;
+            case "jar": s = `<rect x="100" y="140" width="120" height="180" rx="22" fill="${c}"/><rect x="94" y="116" width="132" height="32" rx="8" fill="#1f2a1b"/><rect x="112" y="226" width="96" height="74" rx="6" fill="#f7f3ea"/>`; break;
+            case "bag": s = `<path d="M98 120h124l14 210H84z" fill="#d9c9a5"/><path d="M98 120l12-26h100l12 26" fill="#c8b68e"/><path d="M140 160c10-30 34-40 50-38-4 24-22 40-46 42" fill="${c}"/><rect x="112" y="230" width="96" height="70" rx="6" fill="#f7f3ea"/>`; break;
+            case "box": s = `<rect x="70" y="150" width="180" height="140" rx="8" fill="#a77b4b"/><rect x="70" y="150" width="180" height="22" fill="#8c6439"/><rect x="150" y="150" width="20" height="140" fill="${c}"/><rect x="100" y="236" width="120" height="40" rx="6" fill="#f7f3ea"/>`; break;
+        }
+        return `<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="400" fill="${bg}"/>${s}</svg>`;
+    }
+    const img = (id, w, lazy = true) => `<img src="${U(id, w)}" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async" onerror="this.classList.add('missing')">`;
+    const media = (p, w = 800) => `<div class="ph">${art(p)}${img(PHOTO_ID[p.id], w)}</div>`;
+
+    /* ================= NDIHMËSE ================= */
+    const lek = n => n.toLocaleString("de-DE") + " L";
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const byId = id => PRODUCTS.find(p => p.id === id);
+    let tt;
+    function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1700); }
+
+    /* ================= FOTOT FIKSE NË FAQE ================= */
+    document.querySelectorAll("[data-photo]").forEach(box => {
+        const k = box.dataset.photo, p = byId(k);
+        box.innerHTML = (p ? art(p) : "") + img(PHOTO_ID[k], k === "hero" ? 1400 : k === "band" ? 2000 : 1200, k !== "hero");
+    });
+    // Video e mjaltit në hyrje (vetëm kur pajisja e lejon)
+    (() => {
+        const saveData = navigator.connection && navigator.connection.saveData;
+        if (REDUCED || saveData) return;
+        const v = document.createElement("video");
+        if (!v.canPlayType("video/mp4")) return;
+        v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+        v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
+        v.addEventListener("error", () => v.remove());
+        v.src = HERO_VIDEO;
+        document.getElementById("heroMedia").appendChild(v);
+        v.play().catch(() => {});
+    })();
+
+    /* ================= SHIRITI LART ================= */
+    const NEWS = ["<b>Transport falas</b> për porosi mbi 5.000 L", "Pagesë në dorëzim në gjithë Shqipërinë", "Mjalti i ri i Tropojës sapo mbërriti", "Kutia dhuratë me kartolinë të shkruar me dorë"];
+    const row = NEWS.map(x => `<span>${x}</span>`).join("");
+    document.getElementById("announce").innerHTML = row + row + row + row;
+
+    /* ================= DYQANI ================= */
+    let cat = "all", query = "", sort = "pop";
+    function renderCats() {
+        const box = document.getElementById("cats");
+        box.innerHTML = CATS.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === cat}">${c.n}</button>`).join("");
+        box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setCat(b.dataset.cat)));
+        document.querySelectorAll(".cat-tile").forEach(t => t.setAttribute("aria-pressed", t.dataset.cat === cat));
+    }
+    function setCat(c) { cat = c; renderCats(); renderGrid(); }
+    function renderCatRow() {
+        document.getElementById("catRow").innerHTML = CATS.filter(c => c.id !== "all").map((c, i) => `
+            <button type="button" class="cat-tile rv" style="--d:${i * .07}s" data-cat="${c.id}" aria-pressed="false">
+                <span class="circle">${media(byId(CAT_PHOTO[c.id]), 500)}</span>
+                <b>${c.n}</b><span>${PRODUCTS.filter(p => p.cat === c.id).length} produkte</span>
+            </button>`).join("");
+        document.querySelectorAll(".cat-tile").forEach(t => t.addEventListener("click", () => {
+            setCat(cat === t.dataset.cat ? "all" : t.dataset.cat);
+            document.getElementById("shop").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+        }));
+    }
+    const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    function renderGrid() {
+        const q = norm(query.trim());
+        let list = PRODUCTS.filter(p => (cat === "all" || p.cat === cat) && (!q || norm(`${p.n} ${p.o} ${p.d}`).includes(q)));
+        const minP = p => p.v[0].p;
+        list.sort(sort === "asc" ? (a, b) => minP(a) - minP(b) : sort === "desc" ? (a, b) => minP(b) - minP(a) : (a, b) => a.pop - b.pop);
+        const grid = document.getElementById("grid");
+        if (!list.length) { grid.innerHTML = `<div class="empty"><p>Asnjë produkt për "${esc(query)}".</p><button class="btn btn-ghost" type="button" id="clearQ">Pastro kërkimin</button></div>`;
+            document.getElementById("clearQ").addEventListener("click", () => { query = ""; document.getElementById("q").value = ""; setCat("all"); }); return; }
+        grid.innerHTML = list.map((p, i) => `
+            <article class="prod" style="--d:${Math.min(i, 8) * .05}s">
+                <div class="prod-media">
+                    ${media(p)}
+                    ${p.stock ? `<span class="prod-tag low">Vetëm ${p.stock} copë</span>` : p.tag ? `<span class="prod-tag">${p.tag}</span>` : ""}
+                    <button class="prod-open" type="button" data-open="${p.id}" aria-label="${esc(p.n)}"></button>
+                    <button class="prod-quick" type="button" data-add="${p.id}" aria-label="Shto ${esc(p.n)} në shportë">Shto në shportë</button>
+                </div>
+                <p class="prod-origin">${esc(p.o.split(",")[0])} · ${p.v[0].l}</p>
+                <h3>${esc(p.n)}</h3>
+                <div class="prod-price">${p.v.length > 1 ? "<small>nga </small>" : ""}${lek(p.v[0].p)}</div>
+            </article>`).join("");
+    }
+    document.getElementById("grid").addEventListener("click", e => {
+        const open = e.target.closest("[data-open]"), add = e.target.closest("[data-add]");
+        if (add) addToCart(add.dataset.add, 0, 1);
+        else if (open) openProduct(open.dataset.open);
+    });
+    document.getElementById("q").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+    document.getElementById("sort").addEventListener("change", e => { sort = e.target.value; renderGrid(); });
+
+    /* ================= HERO, DHURATA, ORIGJINA ================= */
+    document.getElementById("heroPrice").textContent = "nga " + lek(byId("honey-mountain").v[0].p);
+    document.getElementById("heroAdd").addEventListener("click", () => addToCart("honey-mountain", 0, 1));
+    const giftP = byId("gift");
+    document.getElementById("giftPrice").textContent = lek(giftP.v[0].p);
+    document.getElementById("giftWas").textContent = lek(giftP.v[0].p + 400);
+    document.getElementById("giftAdd").addEventListener("click", () => addToCart("gift", 0, 1));
+    document.getElementById("giftOpen").addEventListener("click", () => openProduct("gift"));
+
+    let regionIdx = 0, regionTimer;
+    function renderRegions() {
+        document.getElementById("regions").innerHTML = REGIONS.map((r, i) => `
+            <li><button type="button" data-region="${i}" aria-pressed="${i === regionIdx}">
+                <span class="n">0${i + 1}</span>
+                <span><b>${r.n}</b><span class="t"><span>${r.p} · ${r.t}</span></span></span>
+            </button></li>`).join("");
+        document.getElementById("originMedia").insertAdjacentHTML("afterbegin", REGIONS.map((r, i) => `<img src="${U(r.img, 1100)}" alt="${r.n}" loading="lazy" decoding="async" class="${i === 0 ? "on" : ""}">`).join(""));
+        document.querySelectorAll("[data-region]").forEach(b => {
+            b.addEventListener("click", () => { showRegion(+b.dataset.region); clearInterval(regionTimer); });
+            b.addEventListener("mouseenter", () => { if (matchMedia("(hover: hover)").matches) { showRegion(+b.dataset.region); clearInterval(regionTimer); } });
+        });
+        showRegion(0);
+    }
+    function showRegion(i) {
+        regionIdx = i;
+        document.querySelectorAll("[data-region]").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+        document.querySelectorAll("#originMedia img").forEach((im, k) => im.classList.toggle("on", k === i));
+        document.getElementById("originCap").textContent = `${REGIONS[i].n} · ${REGIONS[i].p}`;
+    }
+
+    /* ================= PRODUKTI ================= */
+    const pd = document.getElementById("pd");
+    function openProduct(id) {
+        const p = byId(id);
+        let vi = 0, q = 1;
+        const draw = () => {
+            pd.innerHTML = `
+                <div class="pd-grid">
+                    <div class="pd-media">${media(p, 1100)}</div>
+                    <div class="pd-body">
+                        <button class="pd-close" type="button" data-x aria-label="Mbyll">×</button>
+                        <span class="pd-origin">${esc(p.o)}</span>
+                        <h2 id="pdTitle">${esc(p.n)}</h2>
+                        <p class="pd-desc">${esc(p.d)}</p>
+                        ${p.v.length > 1 ? `<div><span class="pd-label">Madhësia</span><div class="variants">${p.v.map((v, i) => `<button type="button" data-v="${i}" aria-pressed="${i === vi}">${v.l}<small>${lek(v.p)}</small></button>`).join("")}</div></div>` : ""}
+                        <div class="pd-price">${lek(p.v[vi].p * q)}</div>
+                        <div class="pd-buy">
+                            <div class="qty"><button type="button" data-q="-1" aria-label="Më pak">−</button><output>${q}</output><button type="button" data-q="1" aria-label="Më shumë">+</button></div>
+                            <button class="btn btn-forest" type="button" data-buy>Shto në shportë</button>
+                        </div>
+                        <ul class="pd-facts">${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+                    </div>
+                </div>`;
+            pd.querySelector("[data-x]").addEventListener("click", () => pd.close());
+            pd.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { vi = +b.dataset.v; draw(); pd.querySelector(`[data-v="${vi}"]`).focus(); }));
+            pd.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => { q = Math.max(1, Math.min(p.stock || 20, q + +b.dataset.q)); draw(); pd.querySelector(`[data-q="${b.dataset.q}"]`).focus(); }));
+            pd.querySelector("[data-buy]").addEventListener("click", () => { addToCart(p.id, vi, q); pd.close(); });
+        };
+        draw();
+        pd.showModal();
+    }
+    pd.addEventListener("click", e => { if (e.target === pd) pd.close(); });
+
+    /* ================= SHPORTA ================= */
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("terra-cart") || "[]").filter(l => byId(l.id) && byId(l.id).v[l.v]); } catch (e) { cart = []; }
+    let step = "cart"; // cart | checkout | done
+    let lastOrder = null;
+
+    const save = () => { try { localStorage.setItem("terra-cart", JSON.stringify(cart)); } catch (e) {} };
+    const lineKey = (id, v) => `${id}:${v}`;
+    const subtotal = () => cart.reduce((s, l) => s + byId(l.id).v[l.v].p * l.q, 0);
+    const count = () => cart.reduce((s, l) => s + l.q, 0);
+
+    function addToCart(id, v, q) {
+        const p = byId(id);
+        const ex = cart.find(l => lineKey(l.id, l.v) === lineKey(id, v));
+        const max = p.stock || 20;
+        if (ex) ex.q = Math.min(max, ex.q + q); else cart.push({ id, v, q: Math.min(max, q) });
+        save(); renderCount();
+        const b = document.getElementById("cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+        toast(`U shtua: ${p.n}`);
+    }
+    function renderCount() { document.getElementById("cartCount").textContent = count(); }
+
+    const drawer = document.getElementById("drawer");
+    document.getElementById("cartBtn").addEventListener("click", () => { if (step === "done") step = "cart"; renderDrawer(); drawer.showModal(); document.body.classList.add("locked"); });
+    document.getElementById("drClose").addEventListener("click", () => drawer.close());
+    drawer.addEventListener("close", () => document.body.classList.remove("locked"));
+    drawer.addEventListener("click", e => { if (e.target === drawer) drawer.close(); });
+
+    function shippingFor(city) { return subtotal() >= FREE_SHIP ? 0 : city === "Tiranë" ? SHIPPING.tirana : SHIPPING.other; }
+
+    function renderDrawer() {
+        const sub = subtotal();
+        const left = Math.max(0, FREE_SHIP - sub);
+        document.getElementById("shipBar").innerHTML = step === "done" ? "" : left > 0
+            ? `Edhe <b>${lek(left)}</b> për transport falas<div class="ship-track"><div class="ship-fill" style="width:${Math.min(100, sub / FREE_SHIP * 100)}%"></div></div>`
+            : `<b>Transporti është falas</b> për këtë porosi ✓<div class="ship-track"><div class="ship-fill" style="width:100%"></div></div>`;
+        document.getElementById("shipBar").hidden = step === "done" || !cart.length;
+
+        const body = document.getElementById("drBody"), foot = document.getElementById("drFoot");
+
+        if (step === "done") {
+            body.innerHTML = `<div class="done"><div class="ok">✓</div><h3>Faleminderit!</h3><p>Porosia <b>${lastOrder}</b> u përgatit dhe u hap në WhatsApp. Ju telefonojmë për konfirmim brenda ditës.</p></div>`;
+            foot.innerHTML = `<button class="btn btn-forest" type="button" id="contShop">Vazhdo blerjet</button>`;
+            document.getElementById("contShop").addEventListener("click", () => { step = "cart"; drawer.close(); });
+            return;
+        }
+        if (!cart.length) {
+            body.innerHTML = `<div class="dr-empty"><p>Shporta është bosh.</p></div>`;
+            foot.innerHTML = `<button class="btn btn-forest" type="button" id="goShop">Shiko produktet</button>`;
+            document.getElementById("goShop").addEventListener("click", () => { drawer.close(); document.getElementById("shop").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
+            step = "cart";
+            return;
+        }
+
+        if (step === "cart") {
+            body.innerHTML = cart.map((l, i) => {
+                const p = byId(l.id), v = p.v[l.v];
+                return `<div class="line">
+                    <div class="line-thumb">${media(p, 200)}</div>
+                    <div><b>${esc(p.n)}</b><small>${v.l} · ${lek(v.p)}</small>
+                        <div class="qty"><button type="button" data-lq="-1" data-i="${i}" aria-label="Më pak">−</button><output>${l.q}</output><button type="button" data-lq="1" data-i="${i}" aria-label="Më shumë">+</button></div></div>
+                    <div class="line-right">${lek(v.p * l.q)}<button class="line-rm" type="button" data-rm="${i}">Hiq</button></div>
+                </div>`;
+            }).join("");
+            foot.innerHTML = `
+                <div class="sum"><span>Nëntotali</span><span>${lek(sub)}</span></div>
+                <div class="sum"><span>Transporti</span><span>${sub >= FREE_SHIP ? "Falas" : `nga ${lek(SHIPPING.tirana)}`}</span></div>
+                <button class="btn btn-forest" type="button" id="toCheckout">Vazhdo te porosia →</button>`;
+            body.querySelectorAll("[data-lq]").forEach(b => b.addEventListener("click", () => {
+                const l = cart[+b.dataset.i], max = byId(l.id).stock || 20;
+                l.q = Math.max(0, Math.min(max, l.q + +b.dataset.lq));
+                if (!l.q) cart.splice(+b.dataset.i, 1);
+                save(); renderCount(); renderDrawer();
+                const again = body.querySelector(`[data-lq="${b.dataset.lq}"][data-i="${b.dataset.i}"]`); if (again) again.focus();
+            }));
+            body.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => { cart.splice(+b.dataset.rm, 1); save(); renderCount(); renderDrawer(); }));
+            document.getElementById("toCheckout").addEventListener("click", () => { step = "checkout"; renderDrawer(); document.getElementById("coName").focus(); });
+            return;
+        }
+
+        // checkout
+        body.innerHTML = `
+            <form class="co" id="coForm" novalidate>
+                <button type="button" class="back" id="backCart">← Kthehu te shporta</button>
+                <div><label for="coName">Emri dhe mbiemri</label><input id="coName" autocomplete="name"></div>
+                <div><label for="coPhone">Telefoni</label><input id="coPhone" type="tel" autocomplete="tel" placeholder="06X XXX XXXX"></div>
+                <div><label for="coCity">Qyteti</label><select id="coCity">${CITIES.map(c => `<option>${c}</option>`).join("")}</select></div>
+                <div><label for="coAddr">Adresa</label><textarea id="coAddr" autocomplete="street-address" placeholder="Rruga, pallati, shkalla, apartamenti"></textarea></div>
+                <div><span class="pd-label">Pagesa</span><div class="pay">
+                    <label><input type="radio" name="pay" value="cod" checked> Pagesë në dorëzim (cash)</label>
+                    <label><input type="radio" name="pay" value="bank"> Transfertë bankare</label>
+                </div></div>
+                <p class="co-err" id="coErr" role="alert"></p>
+            </form>`;
+        const updateTotals = () => {
+            const city = document.getElementById("coCity").value, ship = shippingFor(city);
+            foot.innerHTML = `
+                <div class="sum"><span>Nëntotali</span><span>${lek(sub)}</span></div>
+                <div class="sum"><span>Transporti (${esc(city)})</span><span>${ship ? lek(ship) : "Falas"}</span></div>
+                <div class="sum total"><span>Totali</span><span>${lek(sub + ship)}</span></div>
+                <button class="btn btn-honey" type="submit" form="coForm">Konfirmo porosinë</button>`;
+        };
+        document.getElementById("coCity").addEventListener("change", updateTotals);
+        document.getElementById("backCart").addEventListener("click", () => { step = "cart"; renderDrawer(); });
+        updateTotals();
+        document.getElementById("coForm").addEventListener("submit", e => {
+            e.preventDefault();
+            const err = document.getElementById("coErr");
+            const name = document.getElementById("coName").value.trim();
+            const phone = document.getElementById("coPhone").value.trim();
+            const city = document.getElementById("coCity").value;
+            const addr = document.getElementById("coAddr").value.trim();
+            const pay = document.querySelector('input[name="pay"]:checked').value;
+            if (!name) { err.textContent = "Shkruani emrin tuaj."; document.getElementById("coName").focus(); return; }
+            if (phone.replace(/\D/g, "").length < 9) { err.textContent = "Shkruani një numër telefoni të saktë."; document.getElementById("coPhone").focus(); return; }
+            if (addr.length < 6) { err.textContent = "Shkruani adresën e plotë të dërgesës."; document.getElementById("coAddr").focus(); return; }
+            const ship = shippingFor(city), total = sub + ship;
+            const d = new Date();
+            lastOrder = `TA-${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`;
+            const lines = cart.map(l => { const p = byId(l.id), v = p.v[l.v]; return `• ${l.q} × ${p.n} (${v.l}) — ${lek(v.p * l.q)}`; }).join("\n");
+            const msg = `Porosi e re në Terra Alba: ${lastOrder}\n\n${lines}\n\nNëntotali: ${lek(sub)}\nTransporti: ${ship ? lek(ship) : "Falas"}\nTOTALI: ${lek(total)}\nPagesa: ${pay === "cod" ? "Në dorëzim" : "Transfertë bankare"}\n\nEmri: ${name}\nTelefoni: ${phone}\nQyteti: ${city}\nAdresa: ${addr}`;
+            window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+            cart = []; save(); renderCount();
+            step = "done"; renderDrawer();
+        });
+    }
+
+    /* ================= SHFAQJA GJATË SCROLL ================= */
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -40px 0px" }) : null;
+    const observe = () => document.querySelectorAll(".rv:not(.in), .wipe:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+    const cio = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = REDUCED ? 0 : 1400;
+        (function tick(t) {
+            const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+            el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+        cio.unobserve(el);
+    }), { threshold: .6 }) : null;
+
+    /* ================= SCROLL: paralaks & butoni lart ================= */
+    const toTop = document.getElementById("toTop"), ring = document.getElementById("toTopRing"), bandMedia = document.getElementById("bandMedia");
+    let ticking = false;
+    function onScroll() {
+        const y = scrollY;
+        toTop.classList.toggle("show", y > innerHeight * .8);
+        ring.style.strokeDashoffset = 163.4 * (1 - Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+        if (!REDUCED) {
+            const r = bandMedia.parentElement.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) bandMedia.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -.14}px)`;
+        }
+        ticking = false;
+    }
+    addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); document.querySelector(".logo").focus({ preventScroll: true }); });
+
+    /* ================= FILLIMI ================= */
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCatRow(); renderCats(); renderGrid(); renderCount(); renderRegions();
+    observe();
+    document.querySelectorAll("[data-count]").forEach(c => cio ? cio.observe(c) : (c.textContent = c.dataset.count));
+    onScroll();
+    if (!REDUCED) regionTimer = setInterval(() => showRegion((regionIdx + 1) % REGIONS.length), 5000);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("hero").classList.add("go")));
+})();
+</script>
+</body>
+</html>

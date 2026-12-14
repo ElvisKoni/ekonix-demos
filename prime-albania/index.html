@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Albania Real Estate — Tiranë, Durrës, Vlorë, Sarandë</title>
+<meta name="description" content="Prime Albania Real Estate — apartamente, vila dhe zyra të zgjedhura, në shitje dhe me qira në Tiranë, Durrës, Vlorë dhe Sarandë.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600;62..125,800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   PRIME ALBANIA REAL ESTATE — demo nga EKONIX
+========================================================= */
+:root {
+    --concrete: #efefec;
+    --paper: #fafaf8;
+    --ink: #111111;
+    --ink-2: #2b2b2b;
+    --muted: #6b6b66;
+    --signal: #ff5b2e;
+    --signal-dark: #e0441a;
+    --line: rgba(17, 17, 17, .14);
+    --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --wrap: min(1320px, calc(100% - 48px));
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+.wrap { width: var(--wrap); margin: 0 auto; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+.display { font-stretch: 125%; font-weight: 800; letter-spacing: -.035em; line-height: .95; text-transform: uppercase; margin: 0; }
+h2.display { font-size: clamp(36px, 5vw, 72px); }
+.label { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.label::before { content: ""; width: 10px; height: 10px; background: var(--signal); }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px; }
+.sec-head p { margin: 0; max-width: 46ch; color: var(--muted); font-size: 18px; }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 50px; padding: 0 22px; border: 0; border-radius: 0;
+    font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(4px); }
+.btn-signal { background: var(--signal); color: var(--ink); }
+.btn-signal:hover { background: var(--signal-dark); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: var(--ink-2); }
+.btn-line { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-line:hover { background: var(--ink); color: #fff; }
+
+input, select {
+    min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 0;
+    background: #fff; font-size: 15px; width: 100%;
+}
+select { -webkit-appearance: none; appearance: none; padding-right: 34px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23111' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center; }
+input:focus, select:focus { outline: none; border-color: var(--ink); }
+
+/* ---------- Shfaqja gjatë scroll ---------- */
+.rv { opacity: 0; transform: translateY(30px); transition: opacity .8s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.wipe { position: relative; overflow: hidden; }
+.wipe::after { content: ""; position: absolute; inset: 0; z-index: 4; background: var(--signal); transform-origin: right; transition: transform 1.1s var(--ease); transition-delay: var(--d, 0s); pointer-events: none; }
+.wipe.in::after { transform: scaleX(0); }
+
+/* ---------- Header ---------- */
+.header { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+.header-inner { width: var(--wrap); margin: 0 auto; height: 68px; display: flex; align-items: center; gap: 24px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; }
+.logo svg { width: 34px; height: 34px; flex: none; }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-text b { font-stretch: 125%; font-weight: 800; font-size: 19px; letter-spacing: -.03em; }
+.logo-text small { margin-top: 5px; font-size: 9.5px; font-weight: 600; letter-spacing: .42em; color: var(--muted); }
+.nav { display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
+.nav a { position: relative; text-decoration: none; padding: 4px 0; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.nav a:hover::after { transform: scaleX(1); }
+.lang { display: flex; border: 1.5px solid var(--ink); }
+.lang button { min-width: 42px; min-height: 36px; border: 0; background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.saved-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--ink); background: transparent; font-weight: 600; font-size: 14px; cursor: pointer; }
+.saved-btn[aria-pressed="true"] { background: var(--signal); }
+.saved-btn svg { width: 16px; height: 16px; }
+
+/* ---------- Hero me foto që ndërrohen ---------- */
+.hero { position: relative; min-height: max(640px, calc(100svh - 68px)); display: flex; align-items: flex-end; color: #fff; background: var(--ink); overflow: hidden; border-bottom: 1.5px solid var(--ink); }
+.slides { position: absolute; inset: 0; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+.slide.on { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.slide.on img { animation: kb 8s linear forwards; }
+@keyframes kb { from { transform: scale(1.12) translate3d(0, 0, 0); } to { transform: scale(1) translate3d(-1.5%, -1%, 0); } }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 10, 10, .88) 0%, rgba(10, 10, 10, .35) 45%, rgba(10, 10, 10, .15) 70%, rgba(10, 10, 10, .45) 100%); }
+.hero-inner { position: relative; z-index: 2; width: var(--wrap); margin: 0 auto; padding: 120px 0 48px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 420px); gap: 48px; align-items: end; }
+.hero h1 { font-size: clamp(44px, 6.6vw, 104px); }
+.hero h1 span { color: var(--signal); display: block; }
+.hero-count { font-size: 18px; max-width: 40ch; margin: 28px 0 0; color: rgba(255, 255, 255, .82); }
+.hero-count b { font-stretch: 125%; color: #fff; }
+.intro { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
+.go .intro { opacity: 1; transform: none; }
+.hero-search { background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 14px 14px 0 var(--signal); }
+.hero-search h2 { margin: 0; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); }
+.seg button { min-height: 48px; border: 0; background: transparent; font-weight: 600; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.hero-search label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+.hero-search .btn { width: 100%; margin-top: 4px; min-height: 56px; font-size: 16px; }
+.slide-meta { position: absolute; z-index: 3; left: 0; right: 0; top: 28px; width: var(--wrap); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.slide-place { display: inline-flex; align-items: center; gap: 10px; }
+.slide-place::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+.bars { display: flex; gap: 6px; }
+.bars button { position: relative; width: 44px; height: 24px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.bars button::before, .bars button i { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(255, 255, 255, .3); }
+.bars button i { right: auto; width: 0; background: #fff; }
+.bars button.on i { animation: bar 6s linear forwards; }
+.bars button.done i { width: 100%; }
+@keyframes bar { to { width: 100%; } }
+
+/* ---------- Shiriti me numra ---------- */
+.stats { background: var(--ink); color: #fff; }
+.stats-inner { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 34px 24px 30px; border-left: 1px solid rgba(255, 255, 255, .14); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; font-stretch: 125%; font-weight: 800; font-size: clamp(34px, 4vw, 56px); letter-spacing: -.04em; line-height: 1; }
+.stat b sup { font-size: .45em; color: var(--signal); vertical-align: top; }
+.stat > span { display: block; margin-top: 10px; font-size: 14px; color: #b9b9b3; }
+
+/* ---------- Qytetet ---------- */
+.cities { padding: 110px 0 40px; }
+.city-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.city { position: relative; aspect-ratio: 3 / 4; border: 1.5px solid var(--ink); background: var(--concrete); color: #fff; text-align: left; padding: 0; cursor: pointer; overflow: hidden; }
+.city img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.city:hover img { transform: scale(1.08); }
+.city::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(10, 10, 10, .78), transparent 60%); }
+.city-txt { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 18px; display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+.city-txt b { font-stretch: 125%; font-weight: 800; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.03em; text-transform: uppercase; line-height: 1; }
+.city-txt span { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.city .go-ic { position: absolute; z-index: 2; right: 14px; top: 14px; width: 42px; height: 42px; display: grid; place-items: center; background: var(--signal); color: var(--ink); transform: translate(10px, -10px) scale(.6); opacity: 0; transition: transform .45s var(--ease), opacity .3s ease; }
+.city:hover .go-ic { transform: none; opacity: 1; }
+
+/* ---------- Listimet ---------- */
+.listings { padding: 80px 0 110px; }
+.list-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
+.filters { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 18px; }
+.filters h2 { font-size: 15px; font-weight: 700; margin: 0; display: flex; justify-content: space-between; align-items: center; }
+.filters .reset { border: 0; background: none; font-size: 13px; text-decoration: underline; cursor: pointer; color: var(--muted); padding: 8px 0; }
+.filters label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: 40px; min-width: 48px; padding: 0 12px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+.chips button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.filters-toggle { display: none; }
+
+.results-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1.5px solid var(--ink); }
+.results-bar p { margin: 0; font-weight: 600; }
+.results-bar select { width: auto; min-width: 200px; }
+.share-btn { border: 0; background: none; font-size: 14px; text-decoration: underline; cursor: pointer; color: var(--muted); min-height: 44px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--ink); transition: transform .45s var(--ease), box-shadow .45s var(--ease); animation: cardIn .7s var(--ease) backwards; animation-delay: var(--d, 0s); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(24px); } }
+.card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--ink); }
+.card-media { position: relative; aspect-ratio: 4 / 3; border-bottom: 1.5px solid var(--ink); overflow: hidden; }
+.card-open { position: absolute; inset: 0; z-index: 3; border: 0; background: transparent; cursor: pointer; }
+.card-open:focus-visible { outline-offset: -4px; }
+.badge { position: absolute; left: 0; top: 0; z-index: 4; padding: 6px 10px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.badge.rent { background: var(--signal); color: var(--ink); }
+.fav { position: absolute; right: 10px; top: 10px; z-index: 4; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; display: grid; place-items: center; cursor: pointer; transition: transform .3s var(--ease); }
+.fav:hover { transform: scale(1.1); }
+.fav svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2; }
+.fav[aria-pressed="true"] svg { fill: var(--signal); stroke: var(--signal); }
+.photos-n { position: absolute; z-index: 4; right: 10px; bottom: 10px; padding: 4px 8px; background: rgba(17, 17, 17, .75); color: #fff; font-size: 12px; font-weight: 600; }
+.card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.card-price { font-stretch: 125%; font-weight: 800; font-size: 24px; letter-spacing: -.02em; }
+.card-price small { font-stretch: 100%; font-weight: 500; font-size: 14px; color: var(--muted); letter-spacing: 0; }
+.card-title { font-weight: 600; margin: 0; }
+.card-loc { color: var(--muted); font-size: 14px; margin: 0; }
+.specs { display: flex; gap: 0; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
+.specs span { flex: 1; }
+.specs b { display: block; font-size: 16px; }
+.empty { grid-column: 1 / -1; padding: 60px 24px; text-align: center; border: 1.5px dashed var(--line); }
+.empty p { margin: 0 0 18px; font-size: 18px; }
+
+/* ---------- Foto e pronës (ilustrimi mbetet poshtë si rezervë) ---------- */
+.ph { position: absolute; inset: 0; background: var(--concrete); }
+.ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s ease, transform 1.2s var(--ease); }
+.ph img.missing { display: none; }
+.ph img.alt { opacity: 0; }
+.card:hover .ph img { transform: scale(1.05); }
+.card:hover .ph img.alt { opacity: 1; }
+
+/* ---------- Prona e javës ---------- */
+.featured { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); background: var(--concrete); }
+.feat-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 640px; }
+.feat-media { position: relative; overflow: hidden; border-right: 1.5px solid var(--ink); }
+.feat-media img { position: absolute; left: 0; right: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; }
+.feat-tag { position: absolute; z-index: 5; left: 0; top: 0; padding: 10px 16px; background: var(--signal); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: .02em; }
+.feat-body { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.feat-body h2 { font-size: clamp(34px, 3.8vw, 56px); }
+.feat-price { font-stretch: 125%; font-weight: 800; font-size: 40px; letter-spacing: -.03em; line-height: 1; }
+.feat-body p { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 46ch; }
+.feat-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: #fff; }
+.feat-specs div { padding: 14px; border-right: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.feat-specs div:last-child { border-right: 0; }
+.feat-specs b { display: block; font-size: 20px; color: var(--ink); font-stretch: 125%; }
+.feat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Detajet ---------- */
+dialog.detail { width: min(1120px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); overflow: auto; }
+dialog.detail[open] { animation: dlgIn .45s var(--ease); }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(24px); } }
+dialog.detail::backdrop { background: rgba(17, 17, 17, .7); backdrop-filter: blur(4px); }
+.d-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.d-gallery { border-right: 1.5px solid var(--ink); display: flex; flex-direction: column; }
+.d-main { position: relative; flex: 1; min-height: 440px; background: var(--concrete); overflow: hidden; }
+.d-main .ph img { opacity: 0; transition: opacity .5s ease; }
+.d-main .ph img.on { opacity: 1; }
+.d-nav { position: absolute; z-index: 5; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 1.5px solid var(--ink); background: #fff; font-size: 20px; font-weight: 600; cursor: pointer; }
+.d-nav.prev { left: 12px; }
+.d-nav.next { right: 12px; }
+.d-count { position: absolute; z-index: 5; left: 12px; bottom: 12px; padding: 5px 10px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; }
+.d-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); }
+.d-thumbs button { position: relative; aspect-ratio: 16 / 10; border: 0; border-right: 1.5px solid var(--ink); padding: 0; cursor: pointer; background: var(--concrete); overflow: hidden; }
+.d-thumbs button:last-child { border-right: 0; }
+.d-thumbs img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .3s ease; }
+.d-thumbs button[aria-current="true"] img, .d-thumbs button:hover img { opacity: 1; }
+.d-thumbs button[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--signal); }
+.d-body { position: relative; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.d-close { position: absolute; right: 12px; top: 12px; z-index: 5; width: 44px; height: 44px; border: 1.5px solid var(--ink); background: #fff; font-size: 22px; cursor: pointer; }
+.d-ref { font-size: 13px; color: var(--muted); }
+.d-title { font-size: 26px; font-weight: 700; margin: 0; line-height: 1.15; padding-right: 40px; }
+.d-price { font-stretch: 125%; font-weight: 800; font-size: 36px; letter-spacing: -.03em; line-height: 1; }
+.d-price small { display: block; margin-top: 6px; font-stretch: 100%; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.d-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--ink); }
+.d-specs div { padding: 12px; border-right: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.d-specs div:last-child { border-right: 0; }
+.d-specs b { display: block; font-size: 18px; color: var(--ink); }
+.d-desc { margin: 0; color: var(--ink-2); }
+.d-feats { display: flex; flex-wrap: wrap; gap: 6px; }
+.d-feats span { padding: 6px 10px; background: var(--concrete); font-size: 13px; font-weight: 500; }
+.mort { border: 1.5px solid var(--ink); padding: 18px; background: #fff; }
+.mort h3 { margin: 0 0 12px; font-size: 15px; }
+.mort-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mort label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 4px; }
+.mort input { min-height: 44px; }
+.mort-out { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.mort-out b { font-stretch: 125%; font-size: 26px; font-weight: 800; }
+.mort-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.d-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.d-actions .btn { flex: 1; }
+.d-actions [data-fav][aria-pressed="true"] { background: var(--signal); }
+
+/* ---------- Si punojmë ---------- */
+.process { padding: 110px 0; }
+.proc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: #fff; }
+.proc { padding: 32px 28px 36px; border-right: 1.5px solid var(--ink); transition: background .35s ease, color .35s ease; }
+.proc:last-child { border-right: 0; }
+.proc:hover { background: var(--ink); color: #fff; }
+.proc:hover p { color: #c9c9c3; }
+.proc b { display: block; font-stretch: 125%; font-weight: 800; font-size: 56px; letter-spacing: -.04em; line-height: 1; color: var(--signal); margin-bottom: 30px; }
+.proc h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; }
+.proc p { margin: 0; color: var(--muted); font-size: 15px; transition: color .35s ease; }
+
+/* ---------- Shit pronën ---------- */
+.sell { background: var(--signal); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 100px 0; position: relative; overflow: hidden; }
+.sell::before { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border: 1.5px solid rgba(17, 17, 17, .25); border-radius: 50%; }
+.sell::after { content: ""; position: absolute; right: -40px; top: -40px; width: 260px; height: 260px; border: 1.5px solid rgba(17, 17, 17, .25); border-radius: 50%; }
+.sell-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.sell p { font-size: 19px; max-width: 42ch; margin: 22px 0 0; }
+.sell .label { color: var(--ink); }
+.sell .label::before { background: var(--ink); }
+.sell-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: var(--paper); border: 1.5px solid var(--ink); padding: 24px; box-shadow: 12px 12px 0 var(--ink); }
+.sell-form label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+.sell-form input, .sell-form select { border-color: var(--ink); }
+.sell-form .full { grid-column: 1 / -1; }
+.sell-form .btn { grid-column: 1 / -1; min-height: 56px; }
+.sell-err { grid-column: 1 / -1; margin: 0; min-height: 1.2em; font-weight: 600; font-size: 14px; color: var(--signal-dark); }
+
+/* ---------- Footer ---------- */
+.foot { background: var(--ink); color: #b9b9b3; padding: 90px 0 84px; font-size: 15px; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+.foot .logo { color: #fff; margin-bottom: 20px; }
+.foot .logo-text small { color: #8d8d87; }
+.foot-about p { margin: 0 0 24px; max-width: 34ch; }
+.foot h3 { font-size: 13px; font-weight: 700; margin: 0 0 16px; text-transform: uppercase; letter-spacing: .1em; color: #fff; }
+.foot p { margin: 0 0 6px; }
+.foot a { text-decoration: none; transition: color .2s ease; }
+.foot a:hover { color: var(--signal); }
+.foot-bottom { margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; }
+
+/* ---------- Butonat lundrues ---------- */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 70; padding: 12px 18px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 56; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--signal); color: var(--ink); cursor: pointer; box-shadow: 0 12px 30px rgba(17, 17, 17, .25); display: grid; place-items: center; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .4s ease, transform .5s var(--ease); }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.to-top .ring circle { fill: none; stroke-width: 2.5; }
+.to-top .ring .bg { stroke: rgba(17, 17, 17, .15); }
+.to-top .ring .fg { stroke: var(--ink); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: 163.4; }
+.to-top .arrow { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+.to-top:hover .arrow { transform: translateY(-3px); }
+
+.concept-badge { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #08090d; color: #f5f7fb; font: 600 12px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.concept-badge b { color: #9f8bff; }
+
+/* ---------- Përgjegjshmëria ---------- */
+@media (max-width: 1120px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .city { aspect-ratio: 4 / 3; }
+    .proc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proc:nth-child(2) { border-right: 0; }
+    .proc:nth-child(-n+2) { border-bottom: 1.5px solid var(--ink); }
+}
+@media (max-width: 900px) {
+    .nav { display: none; }
+    .hero { min-height: 0; }
+    .hero-inner { grid-template-columns: minmax(0, 1fr); padding: 110px 0 36px; gap: 36px; }
+    .hero-search { box-shadow: 10px 10px 0 var(--signal); }
+    .stats-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, .14); }
+    .list-layout { grid-template-columns: minmax(0, 1fr); }
+    .filters { position: static; display: none; padding: 18px; border: 1.5px solid var(--ink); background: #fff; }
+    .filters.open { display: flex; }
+    .filters-toggle { display: inline-flex; }
+    .feat-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .feat-media { aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1.5px solid var(--ink); }
+    .feat-body { padding: 40px 0 48px; width: var(--wrap); margin: 0 auto; }
+    .d-grid { grid-template-columns: minmax(0, 1fr); }
+    .d-gallery { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+    .d-main { min-height: 280px; aspect-ratio: 4 / 3; }
+    .sell-grid { grid-template-columns: minmax(0, 1fr); }
+    .foot-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .foot-about { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+    :root { --wrap: calc(100% - 28px); }
+    .header-inner { gap: 10px; }
+    .logo-text b { font-size: 16px; }
+    .logo-text small { font-size: 8px; letter-spacing: .34em; }
+    .logo svg { width: 30px; height: 30px; }
+    .saved-btn span { display: none; }
+    .hero-inner { padding-top: 96px; }
+    .hero-count { font-size: 16px; }
+    .hero-search { padding: 18px; box-shadow: 8px 8px 0 var(--signal); margin-right: 8px; }
+    .slide-meta { top: 18px; }
+    .bars button { width: 28px; }
+    .stat { padding: 24px 14px 22px; }
+    .stat > span { font-size: 13px; }
+    .cities { padding: 80px 0 24px; }
+    .city-grid { gap: 10px; }
+    .city-txt { left: 12px; right: 12px; bottom: 12px; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .results-bar select { min-width: 0; flex: 1 1 100%; }
+    .feat-specs, .d-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feat-specs div:nth-child(2), .d-specs div:nth-child(2) { border-right: 0; }
+    .feat-specs div:nth-child(-n+2), .d-specs div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .feat-price { font-size: 32px; }
+    .d-body { padding: 22px 18px; }
+    .mort-grid { grid-template-columns: minmax(0, 1fr); }
+    .process { padding: 80px 0; }
+    .proc-grid { grid-template-columns: minmax(0, 1fr); }
+    .proc { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+    .proc:last-child { border-bottom: 0; }
+    .sell { padding: 72px 0; }
+    .sell-form { grid-template-columns: minmax(0, 1fr); padding: 18px; box-shadow: 8px 8px 0 var(--ink); margin-right: 8px; }
+    .foot { padding: 70px 0 90px; }
+    .foot-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .to-top { right: 14px; bottom: 16px; width: 50px; height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .rv, .intro { opacity: 1; transform: none; }
+    .wipe::after { display: none; }
+    .slide img { transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="#top" class="logo" aria-label="Prime Albania Real Estate">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#ff5b2e"/><path d="M7 26V14l10-7 10 7v12" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="miter"/><path d="M13 26v-8h8v8" fill="none" stroke="#111" stroke-width="2.6"/></svg>
+            <span class="logo-text"><b>PRIME ALBANIA</b><small>REAL ESTATE</small></span>
+        </a>
+        <nav class="nav" aria-label="Kryesore">
+            <a href="#listings" data-i18n="nav_list">Pronat</a>
+            <a href="#cities" data-i18n="nav_cities">Qytetet</a>
+            <a href="#sell" data-i18n="nav_sell">Shit pronën</a>
+            <a href="#contact" data-i18n="nav_contact">Kontakt</a>
+        </nav>
+        <button class="saved-btn" type="button" id="savedBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span data-i18n="saved">Të ruajturat</span> <b id="savedCount">0</b>
+        </button>
+        <div class="lang" role="group" aria-label="Gjuha / Language">
+            <button type="button" data-lang="sq" aria-pressed="true">SQ</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+    </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="slides" id="slides"></div>
+    <div class="hero-shade"></div>
+    <div class="slide-meta intro" style="--d:.7s">
+        <span class="slide-place" id="slidePlace"></span>
+        <div class="bars" id="bars"></div>
+    </div>
+    <div class="hero-inner">
+        <div>
+            <h1 class="display intro" style="--d:.15s" data-i18n="hero_title">Prona të zgjedhura, <span>nga Tirana në Jon.</span></h1>
+            <p class="hero-count intro" style="--d:.3s" id="heroCount"></p>
+        </div>
+        <form class="hero-search intro" style="--d:.45s" id="heroSearch" novalidate>
+            <h2 data-i18n="search_t">Kërkoni pronën tuaj</h2>
+            <div class="seg" role="group" aria-label="Shitje ose qira">
+                <button type="button" data-deal="sale" aria-pressed="true" data-i18n="sale">Në shitje</button>
+                <button type="button" data-deal="rent" aria-pressed="false" data-i18n="rent">Me qira</button>
+            </div>
+            <div>
+                <label for="hCity" data-i18n="city">Qyteti</label>
+                <select id="hCity"></select>
+            </div>
+            <div>
+                <label for="hType" data-i18n="type">Lloji</label>
+                <select id="hType"></select>
+            </div>
+            <button class="btn btn-signal" type="submit" id="heroBtn"></button>
+        </form>
+    </div>
+</section>
+
+<!-- NUMRAT -->
+<div class="stats">
+    <div class="stats-inner">
+        <div class="stat rv"><b><span data-count="18" id="statProps">0</span></b><span data-i18n="st1">prona aktive tani</span></div>
+        <div class="stat rv" style="--d:.1s"><b><span data-count="4">0</span></b><span data-i18n="st2">qytete, nga Tirana në Sarandë</span></div>
+        <div class="stat rv" style="--d:.2s"><b><span data-count="640">0</span><sup>+</sup></b><span data-i18n="st3">familje në shtëpi të re</span></div>
+        <div class="stat rv" style="--d:.3s"><b><span data-count="2014">0</span></b><span data-i18n="st4">në treg që nga viti</span></div>
+    </div>
+</div>
+
+<!-- QYTETET -->
+<section class="cities" id="cities">
+    <div class="wrap">
+        <div class="sec-head">
+            <div class="rv">
+                <span class="label" data-i18n="ct_k">Ku do të jetoni?</span>
+                <h2 class="display" data-i18n="ct_title">Katër qytete, një agjenci</h2>
+            </div>
+            <p class="rv" style="--d:.1s" data-i18n="ct_text">Nga apartamentet në zemër të Tiranës te vilat me pamje nga Joni. Zgjidhni qytetin dhe shikoni pronat.</p>
+        </div>
+        <div class="city-grid" id="cityGrid"></div>
+    </div>
+</section>
+
+<!-- LISTIMET -->
+<section class="listings" id="listings">
+    <div class="wrap list-layout">
+        <aside class="filters" id="filters" aria-label="Filtrat">
+            <h2><span data-i18n="filters">Filtrat</span> <button type="button" class="reset" id="resetBtn" data-i18n="reset">Pastro</button></h2>
+            <div>
+                <label data-i18n="deal">Oferta</label>
+                <div class="chips" id="fDeal"></div>
+            </div>
+            <div>
+                <label for="fCity" data-i18n="city">Qyteti</label>
+                <select id="fCity"></select>
+            </div>
+            <div>
+                <label for="fType" data-i18n="type">Lloji</label>
+                <select id="fType"></select>
+            </div>
+            <div>
+                <label data-i18n="rooms">Dhoma gjumi</label>
+                <div class="chips" id="fBeds"></div>
+            </div>
+            <div>
+                <label data-i18n="price">Çmimi (€)</label>
+                <div class="row2">
+                    <input id="fMin" type="number" inputmode="numeric" min="0" step="1000" data-i18n-ph="min" placeholder="Min">
+                    <input id="fMax" type="number" inputmode="numeric" min="0" step="1000" data-i18n-ph="max" placeholder="Max">
+                </div>
+            </div>
+            <div>
+                <label for="fSize" data-i18n="size">Sipërfaqja min. (m²)</label>
+                <input id="fSize" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+            </div>
+        </aside>
+
+        <div>
+            <div class="results-bar">
+                <p id="resultCount" aria-live="polite"></p>
+                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-line filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filters" data-i18n="filters">Filtrat</button>
+                    <button type="button" class="share-btn" id="shareBtn" data-i18n="share">Kopjo linkun e kërkimit</button>
+                    <select id="sort" aria-label="Rendit">
+                        <option value="new" data-i18n="s_new">Më të rejat</option>
+                        <option value="asc" data-i18n="s_asc">Çmimi: nga më i ulëti</option>
+                        <option value="desc" data-i18n="s_desc">Çmimi: nga më i larti</option>
+                        <option value="ppm" data-i18n="s_ppm">€/m²: nga më i ulëti</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid" id="grid"></div>
+        </div>
+    </div>
+</section>
+
+<!-- PRONA E JAVËS -->
+<section class="featured" id="featured">
+    <div class="feat-grid">
+        <div class="feat-media wipe" id="featMedia"><span class="feat-tag" data-i18n="ft_tag">Prona e javës</span></div>
+        <div class="feat-body">
+            <span class="label rv" id="featLoc"></span>
+            <h2 class="display rv" style="--d:.05s" data-i18n="ft_title">Vilë mbi gjirin e Radhimës</h2>
+            <div class="feat-price rv" style="--d:.1s" id="featPrice"></div>
+            <p class="rv" style="--d:.15s" data-i18n="ft_text">Tre dhoma gjumi, pishinë infinity dhe një tarracë ku dielli perëndon drejt e në det. Dhjetë minuta nga Lungomare e Vlorës.</p>
+            <div class="feat-specs rv" style="--d:.2s" id="featSpecs"></div>
+            <div class="feat-actions rv" style="--d:.25s">
+                <button class="btn btn-ink" type="button" id="featOpen"><span data-i18n="ft_open">Shiko detajet dhe fotot</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <a class="btn btn-line" id="featVisit" target="_blank" rel="noopener" data-i18n="ft_visit">Kërko vizitë</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SI PUNOJMË -->
+<section class="process">
+    <div class="wrap">
+        <div class="sec-head">
+            <div class="rv">
+                <span class="label" data-i18n="pr_k">Si punojmë</span>
+                <h2 class="display" data-i18n="pr_title">Nga kërkimi te çelësat</h2>
+            </div>
+            <p class="rv" style="--d:.1s" data-i18n="pr_text">Një agjent i vetëm ju shoqëron nga vizita e parë deri te noteri. Pa surpriza dhe pa letra të humbura.</p>
+        </div>
+        <div class="proc-grid">
+            <div class="proc rv"><b>01</b><h3 data-i18n="p1t">Na tregoni çfarë kërkoni</h3><p data-i18n="p1d">Buxheti, zona dhe stili i jetës. Ju dërgojmë vetëm pronat që ia vlejnë.</p></div>
+            <div class="proc rv" style="--d:.1s"><b>02</b><h3 data-i18n="p2t">Vizitoni, edhe online</h3><p data-i18n="p2d">Vizita në vend ose me video-thirrje, për klientët që jetojnë jashtë.</p></div>
+            <div class="proc rv" style="--d:.2s"><b>03</b><h3 data-i18n="p3t">Kontrollojmë dokumentet</h3><p data-i18n="p3d">Hipoteka, leja e ndërtimit dhe pronësia, të verifikuara para çdo oferte.</p></div>
+            <div class="proc rv" style="--d:.3s"><b>04</b><h3 data-i18n="p4t">Merrni çelësat</h3><p data-i18n="p4d">Kontrata te noteri dhe dorëzimi i pronës. Ne mbetemi aty edhe pas shitjes.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- SHIT PRONËN -->
+<section class="sell" id="sell">
+    <div class="wrap sell-grid">
+        <div class="rv">
+            <span class="label" data-i18n="sell_k">Për pronarët</span>
+            <h2 class="display" data-i18n="sell_title">Sa vlen prona juaj?</h2>
+            <p data-i18n="sell_text">Na tregoni pak për të dhe brenda 48 orësh ju dërgojmë një vlerësim falas, bazuar në shitjet reale në zonë.</p>
+        </div>
+        <form class="sell-form rv" style="--d:.1s" id="sellForm" novalidate>
+            <div>
+                <label for="sCity" data-i18n="city">Qyteti</label>
+                <select id="sCity"></select>
+            </div>
+            <div>
+                <label for="sType" data-i18n="type">Lloji</label>
+                <select id="sType"></select>
+            </div>
+            <div>
+                <label for="sSize" data-i18n="size_s">Sipërfaqja (m²)</label>
+                <input id="sSize" type="number" inputmode="numeric" min="10">
+            </div>
+            <div>
+                <label for="sBeds" data-i18n="rooms">Dhoma gjumi</label>
+                <select id="sBeds"><option>1</option><option selected>2</option><option>3</option><option>4+</option></select>
+            </div>
+            <div class="full">
+                <label for="sZone" data-i18n="zone">Zona / rruga</label>
+                <input id="sZone" data-i18n-ph="zone_ph" placeholder="P.sh. Blloku, Rruga Pjetër Bogdani">
+            </div>
+            <p class="sell-err" id="sellErr" role="alert"></p>
+            <button class="btn btn-ink" type="submit" data-i18n="sell_btn">Kërko vlerësim në WhatsApp</button>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+    <div class="wrap">
+        <div class="foot-top">
+            <div class="foot-about">
+                <a href="#top" class="logo" aria-label="Prime Albania Real Estate">
+                    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#ff5b2e"/><path d="M7 26V14l10-7 10 7v12" fill="none" stroke="#111" stroke-width="2.6"/><path d="M13 26v-8h8v8" fill="none" stroke="#111" stroke-width="2.6"/></svg>
+                    <span class="logo-text"><b>PRIME ALBANIA</b><small>REAL ESTATE</small></span>
+                </a>
+                <p data-i18n="foot_tag">Prona të zgjedhura në Tiranë dhe në bregdet, që nga viti 2014.</p>
+                <a href="#sell" class="btn btn-signal" data-i18n="foot_cta">Vlerësoni pronën tuaj</a>
+            </div>
+            <div><h3>Tiranë</h3><p>Rruga Ismail Qemali</p><p><a href="tel:+355000000000">+355 00 000 0000</a></p></div>
+            <div><h3>Durrës</h3><p>Lagjja 13, Shkëmbi i Kavajës</p><p><a href="tel:+355000000000">+355 00 000 0000</a></p></div>
+            <div><h3 data-i18n="foot_online">Online</h3><p><a href="mailto:info@primealbania.al">info@primealbania.al</a></p><p><a href="https://wa.me/355000000000" target="_blank" rel="noopener">WhatsApp ↗︎</a></p><p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗︎</a></p></div>
+        </div>
+        <div class="foot-bottom">
+            <span>© <span id="year"></span> Prime Albania Real Estate</span>
+            <span data-i18n="foot_demo">Agjenci fiktive · pronat dhe çmimet janë shembuj</span>
+        </div>
+    </div>
+</footer>
+
+<dialog class="detail" id="detail" aria-labelledby="dTitle"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<button type="button" class="to-top" id="toTop" aria-label="Kthehu lart">
+    <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="26"/><circle class="fg" id="toTopRing" cx="28" cy="28" r="26"/></svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<a class="concept-badge" href="https://ekonixstudio.com/#work"><span data-i18n="badge">Koncept nga</span> <b>EKONIX ↗︎</b></a>
+
+<script>
+(() => {
+    /* ================= KONFIGURIMI ================= */
+    const WHATSAPP = "355000000000";
+    const BRAND = "Prime Albania";
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const CITIES = { tirana: { sq: "Tiranë", en: "Tirana" }, durres: { sq: "Durrës", en: "Durrës" }, vlore: { sq: "Vlorë", en: "Vlorë" }, sarande: { sq: "Sarandë", en: "Sarandë" } };
+    const TYPES = { apt: { sq: "Apartament", en: "Apartment" }, villa: { sq: "Vilë", en: "Villa" }, office: { sq: "Zyrë", en: "Office" } };
+    const FEATS = { lift: { sq: "Ashensor", en: "Lift" }, park: { sq: "Parkim", en: "Parking" }, sea: { sq: "Pamje nga deti", en: "Sea view" }, furn: { sq: "E mobiluar", en: "Furnished" },
+                    terr: { sq: "Tarracë", en: "Terrace" }, garden: { sq: "Oborr", en: "Garden" }, pool: { sq: "Pishinë", en: "Pool" }, new: { sq: "Ndërtim i ri", en: "New build" }, heat: { sq: "Ngrohje qendrore", en: "Central heating" } };
+
+    // Prona shembull (çmimet në euro; qiraja në euro/muaj)
+    const P = [
+        { id: "TR-101", deal: "sale", city: "tirana", type: "apt", zone: "Blloku", beds: 2, baths: 2, m2: 112, floor: 6, price: 265000, f: ["lift", "park", "terr", "heat"], d: 2 },
+        { id: "TR-102", deal: "sale", city: "tirana", type: "apt", zone: "Komuna e Parisit", beds: 1, baths: 1, m2: 64, floor: 4, price: 118000, f: ["lift", "new"], d: 5 },
+        { id: "TR-103", deal: "rent", city: "tirana", type: "apt", zone: "Liqeni i Thatë", beds: 2, baths: 1, m2: 88, floor: 3, price: 750, f: ["lift", "furn", "heat"], d: 1 },
+        { id: "TR-104", deal: "sale", city: "tirana", type: "villa", zone: "Farkë", beds: 4, baths: 3, m2: 290, floor: 0, price: 520000, f: ["garden", "park", "pool"], d: 9 },
+        { id: "TR-105", deal: "rent", city: "tirana", type: "office", zone: "Sheshi Skënderbej", beds: 0, baths: 2, m2: 140, floor: 8, price: 2200, f: ["lift", "park", "heat"], d: 3 },
+        { id: "TR-106", deal: "sale", city: "tirana", type: "apt", zone: "Ali Demi", beds: 3, baths: 2, m2: 128, floor: 2, price: 172000, f: ["lift", "park"], d: 12 },
+        { id: "TR-107", deal: "rent", city: "tirana", type: "apt", zone: "Blloku", beds: 1, baths: 1, m2: 55, floor: 5, price: 650, f: ["lift", "furn"], d: 4 },
+        { id: "TR-108", deal: "sale", city: "tirana", type: "office", zone: "Rruga e Kavajës", beds: 0, baths: 1, m2: 96, floor: 1, price: 205000, f: ["lift"], d: 15 },
+        { id: "DR-201", deal: "sale", city: "durres", type: "apt", zone: "Plazh, Hekurudha", beds: 2, baths: 1, m2: 84, floor: 7, price: 128000, f: ["lift", "sea", "new"], d: 2 },
+        { id: "DR-202", deal: "rent", city: "durres", type: "apt", zone: "Currila", beds: 1, baths: 1, m2: 58, floor: 4, price: 450, f: ["sea", "furn"], d: 6 },
+        { id: "DR-203", deal: "sale", city: "durres", type: "villa", zone: "Golem", beds: 4, baths: 3, m2: 240, floor: 0, price: 395000, f: ["garden", "pool", "park", "sea"], d: 8 },
+        { id: "DR-204", deal: "sale", city: "durres", type: "apt", zone: "Qendër", beds: 3, baths: 2, m2: 118, floor: 5, price: 149000, f: ["lift", "heat"], d: 20 },
+        { id: "VL-301", deal: "sale", city: "vlore", type: "apt", zone: "Lungomare", beds: 2, baths: 2, m2: 96, floor: 9, price: 210000, f: ["lift", "sea", "terr", "new"], d: 1 },
+        { id: "VL-302", deal: "rent", city: "vlore", type: "apt", zone: "Uji i Ftohtë", beds: 2, baths: 1, m2: 80, floor: 3, price: 600, f: ["sea", "furn"], d: 7 },
+        { id: "VL-303", deal: "sale", city: "vlore", type: "villa", zone: "Radhimë", beds: 3, baths: 3, m2: 210, floor: 0, price: 450000, f: ["sea", "garden", "pool", "park"], d: 11 },
+        { id: "SR-401", deal: "sale", city: "sarande", type: "apt", zone: "Shëtitorja", beds: 1, baths: 1, m2: 62, floor: 5, price: 135000, f: ["lift", "sea", "new"], d: 3 },
+        { id: "SR-402", deal: "sale", city: "sarande", type: "apt", zone: "Kodra e Lëkurësit", beds: 2, baths: 2, m2: 92, floor: 2, price: 189000, f: ["sea", "terr", "park"], d: 10 },
+        { id: "SR-403", deal: "rent", city: "sarande", type: "apt", zone: "Qendër", beds: 2, baths: 1, m2: 75, floor: 4, price: 550, f: ["lift", "sea", "furn"], d: 5 }
+    ];
+    const FEATURED = "VL-303";
+
+    /* ================= FOTOT =================
+       Foto nga Unsplash (falas edhe për përdorim komercial).
+       Për agjenci reale: vendos fotot te "images/" (p.sh. images/TR-101-1.jpg) dhe ndrysho PHOTOS_FOR më poshtë. */
+    const U = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+    const POOL = {
+        living:  ["1682184805271-11671b7ecf4c", "1628592102751-ba83b0314276", "1603072845032-7b5bd641a82a", "1758957701419-2c6e266f7988", "1738168279272-c08d6dd22002", "1666282167632-c613fbeb163c", "1737233459465-8eaf6c7d8856", "1667584523543-d1d9cc828a15", "1663756915304-40b7eda63e41"],
+        kitchen: ["1556911220-bff31c812dba", "1617228069096-4638a7ffc906", "1600489000022-c2086d79f9d4", "1588854337236-6889d631faa8", "1602028915047-37269d1a73f7", "1600684388091-627109f3cd60", "1632583824020-937ae9564495"],
+        bedroom: ["1616594039964-ae9021a400a0", "1750420556288-d0e32a6f517b", "1595526051245-4506e0005bd0", "1757344454333-cc666252e596", "1560185893-a55cbc8c57e8", "1562438668-bcf0ca6578f0", "1642541070065-3912f347e7c6"],
+        villa:   ["1613977257363-707ba9348227", "1580587771525-78b9dba3b914", "1613490493576-7fde63acd811", "1600596542815-ffad4c1539a9", "1613977257365-aaae5a9817ff", "1512917774080-9991f1c4c750", "1582268611958-ebfd161ef9cf"],
+        office:  ["1497366811353-6870744d04b2", "1497366754035-f200968a6e72", "1706074793638-da28b90ea8ae", "1706074740295-d7a79c079562", "1497366216548-37526070297c", "1631193816258-28b44b21e78b"],
+        sea:     ["1702830499141-a0634d87d6af", "1689717887631-088197cdc2ca", "1714919286244-6f3f6cce6e65", "1693098243367-93320637839e", "1707484687082-9493754d389f", "1696854649609-1fd6e5abf87f"]
+    };
+    const CITY_PHOTO = { tirana: "1632353913765-9b56b7b4bd55", durres: "1564074713366-5661fd968ff3", vlore: "1742243845906-1f6f50704ccf", sarande: "1665758362878-beff3f919a2b" };
+    const SLIDES = [
+        { id: "1613977257363-707ba9348227", place: { sq: "Vilë · Radhimë, Vlorë", en: "Villa · Radhimë, Vlorë" } },
+        { id: "1689717887631-088197cdc2ca", place: { sq: "Apartament · Shëtitorja, Sarandë", en: "Apartment · Promenade, Sarandë" } },
+        { id: "1682184805271-11671b7ecf4c", place: { sq: "Apartament · Blloku, Tiranë", en: "Apartment · Blloku, Tirana" } },
+        { id: "1665679614544-f03efa6f6d1b", place: { sq: "Sarandë · Riviera Shqiptare", en: "Sarandë · Albanian Riviera" } }
+    ];
+    // Çdo prone i jepen 3 foto sipas llojit, pa përsëritur të njëjtën foto te pronat fqinje
+    const take = (() => { const n = {}; return k => { n[k] = (n[k] || 0) + 1; return POOL[k][(n[k] - 1) % POOL[k].length]; }; })();
+    const PHOTOS_FOR = {};
+    P.forEach(p => {
+        const sea = p.f.includes("sea");
+        PHOTOS_FOR[p.id] = p.type === "villa" ? [take("villa"), take("villa"), take("living")]
+            : p.type === "office" ? [take("office"), take("office"), take("office")]
+            : sea ? [take("sea"), take("living"), take("bedroom")]
+            : [take("living"), take("kitchen"), take("bedroom")];
+    });
+
+    /* ================= PËRKTHIMET ================= */
+    const EN = {
+        nav_list: "Properties", nav_cities: "Cities", nav_sell: "Sell your home", nav_contact: "Contact", saved: "Saved",
+        hero_title: "Hand-picked homes, <span>from Tirana to the Ionian.</span>", search_t: "Find your property", sale: "For sale", rent: "For rent", city: "City", type: "Type",
+        st1: "properties available now", st2: "cities, from Tirana to Sarandë", st3: "families in a new home", st4: "on the market since",
+        ct_k: "Where will you live?", ct_title: "Four cities, one agency", ct_text: "From apartments in the heart of Tirana to villas overlooking the Ionian. Pick a city to see its properties.",
+        filters: "Filters", reset: "Clear", deal: "Offer", rooms: "Bedrooms", price: "Price (€)", min: "Min", max: "Max", size: "Min. size (m²)",
+        share: "Copy search link", s_new: "Newest", s_asc: "Price: low to high", s_desc: "Price: high to low", s_ppm: "€/m²: lowest first",
+        ft_tag: "Property of the week", ft_title: "Villa above Radhimë bay", ft_text: "Three bedrooms, an infinity pool and a terrace where the sun sets straight into the sea. Ten minutes from Vlorë's Lungomare.",
+        ft_open: "See details and photos", ft_visit: "Request a viewing",
+        pr_k: "How we work", pr_title: "From search to keys", pr_text: "One agent guides you from the first viewing to the notary. No surprises, no lost paperwork.",
+        p1t: "Tell us what you need", p1d: "Budget, area and lifestyle. We only send you the properties worth seeing.",
+        p2t: "View it, even online", p2d: "In-person viewings or video calls for clients who live abroad.",
+        p3t: "We check the paperwork", p3d: "Mortgages, building permits and ownership, verified before any offer.",
+        p4t: "Get the keys", p4d: "Contract at the notary and handover. We're still there after the sale.",
+        sell_k: "For owners", sell_title: "What's your home worth?", sell_text: "Tell us a little about it and within 48 hours we'll send you a free valuation based on real sales in the area.",
+        size_s: "Size (m²)", zone: "Area / street", zone_ph: "E.g. Blloku, Pjetër Bogdani Street", sell_btn: "Request a valuation on WhatsApp",
+        foot_tag: "Hand-picked properties in Tirana and on the coast, since 2014.", foot_cta: "Value your property", foot_online: "Online",
+        foot_demo: "Fictional agency · properties and prices are examples", badge: "Concept by"
+    };
+    const UI = {
+        sq: {
+            all: "Të gjitha", allCities: "Të gjitha qytetet", allTypes: "Të gjitha llojet", any: "Çdo", month: "/ muaj",
+            count: n => `${n} ${n === 1 ? "pronë" : "prona"}`, cityCount: n => `${n} ${n === 1 ? "pronë" : "prona"} →`,
+            hero: (n, c) => `<b>${n}</b> prona të verifikuara në ${c} qytete. Çdo listim kontrollohet nga agjentët tanë para se të publikohet.`,
+            heroBtn: n => `Shiko ${n} ${n === 1 ? "pronë" : "prona"}`,
+            none: "Asnjë pronë nuk përputhet me këta filtra.", clear: "Pastro filtrat", savedNone: "Nuk keni ruajtur asnjë pronë ende. Shtypni ♡ te një pronë për ta ruajtur.",
+            beds: "dhoma", baths: "banjo", floor: "kati", ground: "përdhes", studio: "hapësirë e hapur", ppm: "€/m²", photos: "foto",
+            newT: "E re", desc: (p, c, t) => `${t} ${p.beds ? `me ${p.beds} dhoma gjumi ` : ""}në ${p.zone}, ${c}. ${p.f.includes("sea") ? "Pamje e hapur nga deti, " : ""}${p.m2} m² ${p.floor ? `në katin e ${p.floor}-të` : "në nivel përdhesë"}. Dokumentacion i rregullt, gati për t'u parë.`,
+            mortT: "Llogaritësi i kredisë", down: "Paradhënia %", rate: "Interesi %", years: "Vite", monthly: "Kësti mujor",
+            mortNote: "Llogaritje ilustruese. Kushtet reale varen nga banka.", visit: "Kërko vizitë", call: "Telefono",
+            copied: "Linku u kopjua", favAdd: "U ruajt te të ruajturat", favDel: "U hoq nga të ruajturat", toTop: "Kthehu lart",
+            visitMsg: (p, t) => `Përshëndetje ${BRAND}! Jam i interesuar për pronën ${p.id}: ${t}, ${p.zone}. A mund të caktojmë një vizitë?`,
+            eSize: "Shkruani sipërfaqen në m².", sellMsg: d => `Përshëndetje ${BRAND}! Dua një vlerësim për pronën time:\n\nQyteti: ${d.city}\nLloji: ${d.type}\nSipërfaqja: ${d.size} m²\nDhoma gjumi: ${d.beds}\nZona: ${d.zone || "-"}`,
+            close: "Mbyll", sale: "Shitje", rent: "Qira", prev: "Foto e mëparshme", next: "Foto tjetër"
+        },
+        en: {
+            all: "All", allCities: "All cities", allTypes: "All types", any: "Any", month: "/ month",
+            count: n => `${n} ${n === 1 ? "property" : "properties"}`, cityCount: n => `${n} ${n === 1 ? "property" : "properties"} →`,
+            hero: (n, c) => `<b>${n}</b> verified properties in ${c} cities. Every listing is checked by our agents before it goes live.`,
+            heroBtn: n => `View ${n} ${n === 1 ? "property" : "properties"}`,
+            none: "No properties match these filters.", clear: "Clear filters", savedNone: "You haven't saved any properties yet. Tap ♡ on a listing to save it.",
+            beds: "beds", baths: "baths", floor: "floor", ground: "ground", studio: "open plan", ppm: "€/m²", photos: "photos",
+            newT: "New", desc: (p, c, t) => `${t}${p.beds ? ` with ${p.beds} bedroom${p.beds > 1 ? "s" : ""}` : ""} in ${p.zone}, ${c}. ${p.f.includes("sea") ? "Open sea views, " : ""}${p.m2} m² ${p.floor ? `on floor ${p.floor}` : "on the ground level"}. Paperwork in order, ready to view.`,
+            mortT: "Mortgage calculator", down: "Deposit %", rate: "Interest %", years: "Years", monthly: "Monthly payment",
+            mortNote: "Illustrative estimate. Actual terms depend on the bank.", visit: "Request a viewing", call: "Call",
+            copied: "Link copied", favAdd: "Added to saved", favDel: "Removed from saved", toTop: "Back to top",
+            visitMsg: (p, t) => `Hello ${BRAND}! I'm interested in property ${p.id}: ${t}, ${p.zone}. Could we arrange a viewing?`,
+            eSize: "Please enter the size in m².", sellMsg: d => `Hello ${BRAND}! I'd like a valuation for my property:\n\nCity: ${d.city}\nType: ${d.type}\nSize: ${d.size} m²\nBedrooms: ${d.beds}\nArea: ${d.zone || "-"}`,
+            close: "Close", sale: "Sale", rent: "Rent", prev: "Previous photo", next: "Next photo"
+        }
+    };
+
+    /* ================= GJENDJA ================= */
+    let lang = "sq";
+    const SQ = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in SQ)) SQ[el.dataset.i18n] = el.innerHTML; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { SQ[el.dataset.i18nPh] = el.placeholder; });
+    const tr = k => (lang === "en" ? EN[k] : SQ[k]) ?? SQ[k];
+    const u = () => UI[lang];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const eur = n => "€" + n.toLocaleString(lang === "en" ? "en-GB" : "de-DE");
+
+    const DEFAULT = { deal: "sale", city: "", type: "", beds: 0, min: "", max: "", size: "", sort: "new", saved: false };
+    let F = { ...DEFAULT };
+    let favs = new Set();
+    try { favs = new Set(JSON.parse(localStorage.getItem("prime-favs") || "[]")); } catch (e) {}
+
+    /* ================= URL (kërkime që ndahen) ================= */
+    function readURL() {
+        const q = new URLSearchParams(location.search);
+        if (["sale", "rent"].includes(q.get("deal"))) F.deal = q.get("deal");
+        if (CITIES[q.get("city")]) F.city = q.get("city");
+        if (TYPES[q.get("type")]) F.type = q.get("type");
+        if (+q.get("beds") > 0) F.beds = Math.min(4, +q.get("beds"));
+        ["min", "max", "size"].forEach(k => { if (+q.get(k) > 0) F[k] = String(+q.get(k)); });
+        if (["new", "asc", "desc", "ppm"].includes(q.get("sort"))) F.sort = q.get("sort");
+    }
+    function writeURL() {
+        const q = new URLSearchParams();
+        Object.entries(F).forEach(([k, v]) => { if (k !== "saved" && v && v !== DEFAULT[k]) q.set(k, v); });
+        const s = q.toString();
+        try { history.replaceState(null, "", s ? `?${s}#listings` : location.pathname); } catch (e) {}
+    }
+
+    /* ================= FILTRIMI ================= */
+    function filtered() {
+        let list = P.filter(p => {
+            if (F.saved) return favs.has(p.id);
+            if (p.deal !== F.deal) return false;
+            if (F.city && p.city !== F.city) return false;
+            if (F.type && p.type !== F.type) return false;
+            if (F.beds && p.beds < F.beds) return false;
+            if (F.min && p.price < +F.min) return false;
+            if (F.max && p.price > +F.max) return false;
+            if (F.size && p.m2 < +F.size) return false;
+            return true;
+        });
+        const by = { new: (a, b) => a.d - b.d, asc: (a, b) => a.price - b.price, desc: (a, b) => b.price - a.price, ppm: (a, b) => a.price / a.m2 - b.price / b.m2 };
+        return list.sort(by[F.sort]);
+    }
+
+    /* ================= ILUSTRIMI (rezervë kur foto nuk ngarkohet) ================= */
+    function art(p) {
+        const sea = p.f.includes("sea");
+        const sky = sea ? "#cfe3ee" : "#e4e4df";
+        let b = "";
+        if (p.type === "villa") {
+            b = `<path d="M90 190V120l70-45 70 45v70z" fill="#fafaf8" stroke="#111" stroke-width="3"/><rect x="138" y="140" width="44" height="50" fill="#ff5b2e" stroke="#111" stroke-width="3"/><rect x="104" y="128" width="24" height="22" fill="${sky}" stroke="#111" stroke-width="3"/><rect x="192" y="128" width="24" height="22" fill="${sky}" stroke="#111" stroke-width="3"/>`;
+        } else {
+            const floors = p.type === "office" ? 7 : 5, w = p.type === "office" ? 120 : 100, x = 160 - w / 2, top = 190 - floors * 22;
+            b = `<rect x="${x}" y="${top}" width="${w}" height="${floors * 22}" fill="#fafaf8" stroke="#111" stroke-width="3"/>`;
+            for (let i = 0; i < floors; i++) for (let j = 0; j < 3; j++) {
+                b += `<rect x="${x + 14 + j * (w - 28) / 3}" y="${top + 6 + i * 22}" width="${(w - 28) / 3 - 8}" height="12" fill="${sky}" stroke="#111" stroke-width="2"/>`;
+            }
+        }
+        const ground = sea ? `<path d="M0 205 Q40 198 80 205 T160 205 T240 205 T320 205 V240 H0z" fill="#8fb8d0"/>` : `<rect y="190" width="320" height="50" fill="#d6d6d0"/>`;
+        return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="${sky}"/><circle cx="56" cy="62" r="18" fill="#ff5b2e" opacity=".85"/>${ground}<line x1="0" y1="190" x2="320" y2="190" stroke="#111" stroke-width="3"/>${b}</svg>`;
+    }
+    const imgTag = (id, w, cls = "", lazy = true) => `<img src="${U(id, w)}" alt="" class="${cls}" ${lazy ? 'loading="lazy"' : ""} decoding="async" onerror="this.classList.add('missing')">`;
+
+    /* ================= HERO ================= */
+    function renderSlides() {
+        document.getElementById("slides").innerHTML = SLIDES.map((s, i) => `<div class="slide${i === 0 ? " on" : ""}">${imgTag(s.id, 2000, "", i > 0)}</div>`).join("");
+        document.getElementById("bars").innerHTML = SLIDES.map((s, i) => `<button type="button" aria-label="${i + 1}" class="${i === 0 ? "on" : ""}"><i></i></button>`).join("");
+        document.querySelectorAll("#bars button").forEach((b, i) => b.addEventListener("click", () => showSlide(i)));
+    }
+    let slideIdx = 0, slideTimer;
+    function showSlide(i) {
+        slideIdx = (i + SLIDES.length) % SLIDES.length;
+        document.querySelectorAll(".slide").forEach((s, k) => s.classList.toggle("on", k === slideIdx));
+        document.querySelectorAll("#bars button").forEach((b, k) => {
+            b.classList.remove("on", "done"); void b.offsetWidth;
+            if (k < slideIdx) b.classList.add("done"); else if (k === slideIdx) b.classList.add("on");
+        });
+        document.getElementById("slidePlace").textContent = SLIDES[slideIdx].place[lang];
+        clearTimeout(slideTimer);
+        if (!REDUCED) slideTimer = setTimeout(() => showSlide(slideIdx + 1), 6000);
+    }
+    function renderHero() {
+        const heroList = P.filter(p => p.deal === F.deal && (!F.city || p.city === F.city) && (!F.type || p.type === F.type));
+        document.getElementById("heroCount").innerHTML = u().hero(P.length, Object.keys(CITIES).length);
+        document.getElementById("heroBtn").textContent = u().heroBtn(heroList.length) + " →";
+        document.getElementById("slidePlace").textContent = SLIDES[slideIdx].place[lang];
+    }
+
+    /* ================= QYTETET ================= */
+    function renderCities() {
+        document.getElementById("cityGrid").innerHTML = Object.entries(CITIES).map(([k, c], i) => `
+            <button type="button" class="city wipe" style="--d:${i * .1}s" data-city="${k}">
+                ${imgTag(CITY_PHOTO[k], 900)}
+                <span class="go-ic" aria-hidden="true">→</span>
+                <span class="city-txt"><b>${c[lang]}</b><span>${u().cityCount(P.filter(p => p.city === k).length)}</span></span>
+            </button>`).join("");
+        document.querySelectorAll("[data-city]").forEach(b => b.addEventListener("click", () => {
+            const k = b.dataset.city;
+            F = { ...DEFAULT, city: k, deal: P.some(p => p.city === k && p.deal === F.deal) ? F.deal : "sale" };
+            update();
+            document.getElementById("listings").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+        }));
+    }
+
+    /* ================= KARTAT ================= */
+    function priceHTML(p) {
+        return p.deal === "rent" ? `${eur(p.price)} <small>${u().month}</small>` : eur(p.price);
+    }
+    function title(p) { return `${TYPES[p.type][lang]}${p.beds ? ` ${p.beds}+1` : ""}`; }
+
+    function renderGrid() {
+        const list = filtered();
+        document.getElementById("resultCount").textContent = u().count(list.length);
+        const grid = document.getElementById("grid");
+        if (!list.length) {
+            grid.innerHTML = `<div class="empty"><p>${F.saved ? u().savedNone : u().none}</p>${F.saved ? "" : `<button class="btn btn-ink" type="button" id="emptyReset">${u().clear}</button>`}</div>`;
+            document.getElementById("emptyReset")?.addEventListener("click", resetFilters);
+            return;
+        }
+        grid.innerHTML = list.map((p, i) => {
+            const ph = PHOTOS_FOR[p.id];
+            return `
+            <article class="card" style="--d:${Math.min(i, 8) * .06}s">
+                <div class="card-media">
+                    <div class="ph">${art(p)}${imgTag(ph[0], 800)}${imgTag(ph[1], 800, "alt")}</div>
+                    <span class="badge ${p.deal}">${p.d <= 3 ? u().newT + " · " : ""}${p.deal === "rent" ? u().rent : u().sale}</span>
+                    <button class="card-open" type="button" data-open="${p.id}" aria-label="${esc(title(p))}, ${esc(p.zone)}"></button>
+                    <button class="fav" type="button" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="♡"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg></button>
+                    <span class="photos-n">${ph.length} ${u().photos}</span>
+                </div>
+                <div class="card-body">
+                    <span class="card-price">${priceHTML(p)}</span>
+                    <p class="card-title">${esc(title(p))}</p>
+                    <p class="card-loc">${esc(p.zone)}, ${CITIES[p.city][lang]}</p>
+                    <div class="specs">
+                        <span><b>${p.m2} m²</b></span>
+                        <span><b>${p.beds || "—"}</b>${p.beds ? u().beds : ""}</span>
+                        <span><b>${p.baths}</b>${u().baths}</span>
+                    </div>
+                </div>
+            </article>`;
+        }).join("");
+        grid.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.open)));
+        grid.querySelectorAll("[data-fav]").forEach(b => b.addEventListener("click", () => toggleFav(b.dataset.fav)));
+    }
+
+    function toggleFav(id) {
+        favs.has(id) ? favs.delete(id) : favs.add(id);
+        try { localStorage.setItem("prime-favs", JSON.stringify([...favs])); } catch (e) {}
+        toast(favs.has(id) ? u().favAdd : u().favDel);
+        renderSaved(); renderGrid();
+        const db = document.querySelector("#detail [data-fav]");
+        if (db) db.setAttribute("aria-pressed", favs.has(id));
+    }
+    function renderSaved() {
+        document.getElementById("savedCount").textContent = favs.size;
+        document.getElementById("savedBtn").setAttribute("aria-pressed", F.saved);
+    }
+
+    /* ================= PRONA E JAVËS ================= */
+    function renderFeatured() {
+        const p = P.find(x => x.id === FEATURED);
+        const media = document.getElementById("featMedia");
+        if (!media.querySelector("img")) media.insertAdjacentHTML("afterbegin", imgTag(PHOTOS_FOR[p.id][0], 1600));
+        document.getElementById("featLoc").textContent = `${p.zone}, ${CITIES[p.city][lang]} · ${p.id}`;
+        document.getElementById("featPrice").textContent = eur(p.price);
+        document.getElementById("featSpecs").innerHTML = `<div><b>${p.m2}</b>m²</div><div><b>${p.beds}</b>${u().beds}</div><div><b>${p.baths}</b>${u().baths}</div><div><b>${FEATS.pool[lang]}</b>&nbsp;</div>`;
+        document.getElementById("featVisit").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(u().visitMsg(p, title(p)))}`;
+    }
+    document.getElementById("featOpen").addEventListener("click", () => openDetail(FEATURED));
+
+    /* ================= FILTRAT ================= */
+    const opts = (map, allLabel, cur) => `<option value="">${allLabel}</option>` + Object.entries(map).map(([k, v]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${v[lang]}</option>`).join("");
+
+    function renderFilters() {
+        document.getElementById("fDeal").innerHTML = ["sale", "rent"].map(d => `<button type="button" data-v="${d}" aria-pressed="${F.deal === d && !F.saved}">${d === "sale" ? tr("sale") : tr("rent")}</button>`).join("");
+        document.getElementById("fBeds").innerHTML = [0, 1, 2, 3, 4].map(n => `<button type="button" data-v="${n}" aria-pressed="${F.beds === n}">${n ? n + "+" : u().any}</button>`).join("");
+        document.getElementById("fCity").innerHTML = opts(CITIES, u().allCities, F.city);
+        document.getElementById("fType").innerHTML = opts(TYPES, u().allTypes, F.type);
+        document.getElementById("fMin").value = F.min; document.getElementById("fMax").value = F.max; document.getElementById("fSize").value = F.size;
+        document.getElementById("sort").value = F.sort;
+        document.querySelectorAll("#fDeal button").forEach(b => b.addEventListener("click", () => { F.deal = b.dataset.v; F.saved = false; F.min = F.max = ""; update(); }));
+        document.querySelectorAll("#fBeds button").forEach(b => b.addEventListener("click", () => { F.beds = +b.dataset.v; update(); }));
+        document.getElementById("hCity").innerHTML = opts(CITIES, u().allCities, F.city);
+        document.getElementById("hType").innerHTML = opts(TYPES, u().allTypes, F.type);
+        document.querySelectorAll("[data-deal]").forEach(b => b.setAttribute("aria-pressed", b.dataset.deal === F.deal));
+        const sc = document.getElementById("sCity"), st = document.getElementById("sType");
+        const scv = sc.value || "tirana", stv = st.value || "apt";
+        sc.innerHTML = Object.entries(CITIES).map(([k, v]) => `<option value="${k}">${v[lang]}</option>`).join(""); sc.value = scv;
+        st.innerHTML = Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${v[lang]}</option>`).join(""); st.value = stv;
+    }
+
+    function update() { renderFilters(); renderHero(); renderGrid(); renderSaved(); writeURL(); }
+    function resetFilters() { F = { ...DEFAULT }; update(); }
+
+    document.getElementById("fCity").addEventListener("change", e => { F.city = e.target.value; F.saved = false; update(); });
+    document.getElementById("fType").addEventListener("change", e => { F.type = e.target.value; F.saved = false; update(); });
+    ["fMin", "fMax", "fSize"].forEach(id => {
+        let timer;
+        document.getElementById(id).addEventListener("input", e => {
+            clearTimeout(timer);
+            timer = setTimeout(() => { F[{ fMin: "min", fMax: "max", fSize: "size" }[id]] = e.target.value; renderGrid(); renderHero(); writeURL(); }, 300);
+        });
+    });
+    document.getElementById("sort").addEventListener("change", e => { F.sort = e.target.value; renderGrid(); writeURL(); });
+    document.getElementById("resetBtn").addEventListener("click", resetFilters);
+    document.getElementById("savedBtn").addEventListener("click", () => {
+        F.saved = !F.saved; update();
+        document.getElementById("listings").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+    });
+    document.getElementById("filtersToggle").addEventListener("click", e => {
+        const open = document.getElementById("filters").classList.toggle("open");
+        e.currentTarget.setAttribute("aria-expanded", open);
+    });
+    document.querySelectorAll("[data-deal]").forEach(b => b.addEventListener("click", () => { F.deal = b.dataset.deal; F.saved = false; F.min = F.max = ""; update(); }));
+    document.getElementById("hCity").addEventListener("change", e => { F.city = e.target.value; renderHero(); });
+    document.getElementById("hType").addEventListener("change", e => { F.type = e.target.value; renderHero(); });
+    document.getElementById("heroSearch").addEventListener("submit", e => {
+        e.preventDefault(); F.saved = false; update();
+        document.getElementById("listings").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+    });
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+        writeURL();
+        try { await navigator.clipboard.writeText(location.href); toast(u().copied); }
+        catch (e) { prompt("", location.href); }
+    });
+
+    /* ================= DETAJET ME GALERI ================= */
+    const dlg = document.getElementById("detail");
+    function openDetail(id) {
+        const p = P.find(x => x.id === id);
+        const c = CITIES[p.city][lang], t = title(p), ph = PHOTOS_FOR[p.id];
+        dlg.innerHTML = `
+            <div class="d-grid">
+                <div class="d-gallery">
+                    <div class="d-main">
+                        <div class="ph">${art(p)}${ph.map((x, i) => imgTag(x, 1400, i === 0 ? "on" : "", false)).join("")}</div>
+                        <button class="d-nav prev" type="button" data-step="-1" aria-label="${u().prev}">←</button>
+                        <button class="d-nav next" type="button" data-step="1" aria-label="${u().next}">→</button>
+                        <span class="d-count" id="dCount">1 / ${ph.length}</span>
+                    </div>
+                    <div class="d-thumbs">${ph.map((x, i) => `<button type="button" data-thumb="${i}" aria-current="${i === 0}" aria-label="${i + 1}">${imgTag(x, 400)}</button>`).join("")}</div>
+                </div>
+                <div class="d-body">
+                    <button class="d-close" type="button" data-close aria-label="${u().close}">×</button>
+                    <span class="d-ref">${p.id} · ${p.deal === "rent" ? u().rent : u().sale}</span>
+                    <h2 class="d-title" id="dTitle">${esc(t)} · ${esc(p.zone)}, ${c}</h2>
+                    <div class="d-price">${priceHTML(p)}${p.deal === "sale" ? `<small>${eur(Math.round(p.price / p.m2))} ${u().ppm}</small>` : ""}</div>
+                    <div class="d-specs">
+                        <div><b>${p.m2}</b>m²</div>
+                        <div><b>${p.beds || "—"}</b>${p.beds ? u().beds : u().studio}</div>
+                        <div><b>${p.baths}</b>${u().baths}</div>
+                        <div><b>${p.floor || "0"}</b>${p.floor ? u().floor : u().ground}</div>
+                    </div>
+                    <p class="d-desc">${esc(u().desc(p, c, TYPES[p.type][lang]))}</p>
+                    <div class="d-feats">${p.f.map(k => `<span>${FEATS[k][lang]}</span>`).join("")}</div>
+                    ${p.deal === "sale" ? `
+                    <div class="mort">
+                        <h3>${u().mortT}</h3>
+                        <div class="mort-grid">
+                            <div><label for="mDown">${u().down}</label><input id="mDown" type="number" min="0" max="90" value="30"></div>
+                            <div><label for="mRate">${u().rate}</label><input id="mRate" type="number" min="0" max="20" step="0.1" value="5"></div>
+                            <div><label for="mYears">${u().years}</label><input id="mYears" type="number" min="1" max="35" value="20"></div>
+                        </div>
+                        <div class="mort-out"><span>${u().monthly}</span><b id="mOut">—</b></div>
+                        <p class="mort-note">${u().mortNote}</p>
+                    </div>` : ""}
+                    <div class="d-actions">
+                        <a class="btn btn-signal" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(u().visitMsg(p, t))}">${u().visit}</a>
+                        <a class="btn btn-line" href="tel:+${WHATSAPP}">${u().call}</a>
+                        <button class="btn btn-line" type="button" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" style="flex: 0 0 auto">♡</button>
+                    </div>
+                </div>
+            </div>`;
+        // Galeria
+        let cur = 0;
+        const imgs = dlg.querySelectorAll(".d-main .ph img"), thumbs = dlg.querySelectorAll("[data-thumb]");
+        const go = i => {
+            cur = (i + imgs.length) % imgs.length;
+            imgs.forEach((im, k) => im.classList.toggle("on", k === cur));
+            thumbs.forEach((b, k) => b.setAttribute("aria-current", k === cur));
+            dlg.querySelector("#dCount").textContent = `${cur + 1} / ${imgs.length}`;
+        };
+        dlg.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => go(cur + +b.dataset.step)));
+        thumbs.forEach(b => b.addEventListener("click", () => go(+b.dataset.thumb)));
+        dlg.onkeydown = e => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); };
+        let sx = null;
+        const main = dlg.querySelector(".d-main");
+        main.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+        main.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+
+        dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+        dlg.querySelector(".d-actions [data-fav]").addEventListener("click", () => toggleFav(p.id));
+        if (p.deal === "sale") {
+            const calc = () => {
+                const down = Math.min(90, Math.max(0, +document.getElementById("mDown").value || 0));
+                const r = Math.max(0, +document.getElementById("mRate").value || 0) / 100 / 12;
+                const n = Math.max(1, Math.min(35, +document.getElementById("mYears").value || 1)) * 12;
+                const loan = p.price * (1 - down / 100);
+                const m = r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+                document.getElementById("mOut").textContent = eur(Math.round(m)) + " " + u().month;
+            };
+            ["mDown", "mRate", "mYears"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+            calc();
+        }
+        dlg.showModal();
+        dlg.querySelector("[data-close]").focus();
+    }
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+    /* ================= SHIT PRONËN ================= */
+    document.getElementById("sellForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const size = +document.getElementById("sSize").value;
+        const err = document.getElementById("sellErr");
+        if (!size || size < 10) { err.textContent = u().eSize; document.getElementById("sSize").focus(); return; }
+        err.textContent = "";
+        const d = {
+            city: CITIES[document.getElementById("sCity").value][lang],
+            type: TYPES[document.getElementById("sType").value][lang],
+            size, beds: document.getElementById("sBeds").value, zone: document.getElementById("sZone").value.trim()
+        };
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(u().sellMsg(d))}`, "_blank", "noopener");
+    });
+
+    /* ================= SHFAQJA GJATË SCROLL ================= */
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -40px 0px" }) : null;
+    let firstObserve = true;
+    function observe() {
+        document.querySelectorAll(".rv:not(.in), .wipe:not(.in)").forEach(el => {
+            if (!io || (!firstObserve && el.getBoundingClientRect().top < innerHeight)) el.classList.add("in");
+            else io.observe(el);
+        });
+        firstObserve = false;
+    }
+    const cio = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target, end = +el.dataset.count, start = end > 1900 ? end - 30 : 0, t0 = performance.now(), dur = REDUCED ? 0 : 1600;
+        (function tick(t) {
+            const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+            el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+        cio.unobserve(el);
+    }), { threshold: .6 }) : null;
+    document.getElementById("statProps").dataset.count = P.length;
+    document.querySelectorAll("[data-count]").forEach(c => cio ? cio.observe(c) : (c.textContent = c.dataset.count));
+
+    /* ================= SCROLL: paralaks & butoni lart ================= */
+    const toTop = document.getElementById("toTop"), ring = document.getElementById("toTopRing");
+    let ticking = false;
+    function onScroll() {
+        const y = scrollY;
+        toTop.classList.toggle("show", y > innerHeight * .8);
+        ring.style.strokeDashoffset = 163.4 * (1 - Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+        if (!REDUCED) {
+            const fi = document.querySelector("#featMedia img");
+            if (fi) {
+                const r = fi.parentElement.getBoundingClientRect();
+                if (r.bottom > 0 && r.top < innerHeight) fi.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -.08}px)`;
+            }
+        }
+        ticking = false;
+    }
+    addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); document.querySelector(".logo").focus({ preventScroll: true }); });
+
+    /* ================= TË TJERA ================= */
+    let tt;
+    function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg; el.classList.add("show");
+        clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+    function setLang(l) {
+        lang = l === "en" ? "en" : "sq";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = tr(el.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
+        document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+        document.getElementById("sellErr").textContent = "";
+        toTop.setAttribute("aria-label", u().toTop);
+        try { localStorage.setItem("prime-lang", lang); } catch (e) {}
+        if (dlg.open) dlg.close();
+        renderCities(); renderFeatured(); update(); observe();
+    }
+    document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    readURL();
+    renderSlides();
+    let saved = null;
+    try { saved = localStorage.getItem("prime-lang"); } catch (e) {}
+    setLang(saved || "sq");
+    showSlide(0);
+    onScroll();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("hero").classList.add("go")));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumé Dental — Klinikë dentare · Tiranë</title>
+<meta name="description" content="Lumé Dental — klinikë dentare në Tiranë. Implante, kurora, faseta dhe zbardhim. Konsultë falas dhe takime online.">
+<meta name="theme-color" content="#0f1e3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   LUMÉ DENTAL — demo nga EKONIX
+========================================================= */
+:root {
+    --white: #ffffff;
+    --mist: #eef3f7;
+    --mist-2: #e2eaf1;
+    --navy: #0f1e3d;
+    --navy-2: #1b2f5a;
+    --navy-3: #0a1530;
+    --mint: #2fc59a;
+    --mint-dark: #138a68;
+    --mint-soft: #dff6ee;
+    --muted: #5b6880;
+    --line: rgba(15, 30, 61, .12);
+    --display: "Sora", system-ui, sans-serif;
+    --body: "Source Sans 3", system-ui, sans-serif;
+    --wrap: min(1240px, calc(100% - 48px));
+    --r: 20px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--white); color: var(--navy); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+.wrap { width: var(--wrap); margin: 0 auto; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.1; letter-spacing: -.03em; }
+h2 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 600; }
+h2 em, h1 em { font-style: normal; color: var(--mint-dark); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mint-dark); }
+.eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--mint); }
+.lead { color: var(--muted); font-size: 19px; max-width: 56ch; margin: 20px 0 0; }
+.section { padding: 130px 0; }
+.section-head { margin-bottom: 56px; }
+.section-head.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.section-head.split .lead { margin: 0; }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px;
+    font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
+    transition: background .25s ease, transform .25s var(--ease), box-shadow .25s ease;
+}
+.btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(4px); }
+.btn:active { transform: scale(.98); }
+.btn-mint { background: var(--mint); color: var(--navy); }
+.btn-mint:hover { background: #45d4ab; box-shadow: 0 12px 30px rgba(47, 197, 154, .35); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-2); box-shadow: 0 12px 30px rgba(15, 30, 61, .25); }
+.btn-soft { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-soft:hover { box-shadow: inset 0 0 0 1px var(--navy); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+/* ---------- Foto & video ---------- */
+.photo { position: relative; overflow: hidden; background: linear-gradient(150deg, #cfe0ec, #9fbfd6 55%, #6f97b8); }
+.photo img, .photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo video { opacity: 0; transition: opacity 1.2s ease; }
+.photo video.ready { opacity: 1; }
+.photo.missing img { display: none; }
+
+/* ---------- Shfaqja gjatë scroll ---------- */
+.rv { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+/* Paneli që rrëshqet dhe zbulon foton (pa clip-path, që IntersectionObserver ta shohë elementin) */
+.wipe { position: relative; overflow: hidden; }
+.wipe::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--wipe, var(--mist)); transform-origin: right; transition: transform 1.2s var(--ease); transition-delay: var(--d, 0s); pointer-events: none; }
+.wipe.in::after { transform: scaleX(0); }
+.wipe img { transform: scale(1.15); transition: transform 1.8s var(--ease); transition-delay: var(--d, 0s); }
+.wipe.in img { transform: none; }
+
+/* ---------- Header ---------- */
+.header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s ease, transform .45s var(--ease); }
+.header.scrolled { border-color: var(--line); }
+.header-inner { width: var(--wrap); margin: 0 auto; height: 76px; display: flex; align-items: center; gap: 28px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -.03em; }
+.logo svg { width: 32px; height: 32px; }
+.logo small { font-weight: 500; color: var(--muted); }
+.nav { display: flex; gap: 26px; font-size: 15px; font-weight: 600; }
+.nav a { position: relative; text-decoration: none; color: var(--muted); padding: 6px 0; transition: color .2s ease; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.nav a:hover { color: var(--navy); }
+.nav a:hover::after { transform: scaleX(1); }
+.lang { display: flex; gap: 2px; background: var(--mist); padding: 3px; border-radius: 999px; }
+.lang button { min-width: 38px; min-height: 34px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(15, 30, 61, .12); }
+.header .btn { min-height: 46px; padding: 0 20px; font-size: 15px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: 40px 0 110px; background: radial-gradient(1200px 600px at 85% 10%, var(--mint-soft), transparent 60%), linear-gradient(180deg, var(--white), var(--mist)); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 6vw, 84px); font-weight: 600; letter-spacing: -.045em; }
+.hero h1 span { color: var(--mint-dark); }
+.hero .lead { font-size: 20px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 40px; }
+.trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 15px; font-weight: 600; }
+.trust li { display: inline-flex; align-items: center; gap: 8px; }
+.trust svg { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--mint-soft); color: var(--mint-dark); flex: none; }
+/* Hyrja */
+.intro { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
+.go .intro { opacity: 1; transform: none; }
+.hero-visual { position: relative; isolation: isolate; }
+.hero-frame { aspect-ratio: 4 / 5; border-radius: 220px 220px 32px 32px; box-shadow: 0 40px 80px -30px rgba(15, 30, 61, .45); transform: scale(.88); opacity: 0; transition: transform 1.6s var(--ease), opacity 1s ease; }
+.go .hero-frame { transform: none; opacity: 1; }
+.hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(15, 30, 61, .35)); pointer-events: none; }
+.hero-ring { position: absolute; width: 132%; aspect-ratio: 1; left: -16%; top: -12%; z-index: -1; pointer-events: none; color: rgba(19, 138, 104, .28); animation: spin 60s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.float-card {
+    position: absolute; z-index: 4; background: rgba(255, 255, 255, .88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 18px; padding: 16px 18px; box-shadow: 0 24px 50px -12px rgba(15, 30, 61, .28); font-size: 14px; line-height: 1.35;
+    opacity: 0; transition: opacity .9s var(--ease) var(--d, 0s), translate 1.1s var(--ease) var(--d, 0s); translate: 0 24px;
+}
+.go .float-card { opacity: 1; translate: 0 0; }
+.float-card b { display: block; font-family: var(--display); font-size: 17px; font-weight: 600; margin-top: 3px; }
+.fc-next { left: -30px; bottom: 64px; display: flex; align-items: center; gap: 14px; }
+.fc-ic { width: 44px; height: 44px; border-radius: 14px; background: var(--mint-soft); display: grid; place-items: center; color: var(--mint-dark); flex: none; }
+.fc-ic svg { width: 22px; height: 22px; }
+.fc-next .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); margin-right: 6px; box-shadow: 0 0 0 0 rgba(47, 197, 154, .6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(47, 197, 154, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 197, 154, 0); } }
+.fc-free { right: -26px; top: 70px; background: var(--navy); color: #fff; }
+.fc-free span { color: #a9b6d0; }
+.fc-scan { right: 26px; bottom: -26px; display: flex; align-items: center; gap: 12px; }
+.fc-scan .fc-ic { background: var(--navy); color: var(--mint); }
+
+/* ---------- Shiriti që lëviz ---------- */
+.marquee { background: var(--navy); color: #fff; padding: 22px 0; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--display); font-size: clamp(20px, 2.4vw, 30px); font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+.marquee span::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--mint); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Shërbimet ---------- */
+.services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.service { position: relative; border-radius: 26px; background: var(--mist); overflow: hidden; display: flex; flex-direction: column; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.service:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -28px rgba(15, 30, 61, .4); }
+.service .photo { aspect-ratio: 16 / 11; }
+.service .photo img { transition: transform 1.2s var(--ease); }
+.service:hover .photo img { transform: scale(1.07); }
+.service .ic { position: absolute; z-index: 2; top: 16px; left: 16px; width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 255, 255, .92); display: grid; place-items: center; color: var(--mint-dark); }
+.service .ic svg { width: 24px; height: 24px; }
+.service .num { position: absolute; z-index: 2; top: 18px; right: 20px; font-family: var(--display); font-size: 14px; font-weight: 600; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+.service-body { padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.service h3 { font-size: 22px; font-weight: 600; }
+.service p { margin: 0; color: var(--muted); font-size: 16px; }
+.service .from { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; border-top: 1px solid var(--line); }
+.service .from i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: background .3s ease, transform .4s var(--ease); }
+.service:hover .from i { background: var(--mint); transform: rotate(-45deg); }
+
+/* ---------- Teknologjia (video) ---------- */
+.tech { position: relative; min-height: 92vh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--navy-3); }
+.tech-media { position: absolute; inset: -12% 0; background: var(--navy-3); }
+.tech-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 21, 48, .92) 0%, rgba(10, 21, 48, .6) 50%, rgba(10, 21, 48, .2)), linear-gradient(0deg, rgba(10, 21, 48, .85), transparent 55%); }
+.tech-inner { position: relative; z-index: 2; padding: 140px 0 90px; }
+.tech .eyebrow { color: var(--mint); }
+.tech h2 { font-size: clamp(38px, 5.6vw, 76px); max-width: 15ch; }
+.tech h2 em { color: var(--mint); }
+.tech .lead { color: #c3cde2; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px; padding-top: 36px; border-top: 1px solid rgba(255, 255, 255, .18); max-width: 900px; }
+.stat b { display: block; font-family: var(--display); font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.stat b sup { font-size: .45em; color: var(--mint); vertical-align: top; margin-left: 2px; }
+.stat > span { display: block; margin-top: 10px; color: #a9b6d0; font-size: 15px; }
+
+/* ---------- Para / pas ---------- */
+.ba { background: var(--white); }
+.ba-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
+.ba-points { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
+.ba-points li { display: flex; gap: 14px; align-items: center; font-weight: 600; }
+.ba-points li b { font-family: var(--display); font-size: 15px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mint-soft); color: var(--mint-dark); flex: none; }
+.compare { position: relative; aspect-ratio: 16 / 11; border-radius: 30px; overflow: hidden; user-select: none; touch-action: pan-y; --pos: 50%; box-shadow: 0 40px 80px -36px rgba(15, 30, 61, .5); }
+.compare .photo { position: absolute; inset: 0; }
+.compare .before img { filter: sepia(.55) saturate(.85) brightness(.9) contrast(.95) hue-rotate(-6deg); }
+.compare .after { clip-path: inset(0 0 0 var(--pos)); }
+.compare .after img { filter: brightness(1.04) contrast(1.03); }
+.compare .tag { position: absolute; top: 18px; padding: 7px 14px; border-radius: 999px; background: rgba(15, 30, 61, .72); backdrop-filter: blur(6px); color: #fff; font-size: 13px; font-weight: 700; z-index: 2; }
+.compare .tag.l { left: 18px; }
+.compare .tag.r { right: 18px; background: var(--mint); color: var(--navy); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; z-index: 3; pointer-events: none; }
+.compare .handle::after {
+    content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--navy);
+    display: grid; place-items: center; font-weight: 700; font-size: 20px; letter-spacing: 2px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; margin: 0; }
+.ba-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+/* ---------- Llogaritësi ---------- */
+.calc { background: var(--mist); }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.treat-list { list-style: none; margin: 0; padding: 8px 28px; background: #fff; border-radius: 26px; }
+.treat { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); transition: background .3s ease; }
+.treat:last-child { border-bottom: 0; }
+.treat.on b { color: var(--mint-dark); }
+.treat b { display: block; font-weight: 600; transition: color .3s ease; }
+.treat small { color: var(--muted); font-size: 14px; }
+.treat .unit { font-weight: 700; font-size: 15px; white-space: nowrap; min-width: 80px; text-align: right; }
+.stepper { display: inline-flex; align-items: center; background: var(--mist); border-radius: 999px; }
+.stepper button { width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; font-weight: 600; cursor: pointer; border-radius: 50%; transition: background .2s ease; }
+.stepper button:hover { background: var(--mist-2); }
+.stepper output { min-width: 28px; text-align: center; font-weight: 700; }
+.plan { position: sticky; top: 100px; padding: 32px; border-radius: 26px; background: var(--navy); color: #fff; }
+.plan h3 { font-size: 22px; font-weight: 600; margin-bottom: 18px; }
+.plan-lines { list-style: none; margin: 0 0 18px; padding: 0; font-size: 15px; min-height: 40px; color: #c3cde2; }
+.plan-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; animation: lineIn .45s var(--ease); }
+@keyframes lineIn { from { opacity: 0; transform: translateY(6px); } }
+.plan-lines .empty { color: #8d9abb; }
+.plan-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .2); }
+.plan-total span { font-weight: 600; color: #c3cde2; }
+.plan-total b { font-family: var(--display); font-size: 40px; font-weight: 600; letter-spacing: -.03em; color: var(--mint); }
+.plan-visits { font-size: 14px; color: #a9b6d0; margin: 10px 0 22px; min-height: 1.4em; }
+.plan .btn { width: 100%; }
+.plan .btn-mint[disabled] { background: rgba(255, 255, 255, .12); color: #a9b6d0; }
+.plan-note { font-size: 13px; color: #8d9abb; margin: 14px 0 0; }
+
+/* ---------- Klinika ---------- */
+.clinic-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 18px; }
+.clinic-grid .photo { border-radius: 24px; }
+.clinic-grid .photo:first-child { grid-row: 1 / 3; }
+.clinic-grid .photo:nth-child(4) { grid-column: 2 / 4; }
+.clinic-grid figcaption { position: absolute; z-index: 2; left: 16px; bottom: 16px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .9); font-size: 13px; font-weight: 700; }
+
+/* ---------- Pacientë nga jashtë ---------- */
+.abroad { position: relative; color: #fff; overflow: hidden; background: var(--navy-3); }
+.abroad-bg { position: absolute; inset: -10% 0; }
+.abroad-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 21, 48, .78), rgba(10, 21, 48, .92)); }
+.abroad .wrap { position: relative; z-index: 2; }
+.abroad .eyebrow { color: var(--mint); }
+.abroad .lead { color: #c3cde2; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 24px; padding: 30px 28px; transition: background .4s ease, transform .5s var(--ease); }
+.steps li:hover { background: rgba(255, 255, 255, .12); transform: translateY(-4px); }
+.steps li::before { content: "0" counter(s); display: block; font-family: var(--display); font-size: 44px; font-weight: 600; letter-spacing: -.04em; color: var(--mint); line-height: 1; margin-bottom: 26px; }
+.steps h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+.steps p { margin: 0; color: #c3cde2; font-size: 16px; }
+.included { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+.included span { padding: 11px 18px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 15px; font-weight: 600; }
+.included span::before { content: "✓ "; color: var(--mint-dark); }
+
+/* ---------- Ekipi ---------- */
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.doc .photo { aspect-ratio: 4 / 5; border-radius: 26px; margin-bottom: 20px; }
+.doc .photo img { transition: transform 1.2s var(--ease), filter .6s ease; filter: saturate(.9); }
+.doc:hover .photo img { transform: scale(1.05); filter: saturate(1.05); }
+.doc .photo .spec { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; padding: 12px 16px; border-radius: 16px; background: rgba(255, 255, 255, .9); backdrop-filter: blur(8px); font-size: 14px; font-weight: 600; transform: translateY(calc(100% + 20px)); transition: transform .6s var(--ease); }
+.doc:hover .photo .spec { transform: none; }
+.doc h3 { font-size: 22px; font-weight: 600; }
+.doc p { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+
+/* ---------- Takimi ---------- */
+.booking { position: relative; overflow: hidden; background: var(--navy); color: #fff; border-radius: 36px; padding: 64px; }
+.booking::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(47, 197, 154, .3), transparent 65%); pointer-events: none; }
+.booking > * { position: relative; }
+.booking .eyebrow { color: var(--mint); }
+.booking-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 52px; margin-top: 40px; }
+.step-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #a9b6d0; margin: 0 0 12px; }
+.days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+.day { flex: none; width: 70px; padding: 10px 0; border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; background: transparent; color: #fff; text-align: center; cursor: pointer; line-height: 1.25; transition: border-color .2s ease, background .2s ease; }
+.day small { display: block; font-size: 12px; color: #a9b6d0; }
+.day b { font-family: var(--display); font-size: 20px; font-weight: 600; }
+.day:hover:not([disabled]) { border-color: var(--mint); }
+.day[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--navy); }
+.day[aria-pressed="true"] small { color: var(--navy); }
+.day[disabled] { opacity: .3; cursor: not-allowed; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 24px; }
+.slot { min-height: 44px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; background: transparent; color: #fff; font-weight: 600; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.slot:hover:not([disabled]) { border-color: var(--mint); }
+.slot[aria-pressed="true"] { background: #fff; color: var(--navy); }
+.slot[disabled] { text-decoration: line-through; opacity: .3; cursor: not-allowed; }
+.slots-empty { color: #a9b6d0; font-size: 15px; grid-column: 1 / -1; }
+.bk-form { display: flex; flex-direction: column; gap: 16px; }
+.bk-form label { font-size: 14px; font-weight: 700; color: #a9b6d0; display: block; margin-bottom: 6px; }
+.bk-form input, .bk-form select { width: 100%; min-height: 52px; padding: 10px 16px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px; background: rgba(255, 255, 255, .06); color: #fff; font-size: 16px; }
+.bk-form select option { color: var(--navy); }
+.bk-form input:focus, .bk-form select:focus { outline: none; border-color: var(--mint); }
+.bk-summary { padding: 14px 16px; border-radius: 14px; background: rgba(47, 197, 154, .12); color: #c9f1e3; font-size: 15px; min-height: 52px; }
+.bk-err { color: #ffb4a3; font-size: 14px; min-height: 1.2em; margin: 0; }
+
+/* ---------- Kontakti ---------- */
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.contact-card { padding: 30px; border-radius: 24px; background: var(--mist); }
+.contact-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+.contact-card p { margin: 0 0 4px; color: var(--muted); }
+.contact-card a { color: var(--navy); font-weight: 600; }
+.hours-list { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.hours-list li { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
+.hours-list li.today { color: var(--navy); font-weight: 700; }
+
+/* ---------- Footer ---------- */
+.foot { background: var(--navy-3); color: #a9b6d0; padding: 90px 0 84px; font-size: 15px; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+.foot .logo { color: #fff; margin: 0 0 18px; }
+.foot .logo small { color: #a9b6d0; }
+.foot-about p { margin: 0 0 24px; max-width: 34ch; }
+.foot h3 { font-family: var(--body); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 18px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot a { text-decoration: none; transition: color .2s ease; }
+.foot a:hover { color: var(--mint); }
+.foot-bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }
+
+/* ---------- Butonat lundrues ---------- */
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 56; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--mint); color: var(--navy); cursor: pointer; box-shadow: 0 12px 30px rgba(15, 30, 61, .25); display: grid; place-items: center; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .4s ease, transform .5s var(--ease); }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.to-top .ring circle { fill: none; stroke-width: 2.5; }
+.to-top .ring .bg { stroke: rgba(15, 30, 61, .14); }
+.to-top .ring .fg { stroke: var(--navy); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: 163.4; }
+.to-top .arrow { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+.to-top:hover .arrow { transform: translateY(-3px); }
+.mobile-book { display: none; }
+
+/* ---------- Shenja e portofolit ---------- */
+.concept-badge { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #08090d; color: #f5f7fb; font: 600 12px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.concept-badge b { color: #9f8bff; }
+
+/* ---------- Përgjegjshmëria ---------- */
+@media (max-width: 1100px) {
+    .nav { display: none; }
+    .hero-grid, .ba-grid, .calc-grid, .booking-grid, .section-head.split { grid-template-columns: minmax(0, 1fr); }
+    .hero-visual { max-width: 520px; width: 100%; margin: 0 auto; }
+    .services-grid, .team-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan { position: static; }
+    .foot-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .foot-about { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+    .clinic-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 180px 180px; }
+    .clinic-grid .photo:first-child { grid-row: auto; grid-column: 1 / 3; }
+    .clinic-grid .photo:nth-child(4) { grid-column: auto; }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 640px) {
+    :root { --wrap: calc(100% - 32px); }
+    body { font-size: 16px; }
+    .header-inner { gap: 10px; height: 68px; }
+    .logo small { display: none; }
+    .header .btn { display: none; }
+    .section { padding: 84px 0; }
+    .section-head { margin-bottom: 40px; }
+    .lead, .hero .lead { font-size: 17px; }
+    .hero { padding: 24px 0 90px; }
+    .hero-grid { gap: 48px; }
+    .hero-frame { border-radius: 160px 160px 26px 26px; }
+    .fc-next { left: 10px; bottom: 54px; }
+    .fc-free { right: 10px; top: 40px; }
+    .fc-scan { right: 10px; bottom: -22px; }
+    .services-grid, .team-grid, .contact-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+    .tech { min-height: 0; }
+    .tech-inner { padding: 120px 0 64px; }
+    .stat > span { font-size: 13px; }
+    .treat-list { padding: 4px 18px; }
+    .treat { grid-template-columns: minmax(0, 1fr) auto; }
+    .treat .unit { grid-column: 1; grid-row: 2; text-align: left; }
+    .treat .stepper { grid-row: 1 / 3; grid-column: 2; }
+    .booking { padding: 36px 20px; border-radius: 26px; }
+    .team-grid .doc { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; }
+    .team-grid .doc .photo { margin: 0; aspect-ratio: 1; border-radius: 20px; }
+    .doc .photo .spec { display: none; }
+    .foot { padding: 70px 0 100px; }
+    .foot-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .to-top { right: 14px; bottom: 78px; width: 50px; height: 50px; }
+    .mobile-book { display: flex; position: fixed; right: 14px; bottom: 16px; z-index: 55; min-height: 48px; padding: 0 22px; box-shadow: 0 12px 30px rgba(15, 30, 61, .3); transform: translateY(100px); transition: transform .5s var(--ease); }
+    .mobile-book.show { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .rv, .intro, .hero-frame, .float-card { opacity: 1; transform: none; translate: none; }
+    .wipe::after { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header" id="header">
+    <div class="header-inner">
+        <a href="#top" class="logo" aria-label="Lumé Dental">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f1e3d"/><path d="M10 9.5c-2.4 0-3.6 2-3.3 4.6.4 3 1.5 4.6 2 7.3.4 2 .8 3.1 1.7 3.1 1.5 0 1.3-4.6 3.1-4.6h.9c1.8 0 1.6 4.6 3.1 4.6.9 0 1.3-1.1 1.7-3.1.5-2.7 1.6-4.3 2-7.3.3-2.6-.9-4.6-3.3-4.6-1.7 0-2.6 1-4 1s-2.3-1-4-1z" fill="#2fc59a"/></svg>
+            Lumé <small>Dental</small>
+        </a>
+        <nav class="nav" aria-label="Kryesore">
+            <a href="#services" data-i18n="nav_services">Shërbimet</a>
+            <a href="#prices" data-i18n="nav_prices">Çmimet</a>
+            <a href="#abroad" data-i18n="nav_abroad">Pacientë nga jashtë</a>
+            <a href="#team" data-i18n="nav_team">Ekipi</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Gjuha / Language / Lingua">
+            <button type="button" data-lang="sq" aria-pressed="true">SQ</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-lang="it" aria-pressed="false">IT</button>
+        </div>
+        <a href="#book" class="btn btn-mint" data-i18n="cta_book">Cakto takim</a>
+    </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="wrap hero-grid">
+        <div>
+            <span class="eyebrow intro" style="--d:.1s" data-i18n="hero_k">Klinikë dentare në qendër të Tiranës</span>
+            <h1 class="intro" style="--d:.2s" data-i18n="hero_title">Buzëqeshje e shëndetshme, <span>pa stres</span>.</h1>
+            <p class="lead intro" style="--d:.35s" data-i18n="hero_text">Nga kontrolli i parë deri te implantet, ju shpjegojmë çdo hap dhe çmimin para se të fillojmë. Pa surpriza.</p>
+            <div class="hero-actions intro" style="--d:.5s">
+                <a href="#book" class="btn btn-navy"><span data-i18n="cta_book2">Cakto një takim</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a href="#prices" class="btn btn-soft" data-i18n="cta_calc">Llogarit kostot</a>
+            </div>
+            <ul class="trust intro" style="--d:.65s">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="t1">Konsultë e parë falas</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="t2">Garanci me shkrim</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="t3">Flasim shqip, anglisht e italisht</span></li>
+            </ul>
+        </div>
+        <div class="hero-visual" id="heroVisual">
+            <svg class="hero-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 5"/><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width=".35"/></svg>
+            <div class="photo hero-frame" data-photo="hero" id="heroMedia"></div>
+            <div class="float-card fc-free" data-depth="18" style="--d:.9s"><span data-i18n="fc_free_k">Takimi i parë</span><b data-i18n="fc_free">Konsultë falas</b></div>
+            <div class="float-card fc-next" data-depth="28" style="--d:1.05s">
+                <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+                <div><span><i class="live" aria-hidden="true"></i><span data-i18n="fc_next">Orari i parë i lirë</span></span><b id="nextSlot">—</b></div>
+            </div>
+            <div class="float-card fc-scan" data-depth="12" style="--d:1.2s">
+                <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></span>
+                <div><span data-i18n="fc_scan_k">Teknologji</span><b data-i18n="fc_scan">Planifikim me skaner 3D</b></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SHIRITI -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- SHËRBIMET -->
+<section class="section" id="services">
+    <div class="wrap">
+        <div class="section-head split">
+            <div class="rv">
+                <span class="eyebrow" data-i18n="srv_k">Shërbimet</span>
+                <h2 data-i18n="srv_title">Gjithçka për dhëmbët tuaj, <em>në një vend</em></h2>
+            </div>
+            <p class="lead rv" style="--d:.1s" data-i18n="srv_text">Nga një pastrim i thjeshtë deri te një buzëqeshje e re. Çdo trajtim fillon me një konsultë falas dhe një plan të qartë.</p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+    </div>
+</section>
+
+<!-- TEKNOLOGJIA -->
+<section class="tech" id="tech">
+    <div class="photo tech-media" data-photo="tech" id="techMedia"></div>
+    <div class="tech-shade"></div>
+    <div class="wrap tech-inner">
+        <span class="eyebrow rv" data-i18n="tech_k">Si punojmë</span>
+        <h2 class="rv" style="--d:.1s" data-i18n="tech_title">E shihni vetë, <em>para se të fillojmë</em>.</h2>
+        <p class="lead rv" style="--d:.2s" data-i18n="tech_text">Radiografi digjitale me rrezatim minimal, kamerë intraorale dhe skaner 3D. Mjeku jua tregon gjithçka në ekran dhe ju vendosni të qetë.</p>
+        <div class="stats">
+            <div class="stat rv" style="--d:.1s"><b><span data-count="12">0</span></b><span data-i18n="st1">vjet përvojë</span></div>
+            <div class="stat rv" style="--d:.2s"><b><span data-count="8400">0</span><sup>+</sup></b><span data-i18n="st2">pacientë të trajtuar</span></div>
+            <div class="stat rv" style="--d:.3s"><b><span data-count="5">0</span><sup>vj</sup></b><span data-i18n="st3">garanci për implantet</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- PARA / PAS -->
+<section class="section ba">
+    <div class="wrap ba-grid">
+        <div class="rv">
+            <span class="eyebrow" data-i18n="ba_k">Rezultate</span>
+            <h2 data-i18n="ba_title">Shikoni <em>ndryshimin</em> vetë</h2>
+            <p class="lead" data-i18n="ba_text">Zbardhim profesional në klinikë, në një seancë të vetme. Lëvizni vijën për të krahasuar.</p>
+            <ul class="ba-points">
+                <li><b>60'</b><span data-i18n="ba_p1">Një seancë e vetme, pa dhimbje</span></li>
+                <li><b>8×</b><span data-i18n="ba_p2">Deri në 8 nuanca më të bardha</span></li>
+                <li><b>✓</b><span data-i18n="ba_p3">Të sigurt për smaltin e dhëmbëve</span></li>
+            </ul>
+        </div>
+        <div class="rv" style="--d:.15s">
+            <div class="compare" id="compare">
+                <div class="photo before" data-photo="smile"></div>
+                <div class="photo after" data-photo="smile"></div>
+                <span class="tag l" data-i18n="before">Para</span>
+                <span class="tag r" data-i18n="after">Pas</span>
+                <div class="handle"></div>
+                <input type="range" min="0" max="100" value="50" id="compareRange" data-i18n-aria="ba_aria" aria-label="Krahaso para dhe pas">
+            </div>
+            <p class="ba-note" data-i18n="ba_note">Ilustrim për demon. Në faqen e klinikës vendosen foto reale, me lejen e pacientit.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LLOGARITËSI -->
+<section class="section calc" id="prices">
+    <div class="wrap">
+        <div class="section-head split">
+            <div class="rv">
+                <span class="eyebrow" data-i18n="calc_k">Çmimet</span>
+                <h2 data-i18n="calc_title">Llogarisni planin tuaj të trajtimit</h2>
+            </div>
+            <p class="lead rv" style="--d:.1s" data-i18n="calc_text">Zgjidhni trajtimet dhe sasinë. Merrni një vlerësim menjëherë, ndërsa çmimin përfundimtar e konfirmojmë pas kontrollit falas.</p>
+        </div>
+        <div class="calc-grid">
+            <ul class="treat-list rv" id="treatList"></ul>
+            <aside class="plan rv" style="--d:.1s" aria-live="polite">
+                <h3 data-i18n="plan_title">Plani juaj</h3>
+                <ul class="plan-lines" id="planLines"></ul>
+                <div class="plan-total"><span data-i18n="plan_total">Vlerësimi</span><b id="planTotal">0 €</b></div>
+                <p class="plan-visits" id="planVisits"></p>
+                <button class="btn btn-mint" type="button" id="planSend" disabled data-i18n="plan_send">Dërgoje planin në WhatsApp</button>
+                <p class="plan-note" data-i18n="plan_note">Mund të na dërgoni edhe një foto ose radiografi në WhatsApp për një vlerësim më të saktë.</p>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- KLINIKA -->
+<section class="section" id="clinic">
+    <div class="wrap">
+        <div class="section-head split">
+            <div class="rv">
+                <span class="eyebrow" data-i18n="cl_k">Klinika</span>
+                <h2 data-i18n="cl_title">E ndritshme, e qetë <em>dhe e pastër</em></h2>
+            </div>
+            <p class="lead rv" style="--d:.1s" data-i18n="cl_text">Kabinete moderne, instrumente të sterilizuara pas çdo pacienti dhe një sallë pritjeje ku nuk ndihesh si në spital.</p>
+        </div>
+        <div class="clinic-grid">
+            <figure class="photo wipe" data-photo="cl1" style="margin:0"><figcaption data-i18n="cl_c1">Kabineti kryesor</figcaption></figure>
+            <figure class="photo wipe" data-photo="cl2" style="margin:0; --d:.1s"></figure>
+            <figure class="photo wipe" data-photo="cl3" style="margin:0; --d:.2s"></figure>
+            <figure class="photo wipe" data-photo="cl4" style="margin:0; --d:.3s"><figcaption data-i18n="cl_c2">Sterilizim pas çdo pacienti</figcaption></figure>
+        </div>
+    </div>
+</section>
+
+<!-- PACIENTË NGA JASHTË -->
+<section class="section abroad" id="abroad">
+    <div class="photo abroad-bg" data-photo="tirana" id="abroadBg"></div>
+    <div class="wrap">
+        <div class="section-head split">
+            <div class="rv">
+                <span class="eyebrow" data-i18n="ab_k">Pacientë nga jashtë</span>
+                <h2 data-i18n="ab_title">Vini për dhëmbët, qëndroni për Tiranën</h2>
+            </div>
+            <p class="lead rv" style="--d:.1s" data-i18n="ab_text">Shumica e trajtimeve përfundojnë brenda 3 deri në 7 ditësh. Ne organizojmë gjithçka tjetër.</p>
+        </div>
+        <ol class="steps" id="stepsList"></ol>
+        <div class="included rv" id="included"></div>
+    </div>
+</section>
+
+<!-- EKIPI -->
+<section class="section" id="team">
+    <div class="wrap">
+        <div class="section-head rv">
+            <span class="eyebrow" data-i18n="team_k">Ekipi</span>
+            <h2 data-i18n="team_title">Mjekët që do t'ju takojnë</h2>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+    </div>
+</section>
+
+<!-- TAKIMI -->
+<section class="section" style="padding-top: 0" id="book">
+    <div class="wrap">
+        <div class="booking rv">
+            <span class="eyebrow" data-i18n="bk_k">Takim online</span>
+            <h2 data-i18n="bk_title">Zgjidhni ditën dhe orën</h2>
+            <div class="booking-grid">
+                <div>
+                    <span class="step-label" data-i18n="bk_day">1 · Dita</span>
+                    <div class="days" id="days"></div>
+                    <span class="step-label" style="margin-top: 24px" data-i18n="bk_time">2 · Ora</span>
+                    <div class="slots" id="slots"></div>
+                </div>
+                <form class="bk-form" id="bkForm" novalidate>
+                    <span class="step-label" data-i18n="bk_details">3 · Të dhënat</span>
+                    <div>
+                        <label for="bkService" data-i18n="bk_reason">Arsyeja e vizitës</label>
+                        <select id="bkService"></select>
+                    </div>
+                    <div>
+                        <label for="bkName" data-i18n="bk_name">Emri dhe mbiemri</label>
+                        <input id="bkName" autocomplete="name">
+                    </div>
+                    <div>
+                        <label for="bkPhone" data-i18n="bk_phone">Telefoni</label>
+                        <input id="bkPhone" type="tel" autocomplete="tel" placeholder="+355 6X XXX XXXX">
+                    </div>
+                    <div class="bk-summary" id="bkSummary"></div>
+                    <p class="bk-err" id="bkErr" role="alert"></p>
+                    <button class="btn btn-mint" type="submit" data-i18n="bk_send">Konfirmo në WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KONTAKTI -->
+<section class="section" style="padding-top: 0">
+    <div class="wrap contact-grid">
+        <div class="contact-card rv">
+            <h3 data-i18n="c_addr">Adresa</h3>
+            <p>Rruga e Kavajës, Tiranë</p>
+            <p><a href="https://maps.google.com/?q=Rruga+e+Kavajes+Tirana" target="_blank" rel="noopener" data-i18n="c_map">Hap në Google Maps ↗︎</a></p>
+        </div>
+        <div class="contact-card rv" style="--d:.1s">
+            <h3 data-i18n="c_hours">Orari</h3>
+            <ul class="hours-list" id="hoursList"></ul>
+        </div>
+        <div class="contact-card rv" style="--d:.2s">
+            <h3 data-i18n="c_contact">Kontakt</h3>
+            <p><a href="tel:+355000000000">+355 00 000 0000</a></p>
+            <p><a href="mailto:info@lumedental.al">info@lumedental.al</a></p>
+            <p data-i18n="c_emerg">Urgjenca: telefononi çdo ditë 08–22</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="foot">
+    <div class="wrap">
+        <div class="foot-top">
+            <div class="foot-about">
+                <a href="#top" class="logo" aria-label="Lumé Dental">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".08"/><path d="M10 9.5c-2.4 0-3.6 2-3.3 4.6.4 3 1.5 4.6 2 7.3.4 2 .8 3.1 1.7 3.1 1.5 0 1.3-4.6 3.1-4.6h.9c1.8 0 1.6 4.6 3.1 4.6.9 0 1.3-1.1 1.7-3.1.5-2.7 1.6-4.3 2-7.3.3-2.6-.9-4.6-3.3-4.6-1.7 0-2.6 1-4 1s-2.3-1-4-1z" fill="#2fc59a"/></svg>
+                    Lumé <small>Dental</small>
+                </a>
+                <p data-i18n="f_text">Klinikë dentare në qendër të Tiranës. Konsultë e parë falas, çmime të qarta dhe garanci me shkrim.</p>
+                <a href="#book" class="btn btn-mint" data-i18n="cta_book">Cakto takim</a>
+            </div>
+            <div>
+                <h3 data-i18n="f_nav">Faqja</h3>
+                <ul>
+                    <li><a href="#services" data-i18n="nav_services">Shërbimet</a></li>
+                    <li><a href="#prices" data-i18n="nav_prices">Çmimet</a></li>
+                    <li><a href="#abroad" data-i18n="nav_abroad">Pacientë nga jashtë</a></li>
+                    <li><a href="#team" data-i18n="nav_team">Ekipi</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="c_hours">Orari</h3>
+                <ul>
+                    <li data-i18n="f_h1">E hënë – E premte</li>
+                    <li>09:00 – 19:00</li>
+                    <li data-i18n="f_h2">E shtunë</li>
+                    <li>09:00 – 14:00</li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="c_contact">Kontakt</h3>
+                <ul>
+                    <li>Rruga e Kavajës, Tiranë</li>
+                    <li><a href="tel:+355000000000">+355 00 000 0000</a></li>
+                    <li><a href="mailto:info@lumedental.al">info@lumedental.al</a></li>
+                    <li><a href="https://wa.me/355000000000" target="_blank" rel="noopener">WhatsApp ↗︎</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-bottom">
+            <span>© <span id="year"></span> Lumé Dental</span>
+            <span data-i18n="foot_demo">Klinikë fiktive · faqe demonstruese</span>
+        </div>
+    </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Kthehu lart">
+    <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="26"/><circle class="fg" id="toTopRing" cx="28" cy="28" r="26"/></svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<a href="#book" class="btn btn-mint mobile-book" data-i18n="cta_book">Cakto takim</a>
+
+<a class="concept-badge" href="https://ekonixstudio.com/#work"><span data-i18n="badge">Koncept nga</span> <b>EKONIX ↗︎</b></a>
+
+<script>
+(() => {
+    /* ================= KONFIGURIMI ================= */
+    const WHATSAPP = "355000000000";
+    const TZ = "Europe/Tirane";
+    // Orari: 0 = e diel. null = mbyllur
+    const HOURS = { 0: null, 1: ["09:00", "19:00"], 2: ["09:00", "19:00"], 3: ["09:00", "19:00"], 4: ["09:00", "19:00"], 5: ["09:00", "19:00"], 6: ["09:00", "14:00"] };
+    const SLOT_MIN = 30;
+    const DAYS_AHEAD = 14;
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ================= FOTOT & VIDEOT =================
+       Foto nga Unsplash, video nga Mixkit (Mixkit Free License: falas edhe për përdorim komercial).
+       Për klinikë reale: vendos skedarët te "images/" dhe ndrysho adresat këtu. */
+    const U = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+    const PHOTOS = {
+        hero:   U("1629909613654-28e377c37b09", 1200),   // kabinet modern
+        tech:   U("1588776814546-1ffcf47267a5", 2000),   // mjeku shikon radiografitë
+        smile:  U("1654373535457-383a0a4d00f9", 1600),   // buzëqeshje nga afër
+        tirana: U("1632353913765-9b56b7b4bd55", 2000),   // sheshi Skënderbej
+        cl1: U("1598256989800-fe5f95da9787", 1200), cl2: U("1728342057953-94bfad8f0e7e", 800),
+        cl3: U("1643660526741-094639fbe53a", 800),  cl4: U("1606811856475-5e6fcdc6e509", 1200),
+        // Shërbimet
+        check: U("1606811971618-4486d14f3f99", 900), implant: U("1593022356769-11f762e25ed9", 900),
+        crown: U("1600170311833-c2cf5280ce49", 900),  sparkle: U("1677026010083-78ec7f1b84ed", 900),
+        align: U("1564420228450-d9a5bc8d6565", 900),  child: U("1758205308172-fc864545dcf7", 900),
+        // Ekipi
+        doc1: U("1559839734-2b71ea197ec2", 800), doc2: U("1588776813941-dcf9c55e84d2", 800), doc3: U("1659353888906-adb3e0041693", 800)
+    };
+    const VIDEOS = {
+        hero: "https://assets.mixkit.co/videos/12149/12149-720.mp4",   // mjekët përgatiten në kabinet
+        tech: "https://assets.mixkit.co/videos/12140/12140-720.mp4"    // mjeku i shpjegon pacientes radiografinë
+    };
+
+    function setPhoto(box, key) {
+        let img = box.querySelector("img");
+        if (!img) { img = document.createElement("img"); img.alt = ""; box.prepend(img); }
+        if (key !== "hero") img.loading = "lazy"; else img.fetchPriority = "high";
+        img.decoding = "async";
+        img.onerror = () => box.classList.add("missing");
+        img.src = PHOTOS[key];
+    }
+    function setVideo(box, key) {
+        const saveData = navigator.connection && navigator.connection.saveData;
+        if (!VIDEOS[key] || REDUCED || saveData) return;
+        const v = document.createElement("video");
+        if (!v.canPlayType("video/mp4")) return;
+        v.muted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+        v.preload = key === "hero" ? "auto" : "none";
+        v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
+        v.addEventListener("error", () => v.remove());
+        v.src = VIDEOS[key];
+        box.querySelector("img").after(v);
+        if (key === "hero") { v.autoplay = true; v.play().catch(() => {}); return; }
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(es => es.forEach(e => {
+                if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+            }), { rootMargin: "200px" }).observe(box);
+        }
+    }
+    document.querySelectorAll("[data-photo]").forEach(b => setPhoto(b, b.dataset.photo));
+    ["hero", "tech"].forEach(k => setVideo(document.querySelector(`[data-photo="${k}"]`), k));
+
+    /* ================= TË DHËNAT ================= */
+    const ICONS = {
+        check: '<path d="M12 3c-3 0-5 2-5 5 0 2 1 3 1 5s-1 4-1 6c0 1 1 2 2 2 2 0 2-4 3-4s1 4 3 4c1 0 2-1 2-2 0-2-1-4-1-6s1-3 1-5c0-3-2-5-5-5z"/>',
+        implant: '<path d="M8 3h8v5H8zM10 8v3h4V8M9 11h6l-1 3h-4zM10 14l1 7h2l1-7"/>',
+        crown: '<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>',
+        sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+        align: '<path d="M4 9c2-3 14-3 16 0M4 15c2 3 14 3 16 0M6 9v6M10 8v8M14 8v8M18 9v6"/>',
+        child: '<circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/>'
+    };
+    const SERVICES = [
+        { ic: "check", t: { sq: "Kontroll & pastrim", en: "Check-up & cleaning", it: "Controllo e igiene" }, d: { sq: "Kontroll i plotë me kamerë intraorale dhe pastrim profesional me ultratinguj.", en: "Full check-up with an intraoral camera and professional ultrasonic cleaning.", it: "Controllo completo con telecamera intraorale e pulizia professionale a ultrasuoni." }, p: 30 },
+        { ic: "implant", t: { sq: "Implante", en: "Implants", it: "Impianti" }, d: { sq: "Implante titani me kurorë zirkoni, të planifikuara me skaner 3D.", en: "Titanium implants with zirconia crowns, planned with a 3D scan.", it: "Impianti in titanio con corona in zirconia, pianificati con scansione 3D." }, p: 650 },
+        { ic: "crown", t: { sq: "Kurora & ura", en: "Crowns & bridges", it: "Corone e ponti" }, d: { sq: "Kurora zirkoni ose porcelani, në ngjyrën e saktë të dhëmbëve tuaj.", en: "Zirconia or porcelain crowns, matched exactly to your natural shade.", it: "Corone in zirconia o porcellana, nel colore esatto dei tuoi denti." }, p: 180 },
+        { ic: "sparkle", t: { sq: "Faseta & zbardhim", en: "Veneers & whitening", it: "Faccette e sbiancamento" }, d: { sq: "Buzëqeshje e re me faseta porcelani ose zbardhim në klinikë për një seancë.", en: "A new smile with porcelain veneers, or in-clinic whitening in one session.", it: "Un nuovo sorriso con faccette in porcellana o sbiancamento in una seduta." }, p: 150 },
+        { ic: "align", t: { sq: "Ortodonci", en: "Orthodontics", it: "Ortodonzia" }, d: { sq: "Aparate fikse ose alignerë transparentë, për të rritur dhe fëmijë.", en: "Fixed braces or clear aligners, for adults and children.", it: "Apparecchi fissi o allineatori trasparenti, per adulti e bambini." }, p: 1200 },
+        { ic: "child", t: { sq: "Stomatologji për fëmijë", en: "Children's dentistry", it: "Odontoiatria pediatrica" }, d: { sq: "Vizita të qeta dhe pa frikë, me një mjeke të specializuar për fëmijët.", en: "Calm, fear-free visits with a dentist who specialises in children.", it: "Visite tranquille e senza paura, con una dentista specializzata nei bambini." }, p: 25 }
+    ];
+    const TREATS = [
+        { id: "clean", p: 30, v: 0, t: { sq: "Pastrim profesional", en: "Professional cleaning", it: "Igiene professionale" }, u: { sq: "për seancë", en: "per session", it: "a seduta" } },
+        { id: "fill", p: 40, v: 0, t: { sq: "Mbushje kompozite", en: "Composite filling", it: "Otturazione in composito" }, u: { sq: "për dhëmb", en: "per tooth", it: "a dente" } },
+        { id: "canal", p: 120, v: 1, t: { sq: "Mjekim kanali", en: "Root canal treatment", it: "Devitalizzazione" }, u: { sq: "për dhëmb", en: "per tooth", it: "a dente" } },
+        { id: "crown", p: 180, v: 1, t: { sq: "Kurorë zirkoni", en: "Zirconia crown", it: "Corona in zirconia" }, u: { sq: "për dhëmb", en: "per tooth", it: "a dente" } },
+        { id: "veneer", p: 250, v: 1, t: { sq: "Fasetë porcelani", en: "Porcelain veneer", it: "Faccetta in porcellana" }, u: { sq: "për dhëmb", en: "per tooth", it: "a dente" } },
+        { id: "implant", p: 650, v: 2, t: { sq: "Implant me kurorë", en: "Implant with crown", it: "Impianto con corona" }, u: { sq: "për dhëmb", en: "per tooth", it: "a dente" } },
+        { id: "white", p: 150, v: 0, t: { sq: "Zbardhim në klinikë", en: "In-clinic whitening", it: "Sbiancamento in studio" }, u: { sq: "gjithë goja", en: "full mouth", it: "arcata completa" } }
+    ];
+    const STEPS = [
+        { t: { sq: "Na dërgoni foto", en: "Send us a photo", it: "Inviaci una foto" }, d: { sq: "Një foto e buzëqeshjes ose radiografi në WhatsApp mjafton për të filluar.", en: "A photo of your smile or an X-ray on WhatsApp is enough to start.", it: "Una foto del sorriso o una radiografia su WhatsApp bastano per iniziare." } },
+        { t: { sq: "Merrni planin", en: "Get your plan", it: "Ricevi il piano" }, d: { sq: "Brenda 24 orësh: plan trajtimi, çmim i përafërt dhe numri i ditëve.", en: "Within 24 hours: a treatment plan, an estimated price and how many days you'll need.", it: "Entro 24 ore: piano di cura, prezzo indicativo e numero di giorni." } },
+        { t: { sq: "Udhëtoni në Tiranë", en: "Fly to Tirana", it: "Vola a Tirana" }, d: { sq: "Ju presim në aeroport dhe ju çojmë në hotelin partner, pranë klinikës.", en: "We meet you at the airport and take you to our partner hotel near the clinic.", it: "Ti accogliamo in aeroporto e ti portiamo all'hotel convenzionato vicino alla clinica." } },
+        { t: { sq: "Trajtimi & garancia", en: "Treatment & warranty", it: "Cura e garanzia" }, d: { sq: "Trajtimi në 3–7 ditë, me garanci me shkrim dhe kontroll online pas kthimit.", en: "Treatment in 3–7 days, with a written warranty and an online check-up once you're home.", it: "Cura in 3–7 giorni, con garanzia scritta e controllo online al rientro." } }
+    ];
+    const INCLUDED = { sq: ["Transfertë nga aeroporti", "Hotel partner me çmim të ulët", "Koordinator që flet gjuhën tuaj", "Radiografi panoramike falas"],
+                       en: ["Airport transfer", "Discounted partner hotel", "A coordinator who speaks your language", "Free panoramic X-ray"],
+                       it: ["Transfer dall'aeroporto", "Hotel convenzionato scontato", "Coordinatore che parla la tua lingua", "Panoramica gratuita"] };
+    const TEAM = [
+        { img: "doc1", n: "Dr. Elira Mehmeti", r: { sq: "Implantologji & kirurgji orale", en: "Implantology & oral surgery", it: "Implantologia e chirurgia orale" }, y: 14 },
+        { img: "doc2", n: "Dr. Andi Kola", r: { sq: "Protetikë & estetikë dentare", en: "Prosthetics & cosmetic dentistry", it: "Protesi ed estetica dentale" }, y: 11 },
+        { img: "doc3", n: "Dr. Sara Hoxha", r: { sq: "Ortodonci & stomatologji për fëmijë", en: "Orthodontics & children's dentistry", it: "Ortodonzia e odontoiatria pediatrica" }, y: 8 }
+    ];
+    const MARQUEE = {
+        sq: ["Implante", "Kurora zirkoni", "Faseta porcelani", "Zbardhim", "Alignerë transparentë", "Stomatologji për fëmijë", "Skaner 3D"],
+        en: ["Implants", "Zirconia crowns", "Porcelain veneers", "Whitening", "Clear aligners", "Children's dentistry", "3D scanning"],
+        it: ["Impianti", "Corone in zirconia", "Faccette in porcellana", "Sbiancamento", "Allineatori trasparenti", "Odontoiatria pediatrica", "Scansione 3D"]
+    };
+
+    /* ================= PËRKTHIMET ================= */
+    const T = {
+        en: {
+            nav_services: "Services", nav_prices: "Prices", nav_abroad: "Patients from abroad", nav_team: "Team", cta_book: "Book a visit",
+            hero_k: "Dental clinic in central Tirana", hero_title: "A healthy smile, <span>without the stress</span>.",
+            hero_text: "From your first check-up to implants, we explain every step and the price before we begin. No surprises.",
+            cta_book2: "Book an appointment", cta_calc: "Estimate your costs", t1: "Free first consultation", t2: "Written warranty", t3: "We speak Albanian, English & Italian",
+            fc_free_k: "Your first visit", fc_free: "Free consultation", fc_next: "Next available slot", fc_scan_k: "Technology", fc_scan: "3D-scan treatment planning",
+            srv_k: "Services", srv_title: "Everything for your teeth, <em>in one place</em>", srv_text: "From a simple clean to a brand-new smile. Every treatment starts with a free consultation and a clear plan.",
+            tech_k: "How we work", tech_title: "See it for yourself, <em>before we begin</em>.", tech_text: "Low-radiation digital X-rays, an intraoral camera and a 3D scanner. Your dentist shows you everything on screen, so you can decide calmly.",
+            st1: "years of experience", st2: "patients treated", st3: "warranty on implants",
+            ba_k: "Results", ba_title: "See the <em>difference</em> yourself", ba_text: "Professional in-clinic whitening, in a single session. Drag the line to compare.",
+            ba_p1: "One painless session", ba_p2: "Up to 8 shades whiter", ba_p3: "Safe for your tooth enamel",
+            before: "Before", after: "After", ba_note: "Illustration for this demo. A real clinic site shows real photos, with the patient's consent.", ba_aria: "Compare before and after",
+            calc_k: "Prices", calc_title: "Estimate your treatment plan", calc_text: "Choose treatments and quantities to get an instant estimate. We confirm the final price after your free check-up.",
+            plan_title: "Your plan", plan_total: "Estimate", plan_send: "Send this plan on WhatsApp", plan_note: "You can also send us a photo or X-ray on WhatsApp for a more accurate estimate.",
+            cl_k: "The clinic", cl_title: "Bright, calm <em>and spotless</em>", cl_text: "Modern treatment rooms, instruments sterilised after every patient and a waiting room that doesn't feel like a hospital.",
+            cl_c1: "Main treatment room", cl_c2: "Sterilised after every patient",
+            ab_k: "Patients from abroad", ab_title: "Come for your teeth, stay for Tirana", ab_text: "Most treatments are completed within 3 to 7 days. We organise everything else.",
+            team_k: "Team", team_title: "The dentists you'll meet",
+            bk_k: "Online booking", bk_title: "Choose a day and time", bk_day: "1 · Day", bk_time: "2 · Time", bk_details: "3 · Your details",
+            bk_reason: "Reason for visit", bk_name: "Full name", bk_phone: "Phone", bk_send: "Confirm on WhatsApp",
+            c_addr: "Address", c_map: "Open in Google Maps ↗︎", c_hours: "Opening hours", c_contact: "Contact", c_emerg: "Emergencies: call daily 8 am – 10 pm",
+            f_text: "Dental clinic in central Tirana. Free first consultation, clear prices and a written warranty.", f_nav: "Pages", f_h1: "Monday – Friday", f_h2: "Saturday",
+            foot_demo: "Fictional clinic · demo website", badge: "Concept by"
+        },
+        it: {
+            nav_services: "Servizi", nav_prices: "Prezzi", nav_abroad: "Pazienti dall'estero", nav_team: "Team", cta_book: "Prenota",
+            hero_k: "Clinica dentale nel centro di Tirana", hero_title: "Un sorriso sano, <span>senza stress</span>.",
+            hero_text: "Dal primo controllo agli impianti, ti spieghiamo ogni passo e il prezzo prima di iniziare. Nessuna sorpresa.",
+            cta_book2: "Prenota un appuntamento", cta_calc: "Calcola i costi", t1: "Prima visita gratuita", t2: "Garanzia scritta", t3: "Parliamo albanese, inglese e italiano",
+            fc_free_k: "La prima visita", fc_free: "Consulenza gratuita", fc_next: "Primo orario libero", fc_scan_k: "Tecnologia", fc_scan: "Pianificazione con scanner 3D",
+            srv_k: "Servizi", srv_title: "Tutto per i tuoi denti, <em>in un unico posto</em>", srv_text: "Da una semplice pulizia a un sorriso nuovo. Ogni cura inizia con una consulenza gratuita e un piano chiaro.",
+            tech_k: "Come lavoriamo", tech_title: "Lo vedi tu stesso, <em>prima di iniziare</em>.", tech_text: "Radiografie digitali a bassa emissione, telecamera intraorale e scanner 3D. Il dentista ti mostra tutto sullo schermo e decidi con calma.",
+            st1: "anni di esperienza", st2: "pazienti curati", st3: "garanzia sugli impianti",
+            ba_k: "Risultati", ba_title: "Guarda tu stesso <em>la differenza</em>", ba_text: "Sbiancamento professionale in studio, in una sola seduta. Trascina la linea per confrontare.",
+            ba_p1: "Una sola seduta, senza dolore", ba_p2: "Fino a 8 tonalità più bianchi", ba_p3: "Sicuro per lo smalto dei denti",
+            before: "Prima", after: "Dopo", ba_note: "Illustrazione per la demo. Il sito di una clinica reale mostra foto vere, con il consenso del paziente.", ba_aria: "Confronta prima e dopo",
+            calc_k: "Prezzi", calc_title: "Calcola il tuo piano di cura", calc_text: "Scegli i trattamenti e le quantità per una stima immediata. Il prezzo finale lo confermiamo dopo il controllo gratuito.",
+            plan_title: "Il tuo piano", plan_total: "Stima", plan_send: "Invia il piano su WhatsApp", plan_note: "Puoi anche inviarci una foto o una radiografia su WhatsApp per una stima più precisa.",
+            cl_k: "La clinica", cl_title: "Luminosa, tranquilla <em>e pulitissima</em>", cl_text: "Studi moderni, strumenti sterilizzati dopo ogni paziente e una sala d'attesa che non sembra un ospedale.",
+            cl_c1: "Studio principale", cl_c2: "Sterilizzazione dopo ogni paziente",
+            ab_k: "Pazienti dall'estero", ab_title: "Vieni per i denti, resta per Tirana", ab_text: "La maggior parte delle cure si conclude in 3–7 giorni. Al resto pensiamo noi.",
+            team_k: "Team", team_title: "I dentisti che incontrerai",
+            bk_k: "Prenotazione online", bk_title: "Scegli giorno e ora", bk_day: "1 · Giorno", bk_time: "2 · Ora", bk_details: "3 · I tuoi dati",
+            bk_reason: "Motivo della visita", bk_name: "Nome e cognome", bk_phone: "Telefono", bk_send: "Conferma su WhatsApp",
+            c_addr: "Indirizzo", c_map: "Apri in Google Maps ↗︎", c_hours: "Orari", c_contact: "Contatti", c_emerg: "Urgenze: chiama ogni giorno 8–22",
+            f_text: "Clinica dentale nel centro di Tirana. Prima visita gratuita, prezzi chiari e garanzia scritta.", f_nav: "Pagine", f_h1: "Lunedì – Venerdì", f_h2: "Sabato",
+            foot_demo: "Clinica immaginaria · sito dimostrativo", badge: "Concept di"
+        }
+    };
+    const UI = {
+        sq: { from: "nga", years: "vjet përvojë", toTop: "Kthehu lart", visits: n => n <= 1 ? "Rreth 1–2 vizita, në një ditë." : `Rreth ${n} vizita, të shpërndara në ${n <= 2 ? "3–4" : "5–7"} ditë.`,
+              empty: "Shtoni trajtime nga lista.", wd: ["Die", "Hën", "Mar", "Mër", "Enj", "Pre", "Sht"], days: ["E diel", "E hënë", "E martë", "E mërkurë", "E enjte", "E premte", "E shtunë"],
+              mon: ["jan", "shk", "mar", "pri", "maj", "qer", "korr", "gush", "sht", "tet", "nën", "dhj"], closed: "Mbyllur", today: "Sot", tomorrow: "Nesër",
+              noSlots: "Nuk ka orare të lira këtë ditë. Zgjidhni një ditë tjetër.", pick: "Zgjidhni ditën dhe orën.", consult: "Konsultë falas / kontroll",
+              eSlot: "Zgjidhni një orë.", eName: "Shkruani emrin tuaj.", ePhone: "Shkruani një numër telefoni.",
+              summary: (d, t) => `Takimi: <b>${d}, ora ${t}</b>`,
+              planMsg: (lines, total) => `Përshëndetje Lumé Dental! Dua një vlerësim për këtë plan:\n\n${lines}\n\nVlerësimi në faqe: ${total}`,
+              bookMsg: d => `Përshëndetje Lumé Dental! Dua të caktoj një takim.\n\nData: ${d.day}\nOra: ${d.time}\nArsyeja: ${d.reason}\nEmri: ${d.name}\nTelefoni: ${d.phone}` },
+        en: { from: "from", years: "years of experience", toTop: "Back to top", visits: n => n <= 1 ? "About 1–2 visits, in one day." : `About ${n} visits, over ${n <= 2 ? "3–4" : "5–7"} days.`,
+              empty: "Add treatments from the list.", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              mon: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], closed: "Closed", today: "Today", tomorrow: "Tomorrow",
+              noSlots: "No free times on this day. Please choose another day.", pick: "Choose a day and time.", consult: "Free consultation / check-up",
+              eSlot: "Please choose a time.", eName: "Please enter your name.", ePhone: "Please enter a phone number.",
+              summary: (d, t) => `Appointment: <b>${d}, ${t}</b>`,
+              planMsg: (lines, total) => `Hello Lumé Dental! I'd like a quote for this plan:\n\n${lines}\n\nEstimate on the website: ${total}`,
+              bookMsg: d => `Hello Lumé Dental! I'd like to book an appointment.\n\nDate: ${d.day}\nTime: ${d.time}\nReason: ${d.reason}\nName: ${d.name}\nPhone: ${d.phone}` },
+        it: { from: "da", years: "anni di esperienza", toTop: "Torna su", visits: n => n <= 1 ? "Circa 1–2 sedute, in un giorno." : `Circa ${n} sedute, in ${n <= 2 ? "3–4" : "5–7"} giorni.`,
+              empty: "Aggiungi trattamenti dalla lista.", wd: ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"], days: ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"],
+              mon: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], closed: "Chiuso", today: "Oggi", tomorrow: "Domani",
+              noSlots: "Nessun orario libero in questo giorno. Scegli un altro giorno.", pick: "Scegli giorno e ora.", consult: "Consulenza gratuita / controllo",
+              eSlot: "Scegli un orario.", eName: "Inserisci il tuo nome.", ePhone: "Inserisci un numero di telefono.",
+              summary: (d, t) => `Appuntamento: <b>${d}, ore ${t}</b>`,
+              planMsg: (lines, total) => `Buongiorno Lumé Dental! Vorrei un preventivo per questo piano:\n\n${lines}\n\nStima sul sito: ${total}`,
+              bookMsg: d => `Buongiorno Lumé Dental! Vorrei prenotare un appuntamento.\n\nData: ${d.day}\nOra: ${d.time}\nMotivo: ${d.reason}\nNome: ${d.name}\nTelefono: ${d.phone}` }
+    };
+
+    /* ================= GJUHA ================= */
+    let lang = "sq";
+    const SQ = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in SQ)) SQ[el.dataset.i18n] = el.innerHTML; });
+    const tr = k => (lang === "sq" ? SQ[k] : T[lang][k]) ?? SQ[k];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const eur = n => (lang === "en" ? "€" + n.toLocaleString("en-GB") : n.toLocaleString("de-DE") + " €");
+
+    function setLang(l) {
+        lang = ["sq", "en", "it"].includes(l) ? l : "sq";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = tr(el.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", lang === "sq" ? "Krahaso para dhe pas" : T[lang][el.dataset.i18nAria]));
+        document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+        document.getElementById("toTop").setAttribute("aria-label", UI[lang].toTop);
+        try { localStorage.setItem("lume-lang", lang); } catch (e) {}
+        document.getElementById("bkErr").textContent = "";
+        renderMarquee(); renderServices(); renderTreats(); renderPlan(); renderAbroad(); renderTeam(); renderHours(); renderDays(); renderSlots(); renderReasons(); renderNext(); renderSummary();
+        observe();
+    }
+    document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+    /* ================= SHIRITI & SHËRBIMET ================= */
+    function renderMarquee() {
+        const row = MARQUEE[lang].map(x => `<span>${esc(x)}</span>`).join("");
+        document.getElementById("marquee").innerHTML = row + row;
+    }
+    const arrow = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    function renderServices() {
+        document.getElementById("servicesGrid").innerHTML = SERVICES.map((s, i) => `
+            <article class="service rv" style="--d:${(i % 3) * .1}s">
+                <div class="photo"><img src="${PHOTOS[s.ic]}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('missing')"></div>
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.ic]}</svg></span>
+                <span class="num">0${i + 1}</span>
+                <div class="service-body">
+                    <h3>${esc(s.t[lang])}</h3>
+                    <p>${esc(s.d[lang])}</p>
+                    <span class="from">${UI[lang].from} ${eur(s.p)} <i>${arrow}</i></span>
+                </div>
+            </article>`).join("");
+    }
+
+    /* ================= PARA / PAS ================= */
+    const compare = document.getElementById("compare");
+    const range = document.getElementById("compareRange");
+    let touched = false;
+    range.addEventListener("input", e => { touched = true; compare.style.setProperty("--pos", e.target.value + "%"); });
+    // Një lëvizje e vogël e vijës kur seksioni del në ekran, që vizitori ta kuptojë që lëviz
+    function hintCompare() {
+        if (REDUCED || touched) return;
+        const keys = [[0, 50], [700, 28], [1500, 72], [2300, 50]], t0 = performance.now();
+        (function step(t) {
+            if (touched) return;
+            const e = t - t0;
+            let i = keys.findIndex(k => k[0] > e);
+            if (i === -1) { compare.style.setProperty("--pos", "50%"); range.value = 50; return; }
+            const [ta, va] = keys[i - 1], [tb, vb] = keys[i];
+            const p = (e - ta) / (tb - ta), ease = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            const v = va + (vb - va) * ease;
+            compare.style.setProperty("--pos", v + "%"); range.value = v;
+            requestAnimationFrame(step);
+        })(t0);
+    }
+    if ("IntersectionObserver" in window) {
+        const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(hintCompare, 500); hio.disconnect(); } }), { threshold: .6 });
+        hio.observe(compare);
+    }
+
+    /* ================= LLOGARITËSI ================= */
+    const qty = Object.fromEntries(TREATS.map(t => [t.id, 0]));
+    function renderTreats() {
+        document.getElementById("treatList").innerHTML = TREATS.map(t => `
+            <li class="treat${qty[t.id] ? " on" : ""}" id="row-${t.id}">
+                <div><b>${esc(t.t[lang])}</b><small>${esc(t.u[lang])}</small></div>
+                <span class="unit">${eur(t.p)}</span>
+                <div class="stepper">
+                    <button type="button" data-step="-1" data-id="${t.id}" aria-label="−">−</button>
+                    <output id="q-${t.id}">${qty[t.id]}</output>
+                    <button type="button" data-step="1" data-id="${t.id}" aria-label="+">+</button>
+                </div>
+            </li>`).join("");
+        document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
+            const id = b.dataset.id;
+            const max = id === "white" || id === "clean" ? 2 : 16;
+            qty[id] = Math.max(0, Math.min(max, qty[id] + Number(b.dataset.step)));
+            document.getElementById("q-" + id).textContent = qty[id];
+            document.getElementById("row-" + id).classList.toggle("on", qty[id] > 0);
+            renderPlan();
+        }));
+    }
+    function planData() {
+        const items = TREATS.filter(t => qty[t.id] > 0);
+        const total = items.reduce((s, t) => s + t.p * qty[t.id], 0);
+        const visits = items.reduce((s, t) => Math.max(s, t.v), 0) + (items.length ? 1 : 0);
+        return { items, total, visits };
+    }
+    let shownTotal = 0;
+    function renderPlan() {
+        const { items, total, visits } = planData();
+        document.getElementById("planLines").innerHTML = items.length
+            ? items.map(t => `<li><span>${qty[t.id]} × ${esc(t.t[lang])}</span><span>${eur(t.p * qty[t.id])}</span></li>`).join("")
+            : `<li class="empty">${UI[lang].empty}</li>`;
+        // Shuma numërohet butë deri te vlera e re
+        const el = document.getElementById("planTotal"), from = shownTotal, t0 = performance.now(), dur = REDUCED ? 0 : 500;
+        shownTotal = total;
+        (function tick(t) {
+            const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+            el.textContent = eur(Math.round(from + (total - from) * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+        document.getElementById("planVisits").textContent = items.length ? UI[lang].visits(visits) : "";
+        document.getElementById("planSend").disabled = !items.length;
+    }
+    document.getElementById("planSend").addEventListener("click", () => {
+        const { items, total } = planData();
+        if (!items.length) return;
+        const lines = items.map(t => `• ${qty[t.id]} × ${t.t[lang]} (${eur(t.p * qty[t.id])})`).join("\n");
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(UI[lang].planMsg(lines, eur(total)))}`, "_blank", "noopener");
+    });
+
+    /* ================= JASHTË & EKIPI ================= */
+    function renderAbroad() {
+        document.getElementById("stepsList").innerHTML = STEPS.map((s, i) => `<li class="rv" style="--d:${i * .1}s"><h3>${esc(s.t[lang])}</h3><p>${esc(s.d[lang])}</p></li>`).join("");
+        document.getElementById("included").innerHTML = INCLUDED[lang].map(x => `<span>${esc(x)}</span>`).join("");
+    }
+    function renderTeam() {
+        document.getElementById("teamGrid").innerHTML = TEAM.map((d, i) => `
+            <article class="doc rv" style="--d:${i * .12}s">
+                <div class="photo"><img src="${PHOTOS[d.img]}" alt="${esc(d.n)}" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('missing')"><span class="spec">${d.y} ${UI[lang].years}</span></div>
+                <div><h3>${esc(d.n)}</h3><p>${esc(d.r[lang])}</p></div>
+            </article>`).join("");
+    }
+
+    /* ================= ORARI & TAKIMET ================= */
+    const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+    const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+    function tiranaNow() {
+        const p = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+        const g = t => +p.find(x => x.type === t).value;
+        return { date: new Date(Date.UTC(g("year"), g("month") - 1, g("day"))), minutes: (g("hour") % 24) * 60 + g("minute") };
+    }
+    const now = tiranaNow();
+    const DAYS = Array.from({ length: DAYS_AHEAD }, (_, i) => { const d = new Date(now.date); d.setUTCDate(d.getUTCDate() + i); return d; });
+    const keyOf = d => d.toISOString().slice(0, 10);
+
+    // Orare "të zëna" të simuluara, gjithmonë të njëjtat për të njëjtën datë
+    function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; }; }
+    function slotsFor(d) {
+        const hrs = HOURS[d.getUTCDay()];
+        if (!hrs) return [];
+        const rnd = seeded(keyOf(d));
+        const isToday = keyOf(d) === keyOf(now.date);
+        const out = [];
+        for (let m = toMin(hrs[0]); m + SLOT_MIN <= toMin(hrs[1]); m += SLOT_MIN) {
+            const booked = rnd() < 0.42;
+            const past = isToday && m <= now.minutes + 60;
+            out.push({ t: hhmm(m), free: !booked && !past });
+        }
+        return out;
+    }
+
+    let selDay = null, selTime = null;
+    const dayLabel = d => {
+        const k = keyOf(d), u = UI[lang];
+        const base = `${u.days[d.getUTCDay()]}, ${d.getUTCDate()} ${u.mon[d.getUTCMonth()]}`;
+        if (k === keyOf(DAYS[0])) return `${u.today} · ${base}`;
+        if (k === keyOf(DAYS[1])) return `${u.tomorrow} · ${base}`;
+        return base;
+    };
+
+    function renderDays() {
+        if (!selDay) selDay = DAYS.find(d => slotsFor(d).some(s => s.free)) || DAYS[0];
+        document.getElementById("days").innerHTML = DAYS.map(d => {
+            const open = slotsFor(d).some(s => s.free);
+            return `<button type="button" class="day" data-day="${keyOf(d)}" aria-pressed="${keyOf(d) === keyOf(selDay)}" ${open ? "" : "disabled"} aria-label="${esc(dayLabel(d))}">
+                <small>${UI[lang].wd[d.getUTCDay()]}</small><b>${d.getUTCDate()}</b><small>${UI[lang].mon[d.getUTCMonth()]}</small></button>`;
+        }).join("");
+        document.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => {
+            selDay = DAYS.find(d => keyOf(d) === b.dataset.day); selTime = null;
+            renderDays(); renderSlots(); renderSummary();
+        }));
+    }
+    function renderSlots() {
+        const list = slotsFor(selDay);
+        const box = document.getElementById("slots");
+        box.innerHTML = list.some(s => s.free)
+            ? list.map(s => `<button type="button" class="slot" data-time="${s.t}" aria-pressed="${s.t === selTime}" ${s.free ? "" : "disabled"}>${s.t}</button>`).join("")
+            : `<p class="slots-empty">${UI[lang].noSlots}</p>`;
+        box.querySelectorAll("[data-time]").forEach(b => b.addEventListener("click", () => { selTime = b.dataset.time; renderSlots(); renderSummary(); }));
+    }
+    function renderSummary() {
+        document.getElementById("bkSummary").innerHTML = selDay && selTime ? UI[lang].summary(esc(dayLabel(selDay)), selTime) : esc(UI[lang].pick);
+    }
+    function renderReasons() {
+        const sel = document.getElementById("bkService"), cur = sel.selectedIndex;
+        sel.innerHTML = [`<option>${esc(UI[lang].consult)}</option>`].concat(SERVICES.slice(1).map(s => `<option>${esc(s.t[lang])}</option>`)).join("");
+        if (cur > 0) sel.selectedIndex = cur;
+    }
+    function renderNext() {
+        for (const d of DAYS) {
+            const s = slotsFor(d).find(x => x.free);
+            if (s) { document.getElementById("nextSlot").textContent = `${dayLabel(d).split(" · ")[0].split(",")[0]} ${s.t}`; return; }
+        }
+    }
+    function renderHours() {
+        const today = now.date.getUTCDay();
+        document.getElementById("hoursList").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d =>
+            `<li class="${d === today ? "today" : ""}"><span>${UI[lang].days[d]}</span><span>${HOURS[d] ? HOURS[d].join(" – ") : UI[lang].closed}</span></li>`).join("");
+    }
+
+    document.getElementById("bkForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const err = document.getElementById("bkErr");
+        const name = document.getElementById("bkName").value.trim();
+        const phone = document.getElementById("bkPhone").value.trim();
+        if (!selTime) { err.textContent = UI[lang].eSlot; return; }
+        if (!name) { err.textContent = UI[lang].eName; document.getElementById("bkName").focus(); return; }
+        if (phone.replace(/\D/g, "").length < 8) { err.textContent = UI[lang].ePhone; document.getElementById("bkPhone").focus(); return; }
+        err.textContent = "";
+        const text = UI[lang].bookMsg({ day: dayLabel(selDay), time: selTime, reason: document.getElementById("bkService").value, name, phone });
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+
+    /* ================= SHFAQJA GJATË SCROLL ================= */
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -50px 0px" }) : null;
+    let firstObserve = true;
+    function observe() {
+        document.querySelectorAll(".rv:not(.in), .wipe:not(.in)").forEach(el => {
+            // Pas ndërrimit të gjuhës, kartat që janë tashmë në ekran nuk animohen sërish
+            if (!io || (!firstObserve && el.getBoundingClientRect().top < innerHeight)) el.classList.add("in");
+            else io.observe(el);
+        });
+        firstObserve = false;
+    }
+
+    const cio = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = REDUCED ? 0 : 1800;
+        (function tick(t) {
+            const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+            el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("de-DE");
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+        cio.unobserve(el);
+    }), { threshold: .6 }) : null;
+    document.querySelectorAll("[data-count]").forEach(c => cio ? cio.observe(c) : (c.textContent = c.dataset.count));
+
+    /* ================= HEADER, PARALAKS, BUTONAT ================= */
+    const header = document.getElementById("header");
+    const techMedia = document.getElementById("techMedia"), abroadBg = document.getElementById("abroadBg");
+    const toTop = document.getElementById("toTop"), ring = document.getElementById("toTopRing"), mobileBook = document.querySelector(".mobile-book");
+    let ticking = false;
+    function para(el, k) {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) el.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * k}px)`;
+    }
+    function onScroll() {
+        const y = scrollY, hero = document.getElementById("hero").offsetHeight;
+        header.classList.toggle("scrolled", y > 10);
+        toTop.classList.toggle("show", y > innerHeight * .8);
+        ring.style.strokeDashoffset = 163.4 * (1 - Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+        mobileBook.classList.toggle("show", y > hero * .8);
+        if (!REDUCED) { para(techMedia, -.12); para(abroadBg, -.1); }
+        ticking = false;
+    }
+    addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); document.querySelector(".logo").focus({ preventScroll: true }); });
+
+    // Kartat e hero-s lëvizin lehtë me mausin
+    const cards = [...document.querySelectorAll(".float-card[data-depth]")];
+    if (!REDUCED && matchMedia("(hover: hover)").matches) {
+        let tx = 0, ty = 0, mx = 0, my = 0, run = false;
+        const visual = document.getElementById("heroVisual");
+        const loop = () => {
+            mx += (tx - mx) * .08; my += (ty - my) * .08;
+            cards.forEach(c => { const d = +c.dataset.depth; c.style.transform = `translate3d(${(mx * d).toFixed(1)}px, ${(my * d).toFixed(1)}px, 0)`; });
+            if (Math.abs(tx - mx) + Math.abs(ty - my) > .001) requestAnimationFrame(loop); else run = false;
+        };
+        addEventListener("pointermove", e => {
+            if (scrollY > innerHeight) return;
+            tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1;
+            if (!run) { run = true; requestAnimationFrame(loop); }
+        }, { passive: true });
+    }
+
+    /* ================= FILLIMI ================= */
+    document.getElementById("year").textContent = new Date().getFullYear();
+    let saved = null;
+    try { saved = localStorage.getItem("lume-lang"); } catch (e) {}
+    setLang(saved || "sq");
+    onScroll();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("hero").classList.add("go")));
+})();
+</script>
+</body>
+</html>

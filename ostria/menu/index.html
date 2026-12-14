@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ostria Restaurant — Menuja</title>
+<meta name="description" content="Menuja digjitale e restorantit Ostria, Durrës. Shqip, English, Italiano, Deutsch.">
+<meta name="theme-color" content="#0e2f3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   OSTRIA RESTAURANT — MENU ME QR · demo nga EKONIX Menu
+========================================================= */
+:root {
+    --salt: #f6f7f5;
+    --sea: #0e2f3a;
+    --sea-2: #164452;
+    --wave: #1d6a73;
+    --lemon: #f2c14e;
+    --ink: #0c1b21;
+    --muted: #5a6b70;
+    --line: rgba(12, 27, 33, .12);
+    --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+    --body: "Figtree", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 128px; }
+body { margin: 0; background: #dfe4e2; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lemon); outline-offset: 2px; }
+.app { max-width: 560px; margin: 0 auto; min-height: 100vh; background: var(--salt); box-shadow: 0 0 60px rgba(12, 27, 33, .12); padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+
+/* ---------- Kreu ---------- */
+.top { background: var(--sea); color: var(--salt); padding: calc(18px + env(safe-area-inset-top)) 20px 22px; }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -.04em; line-height: 1; }
+.logo span { color: var(--lemon); }
+.logo small { display: block; margin-top: 4px; font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: .38em; text-transform: uppercase; opacity: .75; }
+.langs { display: flex; gap: 4px; background: rgba(246, 247, 245, .1); padding: 3px; border-radius: 999px; }
+.langs button { min-width: 38px; min-height: 34px; border: 0; border-radius: 999px; background: transparent; color: var(--salt); font-size: 12px; font-weight: 700; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--salt); color: var(--sea); }
+.welcome { margin: 18px 0 0; font-size: 15px; color: #c3d2d5; }
+.table-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--lemon); color: var(--ink); font-size: 13px; font-weight: 700; }
+
+/* ---------- Kapja e ditës ---------- */
+.catch { margin: 16px 16px 0; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1.5px solid var(--line); }
+.catch h2 { margin: 0 0 8px; font-family: var(--display); font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.catch h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fbf7a; box-shadow: 0 0 0 4px rgba(47, 191, 122, .18); }
+.catch ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.catch li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; }
+.catch li span:last-child { color: var(--muted); white-space: nowrap; }
+
+/* ---------- Shiriti ngjitës ---------- */
+.sticky { position: sticky; top: 0; z-index: 20; background: var(--salt); padding: 12px 0 0; border-bottom: 1px solid var(--line); }
+.tools { display: flex; gap: 8px; padding: 0 16px; }
+.search { position: relative; flex: 1; }
+.search input { width: 100%; min-height: 44px; padding: 0 14px 0 40px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 16px; }
+.search input:focus { outline: none; border-color: var(--wave); }
+.search svg { position: absolute; left: 14px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--muted); }
+.filter-btn { position: relative; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.filter-btn[aria-expanded="true"], .filter-btn.active { border-color: var(--sea); background: var(--sea); color: #fff; }
+.filter-btn svg { width: 17px; height: 17px; }
+.allergens { display: none; padding: 12px 16px 4px; }
+.allergens.open { display: block; }
+.allergens p { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: 38px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: #a3341f; border-color: #a3341f; color: #fff; text-decoration: line-through; }
+.chips .veg[aria-pressed="true"] { background: #2b7a3d; border-color: #2b7a3d; text-decoration: none; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 16px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; text-decoration: none; color: var(--muted); background: transparent; }
+.tabs a.active { background: var(--sea); color: #fff; }
+
+/* ---------- Menuja ---------- */
+.cat { padding: 26px 16px 4px; }
+.cat h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -.03em; }
+.dish { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dish:last-child { border-bottom: 0; }
+.dish-row { display: flex; align-items: baseline; gap: 10px; }
+.dish h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.dots { flex: 1; border-bottom: 2px dotted rgba(12, 27, 33, .2); transform: translateY(-4px); min-width: 12px; }
+.price { font-family: var(--display); font-weight: 800; font-size: 17px; white-space: nowrap; }
+.dish p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.marks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.mark { padding: 2px 8px; border-radius: 999px; background: #e8ecea; font-size: 12px; font-weight: 600; color: var(--muted); }
+.mark.v { background: #def0e1; color: #2b7a3d; }
+.mark.hot { background: #fbe3dc; color: #a3341f; }
+.none { padding: 50px 24px; text-align: center; color: var(--muted); }
+.none button { margin-top: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--sea); color: #fff; font-weight: 700; cursor: pointer; }
+.note { margin: 20px 16px 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- Info ---------- */
+.info { margin: 28px 16px 0; display: grid; gap: 10px; }
+.info-card { padding: 16px 18px; border-radius: 18px; background: #fff; border: 1.5px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.info-card b { display: block; font-size: 15px; }
+.info-card span { color: var(--muted); font-size: 14px; }
+.info-card button, .info-card a.act { flex: none; min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--sea); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.info-card a.act.lemon { background: var(--lemon); color: var(--ink); }
+.powered { display: block; text-align: center; margin: 32px 0 0; font-size: 12px; color: var(--muted); text-decoration: none; }
+.powered b { color: #6b54e6; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); z-index: 50; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="top">
+        <div class="top-row">
+            <div class="logo">ostria<span>.</span><small>Restaurant</small></div>
+            <div class="langs" role="group" aria-label="Language">
+                <button type="button" data-lang="sq" aria-pressed="true">SQ</button>
+                <button type="button" data-lang="en" aria-pressed="false">EN</button>
+                <button type="button" data-lang="it" aria-pressed="false">IT</button>
+                <button type="button" data-lang="de" aria-pressed="false">DE</button>
+            </div>
+        </div>
+        <p class="welcome" id="welcome"></p>
+        <span class="table-pill" id="tablePill" hidden></span>
+    </header>
+
+    <section class="catch" aria-labelledby="catchTitle">
+        <h2 id="catchTitle"></h2>
+        <ul id="catchList"></ul>
+    </section>
+
+    <div class="sticky">
+        <div class="tools">
+            <label class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input type="search" id="q" autocomplete="off">
+            </label>
+            <button type="button" class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="allergens">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <span id="filterLabel"></span>
+            </button>
+        </div>
+        <div class="allergens" id="allergens">
+            <p id="allergenTitle"></p>
+            <div class="chips" id="chips"></div>
+        </div>
+        <nav class="tabs" id="tabs" aria-label="Menu"></nav>
+    </div>
+
+    <main id="menu"></main>
+    <p class="note" id="note"></p>
+
+    <section class="info">
+        <div class="info-card">
+            <div><b>Wi-Fi · Ostria_Guest</b><span id="wifiPass">deti2026</span></div>
+            <button type="button" id="copyWifi"></button>
+        </div>
+        <div class="info-card">
+            <div><b id="hoursTitle"></b><span id="hoursText"></span></div>
+        </div>
+        <div class="info-card">
+            <div><b id="reviewTitle"></b><span id="reviewText"></span></div>
+            <a class="act lemon" href="https://www.google.com/maps" target="_blank" rel="noopener" id="reviewBtn"></a>
+        </div>
+    </section>
+
+    <a class="powered" href="https://ekonixstudio.com/#qr-menu">Menu digjitale nga <b>EKONIX Menu ↗︎</b></a>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+    const L = ["sq", "en", "it", "de"];
+
+    const UI = {
+        sq: { welcome: "Mirë se vini! Zgjidhni gjuhën dhe shijoni.", table: "Tavolina", catch: "Kapja e sotme · çmimi për kg", search: "Kërko në menu…", filter: "Filtro",
+              allergenTitle: "Fshih pjatat që përmbajnë:", veg: "Vetëm vegjetariane", none: "Asnjë pjatë nuk përputhet.", reset: "Pastro filtrat",
+              note: "Çmimet në lekë, me TVSH. Na tregoni për çdo alergji.", copy: "Kopjo", copied: "Fjalëkalimi u kopjua",
+              hours: "Hapur çdo ditë", hoursText: "12:00 – 23:30", review: "Ju pëlqeu?", reviewText: "Na lini një vlerësim në Google", reviewBtn: "Vlerëso", vegT: "vegjetariane", hot: "pikante" },
+        en: { welcome: "Welcome! Pick your language and enjoy.", table: "Table", catch: "Today's catch · price per kg", search: "Search the menu…", filter: "Filter",
+              allergenTitle: "Hide dishes containing:", veg: "Vegetarian only", none: "No dishes match.", reset: "Clear filters",
+              note: "Prices in Albanian lek, VAT included. Please tell us about any allergies.", copy: "Copy", copied: "Password copied",
+              hours: "Open every day", hoursText: "12:00 – 23:30", review: "Enjoyed it?", reviewText: "Leave us a review on Google", reviewBtn: "Review", vegT: "vegetarian", hot: "spicy" },
+        it: { welcome: "Benvenuti! Scegliete la lingua e buon appetito.", table: "Tavolo", catch: "Pescato del giorno · prezzo al kg", search: "Cerca nel menù…", filter: "Filtra",
+              allergenTitle: "Nascondi i piatti con:", veg: "Solo vegetariani", none: "Nessun piatto corrisponde.", reset: "Azzera filtri",
+              note: "Prezzi in lek albanesi, IVA inclusa. Segnalateci eventuali allergie.", copy: "Copia", copied: "Password copiata",
+              hours: "Aperto tutti i giorni", hoursText: "12:00 – 23:30", review: "Vi è piaciuto?", reviewText: "Lasciateci una recensione su Google", reviewBtn: "Recensisci", vegT: "vegetariano", hot: "piccante" },
+        de: { welcome: "Willkommen! Sprache wählen und genießen.", table: "Tisch", catch: "Fang des Tages · Preis pro kg", search: "Speisekarte durchsuchen…", filter: "Filter",
+              allergenTitle: "Gerichte ausblenden mit:", veg: "Nur vegetarisch", none: "Keine passenden Gerichte.", reset: "Filter zurücksetzen",
+              note: "Preise in albanischen Lek, inkl. MwSt. Bitte informieren Sie uns über Allergien.", copy: "Kopieren", copied: "Passwort kopiert",
+              hours: "Täglich geöffnet", hoursText: "12:00 – 23:30", review: "Hat es geschmeckt?", reviewText: "Bewerten Sie uns auf Google", reviewBtn: "Bewerten", vegT: "vegetarisch", hot: "scharf" }
+    };
+
+    const ALLERGENS = {
+        gluten: ["Gluten", "Gluten", "Glutine", "Gluten"],
+        fish: ["Peshk", "Fish", "Pesce", "Fisch"],
+        shell: ["Fruta deti", "Shellfish", "Frutti di mare", "Meeresfrüchte"],
+        dairy: ["Qumësht", "Dairy", "Latticini", "Milch"],
+        egg: ["Vezë", "Eggs", "Uova", "Eier"],
+        nuts: ["Arra", "Nuts", "Frutta a guscio", "Nüsse"]
+    };
+
+    const CATCH = [
+        { n: ["Levrek deti", "Wild sea bass", "Branzino selvaggio", "Wilder Wolfsbarsch"], p: 4200 },
+        { n: ["Koce", "Gilt-head bream", "Orata", "Dorade"], p: 3800 },
+        { n: ["Barbun", "Red mullet", "Triglia", "Rotbarbe"], p: 3200 }
+    ];
+
+    // n = emrat [sq, en, it, de]; d = përshkrimet; a = alergjenët; v = vegjetariane; h = pikante
+    const MENU = [
+        { id: "starters", n: ["Para-gjella", "Starters", "Antipasti", "Vorspeisen"], items: [
+            { n: ["Midhje me verë të bardhë", "Mussels in white wine", "Cozze al vino bianco", "Miesmuscheln in Weißwein"], d: ["Hudhër, majdanoz, bukë e pjekur.", "Garlic, parsley, toasted bread.", "Aglio, prezzemolo, pane tostato.", "Knoblauch, Petersilie, geröstetes Brot."], p: 950, a: ["shell", "gluten"] },
+            { n: ["Karpaço levreku", "Sea bass carpaccio", "Carpaccio di branzino", "Wolfsbarsch-Carpaccio"], d: ["Limon, kaperi, vaj ulliri nga Vlora.", "Lemon, capers, Vlora olive oil.", "Limone, capperi, olio d'oliva di Valona.", "Zitrone, Kapern, Olivenöl aus Vlora."], p: 1200, a: ["fish"] },
+            { n: ["Sallatë fshati", "Village salad", "Insalata del villaggio", "Bauernsalat"], d: ["Domate, kastravec, qepë, djathë i bardhë, ullinj.", "Tomato, cucumber, onion, white cheese, olives.", "Pomodoro, cetriolo, cipolla, formaggio bianco, olive.", "Tomate, Gurke, Zwiebel, Weißkäse, Oliven."], p: 600, a: ["dairy"], v: 1 },
+            { n: ["Kallamarë të skuqur", "Fried calamari", "Calamari fritti", "Frittierte Calamari"], d: ["Me salcë kosi me hudhër.", "With garlic yoghurt sauce.", "Con salsa allo yogurt e aglio.", "Mit Knoblauch-Joghurtsauce."], p: 1100, a: ["shell", "gluten", "dairy"] }
+        ]},
+        { id: "sea", n: ["Peshk & fruta deti", "Fish & seafood", "Pesce e frutti di mare", "Fisch & Meeresfrüchte"], items: [
+            { n: ["Levrek në skarë", "Grilled sea bass", "Branzino alla griglia", "Gegrillter Wolfsbarsch"], d: ["I plotë, me perime të pjekura.", "Whole, with roasted vegetables.", "Intero, con verdure al forno.", "Im Ganzen, mit Ofengemüse."], p: 1800, a: ["fish"] },
+            { n: ["Oktapod në skarë", "Grilled octopus", "Polpo alla griglia", "Gegrillter Oktopus"], d: ["Pure patatesh, kaperi, piper i pjekur.", "Potato purée, capers, roasted pepper.", "Purè di patate, capperi, peperone arrosto.", "Kartoffelpüree, Kapern, geröstete Paprika."], p: 2200, a: ["shell", "dairy"] },
+            { n: ["Rizoto me fruta deti", "Seafood risotto", "Risotto ai frutti di mare", "Meeresfrüchte-Risotto"], d: ["Karkaleca, midhje, kallamar.", "Prawns, mussels, squid.", "Gamberi, cozze, calamari.", "Garnelen, Muscheln, Tintenfisch."], p: 1600, a: ["shell", "fish", "dairy"] },
+            { n: ["Karkaleca në tavë", "Baked prawns", "Gamberi al forno", "Überbackene Garnelen"], d: ["Domate, feta, piper djegës, në tavë balte.", "Tomato, feta, chilli, in a clay dish.", "Pomodoro, feta, peperoncino, in terracotta.", "Tomate, Feta, Chili, im Tontopf."], p: 1700, a: ["shell", "dairy"], h: 1 },
+            { n: ["Koce në kripë (2 persona)", "Sea bream in salt crust (for 2)", "Orata in crosta di sale (per 2)", "Dorade in Salzkruste (für 2)"], d: ["Pjekur në kore kripe deti.", "Baked in a sea-salt crust.", "Cotta in crosta di sale marino.", "In Meersalzkruste gebacken."], p: 3400, a: ["fish", "egg"] }
+        ]},
+        { id: "land", n: ["Nga toka", "From the land", "Dalla terra", "Vom Land"], items: [
+            { n: ["Tavë kosi", "Tavë kosi", "Tavë kosi", "Tavë kosi"], d: ["Qengj i pjekur me kos dhe oriz.", "Baked lamb with yoghurt and rice.", "Agnello al forno con yogurt e riso.", "Lamm im Ofen mit Joghurt und Reis."], p: 1300, a: ["dairy", "egg", "gluten"] },
+            { n: ["Fërgesë", "Fërgesë", "Fërgesë", "Fërgesë"], d: ["Speca, domate, gjizë, bukë misri.", "Peppers, tomato, curd cheese, cornbread.", "Peperoni, pomodoro, ricotta, pane di mais.", "Paprika, Tomate, Quark, Maisbrot."], p: 800, a: ["dairy", "gluten"], v: 1 },
+            { n: ["Biftek viçi", "Beef steak", "Bistecca di manzo", "Rindersteak"], d: ["Patate të pjekura, salcë me piper të zi.", "Roast potatoes, black pepper sauce.", "Patate al forno, salsa al pepe nero.", "Bratkartoffeln, Pfeffersauce."], p: 2400, a: ["dairy"] }
+        ]},
+        { id: "sweet", n: ["Ëmbëlsira", "Desserts", "Dolci", "Desserts"], items: [
+            { n: ["Trileçe", "Trileçe", "Trileçe", "Trileçe"], d: ["Kek me tre lloje qumështi dhe karamel.", "Three-milk cake with caramel.", "Torta ai tre latti con caramello.", "Drei-Milch-Kuchen mit Karamell."], p: 450, a: ["gluten", "dairy", "egg"], v: 1 },
+            { n: ["Bakllava e shtëpisë", "House baklava", "Baklava della casa", "Hausgemachte Baklava"], d: ["Arra dhe mjaltë mali.", "Walnuts and mountain honey.", "Noci e miele di montagna.", "Walnüsse und Berghonig."], p: 400, a: ["gluten", "nuts", "dairy"], v: 1 },
+            { n: ["Sorbe limoni", "Lemon sorbet", "Sorbetto al limone", "Zitronensorbet"], d: ["E freskët, pa qumësht.", "Fresh, dairy-free.", "Fresco, senza latte.", "Frisch, ohne Milch."], p: 350, a: [], v: 1 }
+        ]},
+        { id: "drinks", n: ["Pije", "Drinks", "Bevande", "Getränke"], items: [
+            { n: ["Shesh i bardhë · gotë", "Shesh i bardhë · glass", "Shesh i bardhë · calice", "Shesh i bardhë · Glas"], d: ["Verë e bardhë shqiptare.", "Albanian white wine.", "Vino bianco albanese.", "Albanischer Weißwein."], p: 400, a: [], v: 1 },
+            { n: ["Kallmet · gotë", "Kallmet · glass", "Kallmet · calice", "Kallmet · Glas"], d: ["Verë e kuqe nga Zadrima.", "Red wine from Zadrima.", "Vino rosso di Zadrima.", "Rotwein aus Zadrima."], p: 450, a: [], v: 1 },
+            { n: ["Raki rrushi", "Grape raki", "Raki d'uva", "Trauben-Raki"], d: ["E shtëpisë, gotë e vogël.", "House-made, small glass.", "Della casa, bicchierino.", "Hausgemacht, kleines Glas."], p: 250, a: [], v: 1 },
+            { n: ["Limonadë me nenexhik", "Mint lemonade", "Limonata alla menta", "Minz-Limonade"], d: ["Pa sheqer të shtuar.", "No added sugar.", "Senza zuccheri aggiunti.", "Ohne Zuckerzusatz."], p: 300, a: [], v: 1 },
+            { n: ["Ujë mineral 0,5 L", "Mineral water 0.5 L", "Acqua minerale 0,5 L", "Mineralwasser 0,5 L"], d: ["Natyral ose me gaz.", "Still or sparkling.", "Naturale o frizzante.", "Still oder sprudelnd."], p: 150, a: [], v: 1 },
+            { n: ["Ekspres", "Espresso", "Espresso", "Espresso"], d: ["", "", "", ""], p: 150, a: [], v: 1 }
+        ]}
+    ];
+
+    /* ================= GJENDJA ================= */
+    let li = 0;            // indeksi i gjuhës
+    let q = "";
+    const hidden = new Set();
+    let vegOnly = false;
+    const params = new URLSearchParams(location.search);
+    const table = (params.get("t") || "").replace(/[^0-9A-Za-z-]/g, "").slice(0, 6);
+
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const lek = n => n.toLocaleString("de-DE") + " L";
+    const ui = () => UI[L[li]];
+
+    /* ================= VIZATIMI ================= */
+    function renderStatic() {
+        const u = ui();
+        document.documentElement.lang = L[li];
+        document.getElementById("welcome").textContent = u.welcome;
+        const pill = document.getElementById("tablePill");
+        pill.hidden = !table;
+        pill.textContent = `${u.table} ${table}`;
+        document.getElementById("catchTitle").textContent = u.catch;
+        document.getElementById("catchList").innerHTML = CATCH.map(c => `<li><span>${esc(c.n[li])}</span><span>${lek(c.p)}</span></li>`).join("");
+        document.getElementById("q").placeholder = u.search;
+        document.getElementById("q").setAttribute("aria-label", u.search);
+        document.getElementById("filterLabel").textContent = u.filter + (hidden.size + (vegOnly ? 1 : 0) ? ` · ${hidden.size + (vegOnly ? 1 : 0)}` : "");
+        document.getElementById("allergenTitle").textContent = u.allergenTitle;
+        document.getElementById("note").textContent = u.note;
+        document.getElementById("copyWifi").textContent = u.copy;
+        document.getElementById("hoursTitle").textContent = u.hours;
+        document.getElementById("hoursText").textContent = u.hoursText;
+        document.getElementById("reviewTitle").textContent = u.review;
+        document.getElementById("reviewText").textContent = u.reviewText;
+        document.getElementById("reviewBtn").textContent = u.reviewBtn;
+        document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === L[li]));
+        document.getElementById("filterBtn").classList.toggle("active", hidden.size > 0 || vegOnly);
+
+        document.getElementById("chips").innerHTML =
+            Object.entries(ALLERGENS).map(([k, n]) => `<button type="button" data-al="${k}" aria-pressed="${hidden.has(k)}">${n[li]}</button>`).join("") +
+            `<button type="button" class="veg" data-veg aria-pressed="${vegOnly}">${u.veg}</button>`;
+    }
+
+    function visibleItems(cat) {
+        const nq = norm(q.trim());
+        return cat.items.filter(it =>
+            !it.a.some(a => hidden.has(a)) &&
+            (!vegOnly || it.v) &&
+            (!nq || norm(it.n[li] + " " + it.d[li] + " " + it.n[0]).includes(nq)));
+    }
+
+    function renderMenu() {
+        const u = ui();
+        const cats = MENU.map(c => ({ c, items: visibleItems(c) })).filter(x => x.items.length);
+        document.getElementById("tabs").innerHTML = cats.map(({ c }) => `<a href="#cat-${c.id}" data-tab="${c.id}">${esc(c.n[li])}</a>`).join("");
+        document.getElementById("menu").innerHTML = cats.length ? cats.map(({ c, items }) => `
+            <section class="cat" id="cat-${c.id}" data-cat="${c.id}">
+                <h2>${esc(c.n[li])}</h2>
+                ${items.map(it => `
+                <article class="dish">
+                    <div class="dish-row"><h3>${esc(it.n[li])}</h3><span class="dots"></span><span class="price">${lek(it.p)}</span></div>
+                    ${it.d[li] ? `<p>${esc(it.d[li])}</p>` : ""}
+                    ${it.v || it.h || it.a.length ? `<div class="marks">
+                        ${it.v ? `<span class="mark v">${u.vegT}</span>` : ""}${it.h ? `<span class="mark hot">${u.hot}</span>` : ""}
+                        ${it.a.map(a => `<span class="mark">${ALLERGENS[a][li]}</span>`).join("")}
+                    </div>` : ""}
+                </article>`).join("")}
+            </section>`).join("")
+            : `<div class="none"><p>${u.none}</p><button type="button" id="resetAll">${u.reset}</button></div>`;
+        document.getElementById("resetAll")?.addEventListener("click", () => {
+            hidden.clear(); vegOnly = false; q = ""; document.getElementById("q").value = ""; render();
+        });
+        spy();
+    }
+
+    function render() { renderStatic(); renderMenu(); }
+
+    /* ================= SKEDAT AKTIVE (scroll spy) ================= */
+    let ticking = false;
+    function spy() {
+        const secs = [...document.querySelectorAll(".cat")];
+        const stickyH = document.querySelector(".sticky").offsetHeight + 8;
+        let current = secs[0]?.dataset.cat;
+        secs.forEach(s => { if (s.getBoundingClientRect().top - stickyH <= 0) current = s.dataset.cat; });
+        document.querySelectorAll("[data-tab]").forEach(a => {
+            const on = a.dataset.tab === current;
+            a.classList.toggle("active", on);
+            if (on) {
+                const tabs = document.getElementById("tabs");
+                const target = a.offsetLeft - tabs.clientWidth / 2 + a.offsetWidth / 2;
+                if (Math.abs(tabs.scrollLeft - target) > 40) tabs.scrollTo({ left: target, behavior: "smooth" });
+            }
+        });
+    }
+    window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(() => { spy(); ticking = false; }); ticking = true; } }, { passive: true });
+
+    /* ================= NGJARJET ================= */
+    document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+        li = Math.max(0, L.indexOf(b.dataset.lang));
+        try { localStorage.setItem("ostria-menu-lang", L[li]); } catch (e) {}
+        render();
+    }));
+    document.getElementById("q").addEventListener("input", e => { q = e.target.value; renderMenu(); });
+    document.getElementById("filterBtn").addEventListener("click", e => {
+        const open = document.getElementById("allergens").classList.toggle("open");
+        e.currentTarget.setAttribute("aria-expanded", open);
+    });
+    document.getElementById("chips").addEventListener("click", e => {
+        const al = e.target.closest("[data-al]"), veg = e.target.closest("[data-veg]");
+        if (al) { hidden.has(al.dataset.al) ? hidden.delete(al.dataset.al) : hidden.add(al.dataset.al); }
+        else if (veg) vegOnly = !vegOnly;
+        else return;
+        const key = al ? `[data-al="${al.dataset.al}"]` : "[data-veg]";
+        render();
+        document.querySelector(key)?.focus();
+    });
+    document.getElementById("copyWifi").addEventListener("click", async () => {
+        const pass = document.getElementById("wifiPass").textContent;
+        try { await navigator.clipboard.writeText(pass); } catch (e) {}
+        const t = document.getElementById("toast");
+        t.textContent = ui().copied; t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1600);
+    });
+
+    /* ================= FILLIMI ================= */
+    // Gjuha: e ruajtur → e telefonit → shqip
+    let saved = null;
+    try { saved = localStorage.getItem("ostria-menu-lang"); } catch (e) {}
+    const device = (navigator.language || "sq").slice(0, 2).toLowerCase();
+    li = Math.max(0, L.indexOf(saved || (L.includes(device) ? device : "sq")));
+    render();
+})();
+</script>
+</body>
+</html>

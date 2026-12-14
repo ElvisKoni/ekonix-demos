@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostria Restaurant — Peshk & Det · Durrës</title>
+<meta name="description" content="Ostria Restaurant — restorant peshku në bregdetin e Durrësit. Peshk i freskët çdo ditë, menu, rezervime online.">
+<meta name="theme-color" content="#0e2f3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://assets.mixkit.co">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   OSTRIA RESTAURANT — demo nga EKONIX
+========================================================= */
+:root {
+    --salt: #f6f7f5;
+    --salt-2: #e9ecea;
+    --sea: #0e2f3a;
+    --sea-2: #123c49;
+    --deep: #081d25;
+    --wave: #1d6a73;
+    --lemon: #f2c14e;
+    --lemon-2: #f6cf6c;
+    --ink: #0c1b21;
+    --muted: #55676d;
+    --line: rgba(12, 27, 33, .14);
+    --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+    --body: "Figtree", system-ui, sans-serif;
+    --wrap: min(1280px, calc(100% - 56px));
+    --ease: cubic-bezier(.22, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--salt); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body.lock { overflow: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: var(--wrap); margin: 0 auto; }
+:focus-visible { outline: 3px solid var(--lemon); outline-offset: 3px; }
+::selection { background: var(--lemon); color: var(--ink); }
+
+h1, h2, h3 { font-family: var(--display); line-height: .98; margin: 0; }
+h2 { font-size: clamp(44px, 6.4vw, 96px); font-weight: 800; letter-spacing: -.04em; }
+.label { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 14px; font-weight: 700; color: var(--wave); }
+.label::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lemon); }
+
+/* ---------- Butonat ---------- */
+.btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; overflow: hidden; isolation: isolate;
+    font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
+}
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.btn:hover::before { transform: scaleX(1); }
+.btn .arr { transition: transform .4s var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn-lemon { background: var(--lemon); color: var(--ink); }
+.btn-lemon::before { background: var(--lemon-2); }
+.btn-ghost { background: transparent; color: var(--salt); box-shadow: inset 0 0 0 1.5px rgba(246, 247, 245, .6); }
+.btn-ghost::before { background: var(--salt); }
+.btn-ghost:hover { color: var(--sea); }
+.btn-sea { background: var(--sea); color: var(--salt); }
+.btn-sea::before { background: var(--wave); }
+
+/* ---------- Foto / video ---------- */
+.ph { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 20% 0%, rgba(242, 193, 78, .25), transparent 60%), linear-gradient(160deg, var(--wave), var(--sea)); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.ph.missing img { opacity: 0; }
+.ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.ph video.ready { opacity: 1; }
+
+/* ---------- Perdja hyrëse ---------- */
+.curtain { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--sea); color: var(--salt); transition: transform 1s var(--ease) .1s; }
+.curtain.up { transform: translateY(-100%); }
+.curtain-word { display: flex; overflow: hidden; font-family: var(--display); font-weight: 800; font-size: clamp(64px, 15vw, 210px); letter-spacing: -.06em; line-height: .9; padding-bottom: .05em; }
+.curtain-word span { display: block; transform: translateY(110%); animation: rise .8s var(--ease) forwards; }
+.curtain-word span:nth-child(2) { animation-delay: .06s; } .curtain-word span:nth-child(3) { animation-delay: .12s; }
+.curtain-word span:nth-child(4) { animation-delay: .18s; } .curtain-word span:nth-child(5) { animation-delay: .24s; }
+.curtain-word span:nth-child(6) { animation-delay: .5s; color: var(--lemon); }
+@keyframes rise { to { transform: translateY(0); } }
+
+/* ---------- Header ---------- */
+.header { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--salt); transition: transform .6s var(--ease), background .35s ease, box-shadow .35s ease; }
+.header.solid { background: rgba(14, 47, 58, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(246, 247, 245, .08); }
+.header.hide { transform: translateY(-100%); }
+.header-inner { width: var(--wrap); margin: 0 auto; height: 80px; display: flex; align-items: center; gap: 30px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -.05em; text-decoration: none; margin-right: auto; }
+.logo span { color: var(--lemon); }
+.logo { display: inline-flex; flex-direction: column; line-height: 1; }
+.logo b { font-weight: 800; }
+.logo small { margin-top: 3px; font-family: var(--body, inherit); font-size: 10px; font-weight: 600; letter-spacing: .38em; text-transform: uppercase; opacity: .75; }
+.nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+.nav a { position: relative; text-decoration: none; padding: 6px 0; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--lemon); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.lang { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(246, 247, 245, .35); padding: 3px; }
+.lang button { min-width: 40px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--salt); font-size: 13px; font-weight: 700; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--salt); color: var(--sea); }
+.header .btn { min-height: 46px; padding: 0 22px; font-size: 15px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; color: var(--salt); background: var(--deep); overflow: hidden; }
+.hero-media { position: absolute; inset: -5% 0; will-change: transform; }
+.hero-media .ph { width: 100%; height: 100%; }
+.hero-media img, .hero-media video { animation: zoom 20s ease-out forwards; }
+@keyframes zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 29, 37, .6) 0%, rgba(8, 29, 37, .1) 30%, rgba(8, 29, 37, .25) 55%, rgba(8, 29, 37, .92) 100%); }
+.hero-content { position: relative; width: var(--wrap); margin: 0 auto; padding: 150px 0 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.hero-lead { max-width: 520px; font-family: var(--display); font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.status { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(8, 29, 37, .55); backdrop-filter: blur(8px); font-size: 14px; font-weight: 600; margin-bottom: 26px; }
+.status i { width: 9px; height: 9px; border-radius: 50%; background: #9aa5a8; }
+.status.open i { background: #5fe0a0; box-shadow: 0 0 0 4px rgba(95, 224, 160, .25); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(95, 224, 160, 0); } }
+.hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; font-size: 14px; }
+.rating { display: flex; align-items: center; gap: 10px; }
+.rating b { font-family: var(--display); font-size: 34px; letter-spacing: -.03em; }
+.rating span { color: rgba(246, 247, 245, .75); line-height: 1.3; }
+.stars { color: var(--lemon); letter-spacing: 2px; }
+.hero-word { position: relative; font-family: var(--display); font-weight: 800; font-size: clamp(100px, 23.5vw, 360px); line-height: .78; letter-spacing: -.065em; text-align: center; margin: 0 0 -0.08em; user-select: none; overflow: hidden; }
+.hero-word .ch { display: inline-block; transform: translateY(105%); transition: transform 1.2s var(--ease); }
+.go .hero-word .ch { transform: none; }
+.hero-word .ch:nth-child(2) { transition-delay: .05s; } .hero-word .ch:nth-child(3) { transition-delay: .1s; }
+.hero-word .ch:nth-child(4) { transition-delay: .15s; } .hero-word .ch:nth-child(5) { transition-delay: .2s; }
+.hero-word .ch:nth-child(6) { transition-delay: .45s; color: var(--lemon); }
+.hero-content > * { opacity: 0; transform: translateY(24px); transition: opacity 1s ease .4s, transform 1.1s var(--ease) .4s; }
+.go .hero-content > * { opacity: 1; transform: none; }
+
+/* ---------- Shiriti lëvizës ---------- */
+
+/* ---------- Reveal ---------- */
+.rv { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1.15s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+/* Paneli që rrëshqet dhe zbulon foton (nuk përdor clip-path, që IntersectionObserver ta shohë elementin) */
+.wipe { position: relative; }
+.wipe::after { content: ""; position: absolute; inset: -1px; z-index: 4; background: var(--salt); transform-origin: top; transition: transform 1.3s var(--ease); pointer-events: none; }
+.wipe.in::after { transform: scaleY(0); }
+.wipe img, .wipe video { transform: scale(1.18); transition: transform 1.8s var(--ease); }
+.wipe.in img, .wipe.in video { transform: scale(1); }
+
+/* ---------- Kapja e ditës ---------- */
+.catch { padding: 140px 0; }
+.catch-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+.catch-media { position: relative; aspect-ratio: 4 / 5; border-radius: 32px; }
+.catch-media .ph { position: absolute; inset: 0; border-radius: 32px; }
+.catch-badge { position: absolute; right: -24px; bottom: 40px; z-index: 2; width: 140px; height: 140px; border-radius: 50%; background: var(--lemon); color: var(--ink); display: grid; place-items: center; text-align: center; font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.1; animation: spin 18s linear infinite; }
+.catch-badge b { display: block; font-size: 30px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.catch-badge > div { animation: spin 18s linear infinite reverse; }
+.catch p.intro { color: var(--muted); max-width: 470px; margin: 26px 0 34px; font-size: 18px; }
+.catch-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.catch-list li { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); overflow: hidden; }
+.catch-list li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lemon); transform: translateY(101%); transition: transform .45s var(--ease); }
+.catch-list li:hover::before { transform: none; }
+.catch-list li { z-index: 0; transition: padding .45s var(--ease); }
+.catch-list li:hover { padding-inline: 16px; }
+.catch-list strong { font-family: var(--display); font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.catch-list span { color: var(--muted); font-size: 15px; white-space: nowrap; font-weight: 600; }
+.catch-list li:hover span { color: var(--ink); }
+.catch-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+/* ---------- Pjatat e shefit ---------- */
+.signature { padding: 0 0 140px; overflow: hidden; }
+.sig-head { width: var(--wrap); margin: 0 auto 50px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.sig-nav { display: flex; gap: 10px; }
+.sig-nav button { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; font-size: 22px; cursor: pointer; transition: background .3s ease, color .3s ease; }
+.sig-nav button:hover:not([disabled]) { background: var(--ink); color: var(--salt); }
+.sig-nav button[disabled] { opacity: .25; cursor: default; }
+.sig-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: calc((100% - min(1280px, 100% - 56px)) / 2); padding: 0 calc((100% - min(1280px, 100% - 56px)) / 2) 8px; scrollbar-width: none; }
+.sig-track::-webkit-scrollbar { display: none; }
+.sig { flex: 0 0 min(400px, 78vw); scroll-snap-align: start; }
+.sig-media { position: relative; aspect-ratio: 3 / 4; border-radius: 26px; overflow: hidden; margin-bottom: 18px; }
+.sig-media .ph { position: absolute; inset: 0; }
+.sig-media img { transition: transform 1.2s var(--ease); }
+.sig:hover .sig-media img { transform: scale(1.07); }
+.sig-price { position: absolute; left: 16px; bottom: 16px; padding: 8px 16px; border-radius: 999px; background: var(--lemon); font-family: var(--display); font-weight: 800; font-size: 18px; }
+.sig-tag { position: absolute; left: 16px; top: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(246, 247, 245, .92); font-size: 12px; font-weight: 700; }
+.sig h3 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+.sig p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+
+/* ---------- Menuja ---------- */
+.menu { background: var(--sea); color: var(--salt); padding: 140px 0; }
+.menu .label { color: var(--lemon); }
+.menu-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 70px; align-items: start; margin-top: 50px; }
+.menu-visual { position: sticky; top: 110px; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; }
+.menu-visual .ph { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+.menu-visual .ph img { transform: scale(1.08); transition: transform 1.6s var(--ease); }
+.menu-visual .ph.on { opacity: 1; }
+.menu-visual .ph.on img { transform: scale(1); }
+.menu-visual-cap { position: absolute; left: 20px; bottom: 20px; z-index: 2; padding: 10px 18px; border-radius: 999px; background: rgba(8, 29, 37, .7); backdrop-filter: blur(6px); font-family: var(--display); font-weight: 700; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.tabs button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: rgba(246, 247, 245, .08); color: var(--salt); font-weight: 600; cursor: pointer; transition: background .25s ease, color .25s ease; }
+.tabs button:hover { background: rgba(246, 247, 245, .16); }
+.tabs button[aria-selected="true"] { background: var(--lemon); color: var(--ink); }
+.dish { padding: 24px 0; border-bottom: 1px solid rgba(246, 247, 245, .12); opacity: 0; transform: translateY(16px); animation: dishIn .6s var(--ease) forwards; }
+@keyframes dishIn { to { opacity: 1; transform: none; } }
+.dish-top { display: flex; align-items: baseline; gap: 12px; }
+.dish h3 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.dish-dots { flex: 1; border-bottom: 2px dotted rgba(246, 247, 245, .25); transform: translateY(-5px); min-width: 20px; }
+.dish-price { font-family: var(--display); font-weight: 800; font-size: 21px; color: var(--lemon); white-space: nowrap; }
+.dish p { margin: 6px 0 0; color: rgba(246, 247, 245, .7); font-size: 15px; max-width: 50ch; }
+.tag { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: rgba(246, 247, 245, .12); font-family: var(--body); font-size: 12px; font-weight: 600; vertical-align: middle; }
+.menu-foot { margin-top: 34px; font-size: 14px; color: rgba(246, 247, 245, .6); display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; }
+.menu-foot a { color: var(--lemon); font-weight: 700; text-decoration: none; }
+.menu-foot a:hover { text-decoration: underline; }
+
+/* ---------- Brezi me video ---------- */
+.band { position: relative; height: 100vh; min-height: 600px; display: grid; place-items: center; text-align: center; color: var(--salt); overflow: hidden; }
+.band-media { position: absolute; inset: -15% 0; will-change: transform; }
+.band-media .ph { width: 100%; height: 100%; }
+.band::after { content: ""; position: absolute; inset: 0; background: rgba(8, 29, 37, .4); }
+.band blockquote { position: relative; z-index: 1; margin: 0; width: min(1100px, calc(100% - 48px)); }
+.band p { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(42px, 7vw, 110px); line-height: .98; letter-spacing: -.045em; }
+.band p span { color: var(--lemon); }
+.band cite { display: block; margin-top: 30px; font-style: normal; font-weight: 600; font-size: 15px; }
+
+/* ---------- Galeria ---------- */
+.gallery { padding: 140px 0; }
+.gallery-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 44px; }
+.gallery-head a { font-weight: 700; color: var(--wave); }
+.gallery-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 120px; gap: 16px; }
+.gallery-grid .ph { border-radius: 22px; }
+.gallery-grid .ph img { transition: transform 1.2s var(--ease); }
+.gallery-grid .ph:hover img { transform: scale(1.06); }
+.g1 { grid-column: span 5; grid-row: span 4; } .g2 { grid-column: span 4; grid-row: span 2; } .g3 { grid-column: span 3; grid-row: span 3; }
+.g4 { grid-column: span 4; grid-row: span 2; } .g5 { grid-column: span 3; grid-row: span 3; } .g6 { grid-column: span 4; grid-row: span 2; }
+.g7 { grid-column: span 5; grid-row: span 2; }
+
+/* ---------- Rreth nesh ---------- */
+.about { padding: 0 0 140px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+.about-media { position: relative; aspect-ratio: 5 / 6; border-radius: 32px; }
+.about-media .ph { position: absolute; inset: 0; border-radius: 32px; }
+.about-quote { position: absolute; right: -40px; bottom: -40px; z-index: 2; width: min(380px, 80%); margin: 0; padding: 30px; border-radius: 26px; background: var(--lemon); color: var(--ink); font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; box-shadow: 0 30px 60px rgba(12, 27, 33, .2); }
+.about-quote footer { margin-top: 16px; font-family: var(--body); font-size: 14px; font-weight: 600; }
+.about-text p { color: var(--muted); font-size: 18px; margin: 0 0 18px; max-width: 52ch; }
+.about-text p:first-of-type { margin-top: 28px; }
+.numbers { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 2px solid var(--ink); }
+.numbers li { padding-top: 20px; }
+.numbers strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(42px, 4.4vw, 64px); letter-spacing: -.04em; line-height: 1; }
+.numbers span { font-size: 14px; color: var(--muted); }
+
+/* ---------- Rezervimi ---------- */
+.reserve { padding: 0 0 140px; }
+.reserve-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border-radius: 36px; overflow: hidden; background: var(--sea); color: var(--salt); }
+.reserve-info { position: relative; padding: 60px; display: flex; flex-direction: column; gap: 28px; overflow: hidden; }
+.reserve-info::after { content: "ostria."; position: absolute; right: -20px; bottom: -50px; font-family: var(--display); font-weight: 800; font-size: 200px; letter-spacing: -.06em; color: rgba(246, 247, 245, .05); pointer-events: none; }
+.reserve-info .label { color: var(--lemon); margin: 0; }
+.reserve-info h2 { font-size: clamp(40px, 4.6vw, 66px); }
+.reserve-info p { margin: 0; color: rgba(246, 247, 245, .75); }
+.hours { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.hours li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(246, 247, 245, .12); }
+.hours li.today { color: var(--lemon); font-weight: 700; }
+.reserve-form { padding: 60px; background: #fff; color: var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-content: start; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 14px; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; min-height: 54px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--salt); font-size: 16px; transition: border-color .2s ease, box-shadow .2s ease; }
+.field textarea { min-height: 100px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--wave); box-shadow: 0 0 0 4px rgba(29, 106, 115, .15); }
+.form-error { grid-column: 1 / -1; margin: 0; color: #a3341f; font-size: 14px; font-weight: 600; min-height: 1em; }
+.reserve-form .btn { grid-column: 1 / -1; min-height: 60px; }
+.form-note { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.site-foot { background: var(--deep); color: rgba(246, 247, 245, .7); padding: 90px 0 36px; font-size: 15px; overflow: hidden; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+.site-foot h3 { font-family: var(--body); font-size: 14px; font-weight: 700; color: var(--salt); margin-bottom: 14px; }
+.site-foot p { margin: 0 0 6px; }
+.site-foot a { text-decoration: none; }
+.site-foot a:hover { color: var(--lemon); }
+.foot-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(246, 247, 245, .1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }
+
+/* ---------- Butonat lundrues ---------- */
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 56; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--lemon); color: var(--ink); cursor: pointer; box-shadow: 0 12px 30px rgba(8, 29, 37, .25); display: grid; place-items: center; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .4s ease, transform .5s var(--ease); }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.to-top .ring circle { fill: none; stroke-width: 2.5; }
+.to-top .ring .bg { stroke: rgba(12, 27, 33, .12); }
+.to-top .ring .fg { stroke: var(--sea); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: 163.4; }
+.to-top .arrow { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+.to-top:hover .arrow { transform: translateY(-3px); }
+.mobile-book { display: none; }
+
+.concept-badge { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #08090d; color: #f5f7fb; font: 600 12px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.concept-badge b { color: #9f8bff; }
+
+/* ---------- Përgjegjshmëria ---------- */
+@media (max-width: 1000px) {
+    .nav { display: none; }
+    .catch-grid, .menu-layout, .about-grid, .reserve-card { grid-template-columns: minmax(0, 1fr); gap: 50px; }
+    .menu-visual { position: relative; top: 0; aspect-ratio: 16 / 10; }
+    .catch-badge { right: 16px; }
+    .about-quote { right: 16px; bottom: -30px; }
+    .about-grid { gap: 80px; }
+    .gallery-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 110px; }
+    .g1 { grid-column: span 6; grid-row: span 3; } .g2, .g4, .g6 { grid-column: span 3; grid-row: span 2; }
+    .g3, .g5 { grid-column: span 3; grid-row: span 2; } .g7 { grid-column: span 6; grid-row: span 2; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+    :root { --wrap: calc(100% - 32px); }
+    body { font-size: 16px; }
+    .header-inner { gap: 12px; height: 72px; }
+    .header .btn { display: none; }
+    .logo { font-size: 26px; }
+    .hero-side { align-items: flex-start; text-align: left; }
+    .catch, .menu, .gallery { padding: 90px 0; }
+    .signature, .about, .reserve { padding-bottom: 90px; }
+    .catch-list strong { font-size: 22px; }
+    .catch-badge { width: 110px; height: 110px; font-size: 12px; }
+    .catch-badge b { font-size: 24px; }
+    .band { height: 80vh; }
+    .gallery-grid { grid-auto-rows: 90px; gap: 10px; }
+    .about-quote { font-size: 21px; padding: 22px; }
+    .reserve-info, .reserve-form { padding: 34px 22px; }
+    .reserve-form { grid-template-columns: minmax(0, 1fr); }
+    .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .foot-grid { grid-template-columns: minmax(0, 1fr); }
+    .mobile-book { display: inline-flex; position: fixed; right: 12px; bottom: 12px; z-index: 55; box-shadow: 0 12px 30px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .4s ease, transform .5s var(--ease); }
+    .mobile-book.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top { right: 14px; bottom: 78px; width: 50px; height: 50px; }
+    .concept-badge { bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv, .wipe img, .hero-word .ch, .hero-content > *, .dish { opacity: 1 !important; transform: none !important; }
+    .wipe::after { display: none; }
+    .curtain { display: none; }
+}
+</style>
+</head>
+
+<body class="lock">
+
+<div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain-word"><span style="animation-delay:0.00s">o</span><span style="animation-delay:0.06s">s</span><span style="animation-delay:0.12s">t</span><span style="animation-delay:0.18s">r</span><span style="animation-delay:0.24s">i</span><span style="animation-delay:0.30s">a</span><span style="animation-delay:0.50s;color:var(--lemon)">.</span></div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+    <div class="header-inner">
+        <a href="#top" class="logo" aria-label="Ostria Restaurant"><b>ostria<span>.</span></b><small>Restaurant</small></a>
+        <nav class="nav" aria-label="Kryesore">
+            <a href="#catch" data-i="nav_catch">Kapja e ditës</a>
+            <a href="#menu" data-i="nav_menu">Menuja</a>
+            <a href="#gallery" data-i="nav_gallery">Galeria</a>
+            <a href="#about" data-i="nav_about">Rreth nesh</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Gjuha / Language">
+            <button type="button" data-lang="sq" aria-pressed="true">SQ</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#reserve" class="btn btn-lemon" data-i="cta_reserve">Rezervo</a>
+    </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+    <div class="hero-media" id="heroMedia"><div class="ph" data-photo="hero"></div></div>
+    <div class="hero-shade"></div>
+
+    <div class="hero-content">
+        <div>
+            <div class="status" id="status"><i></i><span id="statusText">—</span></div>
+            <h1 class="hero-lead" data-i="hero_lead">Peshk i freskët nga varkat e mëngjesit, i gatuar thjesht, me detin përballë.</h1>
+            <div class="hero-actions">
+                <a href="#reserve" class="btn btn-lemon"><span data-i="cta_table">Rezervo një tavolinë</span> <span class="arr">→</span></a>
+                <a href="#menu" class="btn btn-ghost" data-i="cta_menu">Shiko menunë</a>
+            </div>
+        </div>
+        <div class="hero-side">
+            <div class="rating"><b>4.8</b><span><span class="stars">★★★★★</span><br><span data-i="rating">1.240 vlerësime në Google</span></span></div>
+        </div>
+    </div>
+
+    <p class="hero-word" aria-hidden="true"><span class="ch" style="transition-delay:0.00s">o</span><span class="ch" style="transition-delay:0.05s">s</span><span class="ch" style="transition-delay:0.10s">t</span><span class="ch" style="transition-delay:0.15s">r</span><span class="ch" style="transition-delay:0.20s">i</span><span class="ch" style="transition-delay:0.25s">a</span><span class="ch" style="transition-delay:0.45s;color:var(--lemon)">.</span></p>
+</section>
+
+<!-- ================= SHIRITI ================= -->
+
+<!-- ================= KAPJA E DITËS ================= -->
+<section class="catch" id="catch">
+    <div class="wrap catch-grid">
+        <div class="catch-media wipe">
+            <div class="ph" data-photo="catch"></div>
+            <div class="catch-badge"><div><b>07:30</b><span data-i="badge_fresh">nga porti<br>sot</span></div></div>
+        </div>
+        <div class="rv">
+            <span class="label" data-i="catch_label">Kapja e ditës</span>
+            <h2 data-i="catch_title">Çfarë solli deti sot</h2>
+            <p class="intro" data-i="catch_intro">Çdo mëngjes zgjedhim peshkun direkt nga peshkatarët e portit. Ju e zgjidhni, ne e peshojmë dhe e gatuajmë në skarë, në furrë ose në kripë.</p>
+            <ul class="catch-list" id="catchList"></ul>
+            <p class="catch-note" data-i="catch_note">Çmimi për kilogram. Lista ndryshon çdo ditë sipas detit.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PJATAT E SHEFIT ================= -->
+<section class="signature">
+    <div class="sig-head">
+        <div class="rv">
+            <span class="label" data-i="sig_label">Pjatat e shefit</span>
+            <h2 data-i="sig_title">Ato që na kërkoni<br>gjithmonë.</h2>
+        </div>
+        <div class="sig-nav">
+            <button type="button" id="sigPrev" aria-label="←">←</button>
+            <button type="button" id="sigNext" aria-label="→">→</button>
+        </div>
+    </div>
+    <div class="sig-track" id="sigTrack"></div>
+</section>
+
+<!-- ================= MENUJA ================= -->
+<section class="menu" id="menu">
+    <div class="wrap">
+        <div class="rv">
+            <span class="label" data-i="menu_label">Menuja</span>
+            <h2 data-i="menu_title">Nga deti në tavolinë</h2>
+        </div>
+        <div class="menu-layout">
+            <div class="menu-visual" id="menuVisual"><span class="menu-visual-cap" id="menuCap"></span></div>
+            <div>
+                <div class="tabs" role="tablist" id="tabs" aria-label="Kategoritë e menusë"></div>
+                <div id="dishes" role="tabpanel" aria-live="polite"></div>
+                <div class="menu-foot">
+                    <span data-i="menu_foot">Çmimet janë në lekë dhe përfshijnë TVSH-në. Na tregoni për alergji, ju përshtasim pjatën.</span>
+                    <a href="menu/index.html" data-i="menu_qr">Menuja digjitale me QR ↗︎</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= BREZI ================= -->
+<section class="band" aria-label="Ostria Restaurant">
+    <div class="band-media" id="bandMedia"><div class="ph" data-photo="band"></div></div>
+    <blockquote class="rv">
+        <p data-i="band_q">Darka më e mirë<br>është ajo me <span>diellin</span><br>që perëndon.</p>
+        <cite data-i="band_by">Tavolinat në plazh · çdo mbrëmje nga ora 19:00</cite>
+    </blockquote>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section class="gallery" id="gallery">
+    <div class="wrap">
+        <div class="gallery-head rv">
+            <h2 data-i="gallery_title">Ditë të gjata,<br>darka të ngadalta</h2>
+            <a href="https://instagram.com" target="_blank" rel="noopener">@ostria.durres ↗︎</a>
+        </div>
+        <div class="gallery-grid">
+            <div class="ph g1 wipe" data-photo="gal1"></div>
+            <div class="ph g2 wipe" data-photo="gal2"></div>
+            <div class="ph g3 wipe" data-photo="gal3"></div>
+            <div class="ph g4 wipe" data-photo="gal4"></div>
+            <div class="ph g5 wipe" data-photo="gal5"></div>
+            <div class="ph g6 wipe" data-photo="gal6"></div>
+            <div class="ph g7 wipe" data-photo="gal7"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= RRETH NESH ================= -->
+<section class="about" id="about">
+    <div class="wrap about-grid">
+        <div class="about-media wipe">
+            <div class="ph" data-photo="about"></div>
+            <blockquote class="about-quote">
+                <span data-i="about_quote">"Kur peshku është i freskët, kuzhinieri duhet vetëm të mos e prishë."</span>
+                <footer data-i="about_quote_by">— Shefi i kuzhinës</footer>
+            </blockquote>
+        </div>
+        <div class="about-text rv">
+            <span class="label" data-i="about_label">Rreth nesh</span>
+            <h2 data-i="about_title">Një kuzhinë e vogël, një recetë e thjeshtë</h2>
+            <p data-i="about_p1">Ostria lindi në vitin 2009 si një lokal me pesë tavolina në plazh. Sot jemi pak më të mëdhenj, por rregulli ka mbetur i njëjtë: peshk i freskët, vaj ulliri i mirë, kripë deti dhe asgjë që e fsheh shijen.</p>
+            <p data-i="about_p2">Perimet vijnë nga fermat e Sukthit, vera nga kantinat shqiptare, ndërsa ëmbëlsirat i bën çdo mëngjes nëna e shefit.</p>
+            <ul class="numbers">
+                <li><strong data-count="2009">0</strong><span data-i="n1">viti i hapjes</span></li>
+                <li><strong data-count="40">0</strong><span data-i="n2">tavolina buzë detit</span></li>
+                <li><strong data-count="12">0</strong><span data-i="n3">peshkatarë partnerë</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ================= REZERVIMI ================= -->
+<section class="reserve" id="reserve">
+    <div class="wrap reserve-card rv">
+        <div class="reserve-info">
+            <span class="label" data-i="reserve_label">Rezervime</span>
+            <h2 data-i="reserve_title">Ruajmë një tavolinë për ju</h2>
+            <p data-i="reserve_text">Plotësoni formularin dhe kërkesa ju dërgohet direkt në WhatsApp. Ju konfirmojmë brenda pak minutash.</p>
+            <ul class="hours" id="hours"></ul>
+        </div>
+
+        <form class="reserve-form" id="reserveForm" novalidate>
+            <div class="field">
+                <label for="rName" data-i="f_name">Emri</label>
+                <input id="rName" name="name" autocomplete="name">
+            </div>
+            <div class="field">
+                <label for="rGuests" data-i="f_guests">Persona</label>
+                <select id="rGuests" name="guests"></select>
+            </div>
+            <div class="field">
+                <label for="rDate" data-i="f_date">Data</label>
+                <input id="rDate" name="date" type="date">
+            </div>
+            <div class="field">
+                <label for="rTime" data-i="f_time">Ora</label>
+                <select id="rTime" name="time"></select>
+            </div>
+            <div class="field full">
+                <label for="rNote" data-i="f_note">Shënim (opsionale)</label>
+                <textarea id="rNote" name="note" data-i-ph="f_note_ph" placeholder="P.sh. ditëlindje, tavolinë pranë detit, karrige për fëmijë"></textarea>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <button class="btn btn-sea" type="submit"><span data-i="f_submit">Dërgo kërkesën në WhatsApp</span> <span class="arr">→</span></button>
+            <p class="form-note" data-i="f_hint">Për grupe mbi 12 persona, na telefononi direkt.</p>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-foot">
+    <div class="wrap">
+        <div class="foot-grid">
+            <div>
+                <h3 data-i="foot_tag_t">Ostria Restaurant</h3>
+                <p data-i="foot_tag">Peshk & det, në Durrës.</p>
+            </div>
+            <div>
+                <h3 data-i="foot_find">Na gjeni</h3>
+                <p>Rruga Taulantia, Durrës</p>
+                <p><a href="https://maps.google.com/?q=Rruga+Taulantia+Durres" target="_blank" rel="noopener" data-i="foot_map">Hap në Google Maps ↗︎</a></p>
+            </div>
+            <div>
+                <h3 data-i="foot_contact">Kontakt</h3>
+                <p><a href="tel:+355000000000">+355 00 000 0000</a></p>
+                <p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗︎</a></p>
+            </div>
+        </div>
+        <div class="foot-bottom">
+            <span>© <span id="year"></span> Ostria Restaurant</span>
+            <span data-i="foot_demo">Restorant fiktiv · faqe demonstruese · foto nga Unsplash, video nga Mixkit</span>
+        </div>
+    </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Kthehu lart">
+    <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="26"/><circle class="fg" id="toTopRing" cx="28" cy="28" r="26"/></svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<a href="#reserve" class="btn btn-lemon mobile-book" tabindex="-1"><span data-i="cta_reserve">Rezervo</span></a>
+<a class="concept-badge" href="https://ekonixstudio.com/#work"><span data-i="badge">Koncept nga</span> <b>EKONIX ↗︎</b></a>
+
+<script>
+(() => {
+    /* ======== KONFIGURIMI I RESTORANTIT ======== */
+    const WHATSAPP = "355000000000";
+    const TZ = "Europe/Tirane";
+    const OPEN = { from: "12:00", to: "23:30" };
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ======== FOTOT & VIDEOT ========
+       Foto nga Unsplash, video nga Mixkit (falas, edhe për përdorim komercial).
+       Për restorant real: vendos skedarët te "images/" dhe ndrysho adresat këtu. */
+    const U = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+    const PHOTOS = {
+        hero:  "images/hero-poster.jpg",                   // kuadri i parë i videos së hyrjes
+        catch: "images/catch-poster.jpg",                  // kuadri i parë i videos së peshkut
+        band:  U("1740403060407-93b5a8f70b9a", 2000),     // tavolinë buzë detit
+        about: U("1709940683584-a3f589a47e18", 1200),     // tavolinë druri nën çati druri
+        // Pjatat e shefit
+        s1: U("1519708227418-c8fd9a32b7a2", 900), s2: U("1672636402078-4b957a572e4e", 900),
+        s3: U("1569494315581-abddb8d41cfe", 900), s4: U("1571167366136-b57e07761625", 900),
+        s5: U("1761828122856-8703baac8e86", 900),
+        // Menuja (një foto për kategori)
+        m_starters: U("1735183263607-3655df81fe3d", 1100), m_sea: U("1600699899970-b1c9fadd8f9e", 1100),
+        m_land: U("1600175074394-f2f4c500f7ea", 1100), m_sweet: U("1761828122856-8703baac8e86", 1100),
+        m_drinks: U("1690280676473-3af7ac212baf", 1100),
+        // Galeria
+        gal1: U("1661091106749-faa36bb4e284", 1200), gal2: U("1739484151190-e2a73842ca13", 900),
+        gal3: U("1652287736892-1fb7cba43601", 900),  gal4: U("1645378997884-f3d4cd1992fc", 900),
+        gal5: U("1578935149228-66b184c83e69", 900),  gal6: U("1659333373011-d45bb1c8c9c6", 900),
+        gal7: U("1678798947526-49a0c432105c", 1200)
+    };
+    const EXT = document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"') ? ".mp4" : ".webm";
+    const VIDEOS = {
+        // Videot e restorantit (MP4 për shumicën e shfletuesve, WebM si rezervë)
+        hero:  (matchMedia("(max-width: 860px)").matches ? "images/hero-mobile" : "images/hero") + EXT,   // nga kuzhina te pjata
+        catch: "images/catch" + EXT,                                                                       // peshk dhe karkaleca në akull
+        band:  "https://assets.mixkit.co/videos/2168/2168-720.mp4"      // perëndim në plazh
+    };
+
+    function setPhoto(box, key) {
+        let img = box.querySelector("img");
+        if (!img) { img = document.createElement("img"); img.alt = ""; box.prepend(img); }
+        if (key !== "hero") img.loading = "lazy";
+        img.decoding = "async";
+        img.onerror = () => box.classList.add("missing");
+        img.src = PHOTOS[key];
+    }
+    function setVideo(box, key) {
+        const saveData = navigator.connection && navigator.connection.saveData;
+        if (!VIDEOS[key] || REDUCED || saveData) return;
+        const v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+        v.preload = key === "hero" ? "auto" : "none";
+        v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
+        v.addEventListener("error", () => v.remove());
+        v.src = VIDEOS[key];
+        box.querySelector("img") ? box.querySelector("img").after(v) : box.appendChild(v);
+        if (key === "hero") { v.autoplay = true; v.play().catch(() => {}); return; }
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(es => es.forEach(e => {
+                if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+            }), { rootMargin: "200px" }).observe(box);
+        }
+    }
+    document.querySelectorAll("[data-photo]").forEach(b => setPhoto(b, b.dataset.photo));
+    ["hero", "catch", "band"].forEach(k => { const b = document.querySelector(`[data-photo="${k}"]`); if (b) setVideo(b, k); });
+
+    /* ======== PËRKTHIMET [sq, en] ======== */
+    const I = {
+        nav_catch: ["Kapja e ditës", "Today's catch"], nav_menu: ["Menuja", "Menu"], nav_gallery: ["Galeria", "Gallery"], nav_about: ["Rreth nesh", "About"],
+        cta_reserve: ["Rezervo", "Book"], cta_table: ["Rezervo një tavolinë", "Book a table"], cta_menu: ["Shiko menunë", "See the menu"],
+        hero_lead: ["Peshk i freskët nga varkat e mëngjesit, i gatuar thjesht, me detin përballë.", "Fresh fish from the morning boats, cooked simply, with the sea right in front of you."],
+        rating: ["1.240 vlerësime në Google", "1,240 reviews on Google"],
+        badge_fresh: ["nga porti<br>sot", "from the<br>harbour"],
+        catch_label: ["Kapja e ditës", "Today's catch"], catch_title: ["Çfarë solli deti sot", "What the sea brought today"],
+        catch_intro: ["Çdo mëngjes zgjedhim peshkun direkt nga peshkatarët e portit. Ju e zgjidhni, ne e peshojmë dhe e gatuajmë në skarë, në furrë ose në kripë.", "Every morning we pick our fish straight from the harbour fishermen. You choose it, we weigh it and cook it on the grill, in the oven or baked in salt."],
+        catch_note: ["Çmimi për kilogram. Lista ndryshon çdo ditë sipas detit.", "Prices per kilo. The list changes daily, depending on the sea."],
+        sig_label: ["Pjatat e shefit", "Chef's favourites"], sig_title: ["Ato që na kërkoni<br>gjithmonë.", "The ones you<br>always ask for."],
+        menu_label: ["Menuja", "Menu"], menu_title: ["Nga deti në tavolinë", "From the sea to your table"],
+        menu_foot: ["Çmimet janë në lekë dhe përfshijnë TVSH-në. Na tregoni për alergji, ju përshtasim pjatën.", "Prices are in Albanian lek and include VAT. Tell us about allergies and we'll adapt your dish."],
+        menu_qr: ["Menuja digjitale me QR ↗︎", "Digital QR menu ↗︎"],
+        band_q: ["Darka më e mirë<br>është ajo me <span>diellin</span><br>që perëndon.", "The best dinner<br>is the one with<br>the <span>setting sun</span>."],
+        band_by: ["Tavolinat në plazh · çdo mbrëmje nga ora 19:00", "Beach tables · every evening from 7 pm"],
+        gallery_title: ["Ditë të gjata,<br>darka të ngadalta", "Long days,<br>slow dinners"],
+        about_label: ["Rreth nesh", "About us"], about_title: ["Një kuzhinë e vogël, një recetë e thjeshtë", "A small kitchen, a simple recipe"],
+        about_p1: ["Ostria lindi në vitin 2009 si një lokal me pesë tavolina në plazh. Sot jemi pak më të mëdhenj, por rregulli ka mbetur i njëjtë: peshk i freskët, vaj ulliri i mirë, kripë deti dhe asgjë që e fsheh shijen.", "Ostria started in 2009 as a five-table spot on the beach. We're a little bigger now, but the rule hasn't changed: fresh fish, good olive oil, sea salt and nothing that hides the flavour."],
+        about_p2: ["Perimet vijnë nga fermat e Sukthit, vera nga kantinat shqiptare, ndërsa ëmbëlsirat i bën çdo mëngjes nëna e shefit.", "Our vegetables come from farms in Sukth, our wine from Albanian cellars, and the chef's mother bakes the desserts every morning."],
+        about_quote: ["“Kur peshku është i freskët, kuzhinieri duhet vetëm të mos e prishë.”", "“When the fish is fresh, the cook's only job is not to ruin it.”"],
+        about_quote_by: ["— Shefi i kuzhinës", "— Head chef"],
+        n1: ["viti i hapjes", "year we opened"], n2: ["tavolina buzë detit", "tables by the sea"], n3: ["peshkatarë partnerë", "partner fishermen"],
+        reserve_label: ["Rezervime", "Reservations"], reserve_title: ["Ruajmë një tavolinë për ju", "We'll keep a table for you"],
+        reserve_text: ["Plotësoni formularin dhe kërkesa ju dërgohet direkt në WhatsApp. Ju konfirmojmë brenda pak minutash.", "Fill in the form and your request goes straight to our WhatsApp. We'll confirm within a few minutes."],
+        f_name: ["Emri", "Name"], f_guests: ["Persona", "Guests"], f_date: ["Data", "Date"], f_time: ["Ora", "Time"], f_note: ["Shënim (opsionale)", "Note (optional)"],
+        f_note_ph: ["P.sh. ditëlindje, tavolinë pranë detit, karrige për fëmijë", "E.g. birthday, table by the sea, high chair"],
+        f_submit: ["Dërgo kërkesën në WhatsApp", "Send request on WhatsApp"], f_hint: ["Për grupe mbi 12 persona, na telefononi direkt.", "For groups over 12, please call us directly."],
+        foot_tag_t: ["Ostria Restaurant", "Ostria Restaurant"], foot_tag: ["Peshk & det, në Durrës.", "Fish & sea, in Durrës."], foot_find: ["Na gjeni", "Find us"], foot_map: ["Hap në Google Maps ↗︎", "Open in Google Maps ↗︎"],
+        foot_contact: ["Kontakt", "Contact"], foot_demo: ["Restorant fiktiv · faqe demonstruese · foto nga Unsplash, video nga Mixkit", "Fictional restaurant · demo website · photos from Unsplash, videos from Mixkit"],
+        badge: ["Koncept nga", "Concept by"]
+    };
+    const UI = {
+        sq: { open: "Hapur tani · deri në", closed: "Mbyllur tani · hapemi në", days: ["E diel", "E hënë", "E martë", "E mërkurë", "E enjte", "E premte", "E shtunë"],
+              err_name: "Shkruani emrin tuaj.", err_date: "Zgjidhni një datë nga sot e tutje.", person: "person", people: "persona", toTop: "Kthehu lart",
+              msg: d => `Përshëndetje Ostria! Dua të rezervoj një tavolinë.\n\nEmri: ${d.name}\nPersona: ${d.guests}\nData: ${d.date}\nOra: ${d.time}${d.note ? `\nShënim: ${d.note}` : ""}` },
+        en: { open: "Open now · until", closed: "Closed now · we open at", days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              err_name: "Please enter your name.", err_date: "Please choose a date from today onward.", person: "guest", people: "guests", toTop: "Back to top",
+              msg: d => `Hello Ostria! I'd like to book a table.\n\nName: ${d.name}\nGuests: ${d.guests}\nDate: ${d.date}\nTime: ${d.time}${d.note ? `\nNote: ${d.note}` : ""}` }
+    };
+
+    /* ======== MENUJA (çmimet në lekë) ======== */
+    const MENU = [
+        { id: "starters", sq: "Para-gjella", en: "Starters", items: [
+            { sq: "Midhje me verë të bardhë", en: "Mussels in white wine", dsq: "Midhje nga Butrinti, hudhër, majdanoz, bukë e pjekur.", den: "Butrint mussels, garlic, parsley, toasted bread.", p: 950 },
+            { sq: "Karpaço levreku", en: "Sea bass carpaccio", dsq: "Feta të holla, limon, kaperi, vaj ulliri nga Vlora.", den: "Thin slices, lemon, capers, Vlora olive oil.", p: 1200 },
+            { sq: "Sallatë fshati", en: "Village salad", dsq: "Domate, kastravec, qepë e kuqe, djathë i bardhë, ullinj.", den: "Tomato, cucumber, red onion, white cheese, olives.", p: 600, tag: "v" },
+            { sq: "Kallamarë të skuqur", en: "Fried calamari", dsq: "Me salcë kosi me hudhër dhe limon.", den: "With garlic yoghurt sauce and lemon.", p: 1100 }
+        ]},
+        { id: "sea", sq: "Peshk & fruta deti", en: "Fish & seafood", items: [
+            { sq: "Levrek në skarë", en: "Grilled sea bass", dsq: "I plotë, me perime të pjekura dhe salcë limoni.", den: "Whole, with roasted vegetables and lemon dressing.", p: 1800 },
+            { sq: "Oktapod në skarë", en: "Grilled octopus", dsq: "Pure patatesh, kaperi, piper i kuq i pjekur.", den: "Potato purée, capers, roasted red pepper.", p: 2200 },
+            { sq: "Rizoto me fruta deti", en: "Seafood risotto", dsq: "Karkaleca, midhje, kallamar, lëng peshku i shtëpisë.", den: "Prawns, mussels, squid, house fish stock.", p: 1600 },
+            { sq: "Karkaleca në tavë", en: "Baked prawns", dsq: "Domate, djathë feta, piper djegës, në tavë balte.", den: "Tomato, feta, chilli, baked in a clay dish.", p: 1700, tag: "hot" },
+            { sq: "Koce në kripë", en: "Sea bream in salt crust", dsq: "Pjekur në kore kripe deti, për 2 persona.", den: "Baked in a sea-salt crust, for two.", p: 3400 }
+        ]},
+        { id: "land", sq: "Nga toka", en: "From the land", items: [
+            { sq: "Tavë kosi", en: "Tavë kosi", dsq: "Qengj i pjekur me kos dhe oriz, receta e Elbasanit.", den: "Baked lamb with yoghurt and rice, an Elbasan classic.", p: 1300 },
+            { sq: "Fërgesë", en: "Fërgesë", dsq: "Speca, domate dhe gjizë, me bukë misri.", den: "Peppers, tomato and curd cheese, with cornbread.", p: 800, tag: "v" },
+            { sq: "Biftek viçi", en: "Beef steak", dsq: "Me patate të pjekura dhe salcë me piper të zi.", den: "With roast potatoes and black pepper sauce.", p: 2400 }
+        ]},
+        { id: "sweet", sq: "Ëmbëlsira", en: "Desserts", items: [
+            { sq: "Trileçe", en: "Trileçe", dsq: "Kek me tre lloje qumështi dhe karamel.", den: "Three-milk cake with caramel.", p: 450, tag: "v" },
+            { sq: "Bakllava e shtëpisë", en: "House baklava", dsq: "Arra, mjaltë mali, gjethe të holla.", den: "Walnuts, mountain honey, thin pastry.", p: 400, tag: "v" },
+            { sq: "Sorbe limoni", en: "Lemon sorbet", dsq: "Me pak raki rrushi, sipas dëshirës.", den: "With a splash of grape raki, if you like.", p: 350, tag: "v" }
+        ]},
+        { id: "drinks", sq: "Pije", en: "Drinks", items: [
+            { sq: "Shesh i bardhë", en: "Shesh i bardhë", dsq: "Verë e bardhë shqiptare, gotë.", den: "Albanian white wine, by the glass.", p: 400 },
+            { sq: "Kallmet", en: "Kallmet", dsq: "Verë e kuqe nga Zadrima, gotë.", den: "Red wine from Zadrima, by the glass.", p: 450 },
+            { sq: "Raki rrushi", en: "Grape raki", dsq: "E shtëpisë, gotë e vogël.", den: "House-made, small glass.", p: 250 },
+            { sq: "Limonadë me nenexhik", en: "Mint lemonade", dsq: "E freskët, pa sheqer të shtuar.", den: "Fresh, no added sugar.", p: 300, tag: "v" }
+        ]}
+    ];
+    const CATCH = [
+        { sq: "Levrek deti", en: "Wild sea bass", p: 4200 },
+        { sq: "Koce", en: "Gilt-head bream", p: 3800 },
+        { sq: "Barbun", en: "Red mullet", p: 3200 },
+        { sq: "Karkaleca të mëdhenj", en: "King prawns", p: 5500 }
+    ];
+    const SIGNATURE = [
+        { ph: "s1", sq: "Levrek në skarë", en: "Grilled sea bass", dsq: "Me perime të pjekura dhe limon.", den: "With roasted vegetables and lemon.", p: 1800, tag: ["Më e porositura", "Most ordered"] },
+        { ph: "s2", sq: "Linguine me fruta deti", en: "Seafood linguine", dsq: "Guaska, karkaleca, domate qershi.", den: "Clams, prawns, cherry tomatoes.", p: 1500 },
+        { ph: "s3", sq: "Karkaleca në tavë", en: "Baked prawns", dsq: "Domate, feta, piper djegës.", den: "Tomato, feta, chilli.", p: 1700 },
+        { ph: "s4", sq: "Supë peshku e shtëpisë", en: "House fish soup", dsq: "Receta e gjyshes së shefit.", den: "The chef's grandmother's recipe.", p: 900 },
+        { ph: "s5", sq: "Bakllava e shtëpisë", en: "House baklava", dsq: "Arra dhe mjaltë mali.", den: "Walnuts and mountain honey.", p: 400 }
+    ];
+    const TAGS = { v: { sq: "vegjetarian", en: "vegetarian" }, hot: { sq: "pikante", en: "spicy" } };
+
+    /* ======== GJUHA ======== */
+    let lang = "sq";
+    const li = () => (lang === "en" ? 1 : 0);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const price = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : " ") + " L";
+
+    function applyLang(next) {
+        lang = next === "en" ? "en" : "sq";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i]").forEach(el => { const v = I[el.dataset.i]; if (v) el.innerHTML = v[li()]; });
+        document.querySelectorAll("[data-i-ph]").forEach(el => { const v = I[el.dataset.iPh]; if (v) el.placeholder = v[li()]; });
+        document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+        document.getElementById("toTop").setAttribute("aria-label", UI[lang].toTop);
+        try { localStorage.setItem("ostria-lang", lang); } catch (e) {}
+        renderCatch(); renderSig(); renderTabs(); renderDishes(); renderHours(); renderStatus(); renderGuests();
+        document.getElementById("formError").textContent = "";
+    }
+    document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+    /* ======== SHIRITI ======== */
+
+    /* ======== KAPJA E DITËS ======== */
+    function renderCatch() {
+        document.getElementById("catchList").innerHTML = CATCH.map(f =>
+            `<li><strong>${esc(f[lang])}</strong><span>${price(f.p)} / kg</span></li>`).join("");
+    }
+
+    /* ======== PJATAT E SHEFIT ======== */
+    const sigTrack = document.getElementById("sigTrack");
+    function renderSig() {
+        sigTrack.innerHTML = SIGNATURE.map(s => `
+            <article class="sig">
+                <div class="sig-media"><div class="ph" data-photo="${s.ph}"></div>${s.tag ? `<span class="sig-tag">${esc(s.tag[li()])}</span>` : ""}<span class="sig-price">${price(s.p)}</span></div>
+                <h3>${esc(s[lang])}</h3>
+                <p>${esc(lang === "en" ? s.den : s.dsq)}</p>
+            </article>`).join("");
+        sigTrack.querySelectorAll("[data-photo]").forEach(b => setPhoto(b, b.dataset.photo));
+        updateSig();
+    }
+    const sigStep = () => { const c = sigTrack.querySelector(".sig"); return c ? c.getBoundingClientRect().width + 24 : 400; };
+    document.getElementById("sigPrev").addEventListener("click", () => sigTrack.scrollBy({ left: -sigStep(), behavior: "smooth" }));
+    document.getElementById("sigNext").addEventListener("click", () => sigTrack.scrollBy({ left: sigStep(), behavior: "smooth" }));
+    function updateSig() {
+        const max = sigTrack.scrollWidth - sigTrack.clientWidth;
+        document.getElementById("sigPrev").disabled = sigTrack.scrollLeft < 4;
+        document.getElementById("sigNext").disabled = sigTrack.scrollLeft > max - 4;
+    }
+    sigTrack.addEventListener("scroll", updateSig, { passive: true });
+    addEventListener("resize", updateSig);
+
+    /* ======== MENUJA ======== */
+    let activeCat = MENU[1].id;
+    const visual = document.getElementById("menuVisual");
+    MENU.forEach(c => {
+        const ph = document.createElement("div");
+        ph.className = "ph"; ph.dataset.cat = c.id;
+        visual.prepend(ph);
+        setPhoto(ph, "m_" + c.id);
+    });
+    function renderTabs() {
+        const tabs = document.getElementById("tabs");
+        tabs.innerHTML = MENU.map(c =>
+            `<button type="button" role="tab" aria-selected="${c.id === activeCat}" data-cat="${c.id}">${esc(c[lang])}</button>`).join("");
+        tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+            activeCat = b.dataset.cat; renderTabs(); renderDishes();
+            tabs.querySelector(`[data-cat="${activeCat}"]`).focus();
+        }));
+    }
+    function renderDishes() {
+        const cat = MENU.find(c => c.id === activeCat);
+        visual.querySelectorAll(".ph").forEach(p => p.classList.toggle("on", p.dataset.cat === activeCat));
+        document.getElementById("menuCap").textContent = cat[lang];
+        document.getElementById("dishes").innerHTML = cat.items.map((d, i) => `
+            <article class="dish" style="animation-delay:${i * 70}ms">
+                <div class="dish-top">
+                    <h3>${esc(d[lang])}${d.tag ? `<span class="tag">${TAGS[d.tag][lang]}</span>` : ""}</h3>
+                    <span class="dish-dots"></span>
+                    <span class="dish-price">${price(d.p)}</span>
+                </div>
+                <p>${esc(lang === "en" ? d.den : d.dsq)}</p>
+            </article>`).join("");
+    }
+
+    /* ======== ORARI & STATUSI ======== */
+    function nowInTirana() {
+        const parts = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+        const get = type => parts.find(p => p.type === type)?.value;
+        return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")), minutes: (+get("hour") % 24) * 60 + (+get("minute")) };
+    }
+    const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+    function renderStatus() {
+        const { minutes } = nowInTirana();
+        const isOpen = minutes >= toMin(OPEN.from) && minutes < toMin(OPEN.to);
+        document.getElementById("status").classList.toggle("open", isOpen);
+        document.getElementById("statusText").textContent = isOpen ? `${UI[lang].open} ${OPEN.to}` : `${UI[lang].closed} ${OPEN.from}`;
+    }
+    function renderHours() {
+        const { day } = nowInTirana();
+        document.getElementById("hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d =>
+            `<li class="${d === day ? "today" : ""}"><span>${UI[lang].days[d]}</span><span>${OPEN.from} – ${OPEN.to}</span></li>`).join("");
+    }
+
+    /* ======== FORMULARI I REZERVIMIT ======== */
+    const form = document.getElementById("reserveForm");
+    const dateInput = document.getElementById("rDate"), timeSelect = document.getElementById("rTime"), guestSelect = document.getElementById("rGuests");
+    const todayISO = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
+    dateInput.min = todayISO();
+    dateInput.value = todayISO();
+    function renderGuests() {
+        const current = guestSelect.value || "2";
+        guestSelect.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
+            .map(n => `<option value="${n}">${n} ${n === 1 ? UI[lang].person : UI[lang].people}</option>`).join("");
+        guestSelect.value = current;
+    }
+    function renderTimes() {
+        const slots = [];
+        for (let m = toMin(OPEN.from); m <= toMin(OPEN.to) - 60; m += 30) slots.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+        const { minutes } = nowInTirana();
+        const isToday = dateInput.value === todayISO();
+        const available = slots.filter(s => !isToday || toMin(s) > minutes + 30);
+        const list = available.length ? available : slots;
+        const prev = timeSelect.value;
+        timeSelect.innerHTML = list.map(s => `<option>${s}</option>`).join("");
+        if (list.includes(prev)) timeSelect.value = prev; else if (list.includes("20:00")) timeSelect.value = "20:00";
+    }
+    dateInput.addEventListener("change", renderTimes);
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+        const err = document.getElementById("formError");
+        const data = Object.fromEntries(new FormData(form));
+        data.name = (data.name || "").trim(); data.note = (data.note || "").trim();
+        if (!data.name) { err.textContent = UI[lang].err_name; document.getElementById("rName").focus(); return; }
+        if (!data.date || data.date < todayISO()) { err.textContent = UI[lang].err_date; dateInput.focus(); return; }
+        err.textContent = "";
+        const [y, m, d] = data.date.split("-");
+        data.date = `${d}.${m}.${y}`;
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(UI[lang].msg(data))}`, "_blank", "noopener");
+    });
+
+    /* ======== SHFAQJA GJATË SCROLL ======== */
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -50px 0px" }) : null;
+    document.querySelectorAll(".rv, .wipe").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+    const cio = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target, end = +el.dataset.count, start = end > 1000 ? end - 40 : 0, t0 = performance.now(), dur = REDUCED ? 0 : 1600;
+        (function tick(t) {
+            const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+            el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+        cio.unobserve(el);
+    }), { threshold: .6 }) : null;
+    document.querySelectorAll("[data-count]").forEach(c => cio ? cio.observe(c) : (c.textContent = c.dataset.count));
+
+    /* ======== HEADER, PARALAKS, BUTONAT ======== */
+    const header = document.getElementById("header");
+    const heroMedia = document.getElementById("heroMedia"), bandMedia = document.getElementById("bandMedia");
+    const toTop = document.getElementById("toTop"), ring = document.getElementById("toTopRing"), mobileBook = document.querySelector(".mobile-book");
+    let lastY = 0, ticking = false;
+    function onScroll() {
+        const y = scrollY, hero = document.getElementById("hero").offsetHeight;
+        header.classList.toggle("solid", y > 60);
+        header.classList.toggle("hide", y > lastY && y > hero);
+        lastY = y;
+        toTop.classList.toggle("show", y > innerHeight * .8);
+        ring.style.strokeDashoffset = 163.4 * (1 - Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+        mobileBook.classList.toggle("show", y > hero);
+        if (!REDUCED) {
+            if (y < innerHeight * 1.2 && innerWidth > 860) heroMedia.style.transform = `translateY(${y * .3}px)`;
+            const r = bandMedia.parentElement.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) bandMedia.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -.15}px)`;
+        }
+        ticking = false;
+    }
+    addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); document.querySelector(".logo").focus({ preventScroll: true }); });
+
+    /* ======== FILLIMI ======== */
+    document.getElementById("year").textContent = new Date().getFullYear();
+    let saved = null;
+    try { saved = localStorage.getItem("ostria-lang"); } catch (e) {}
+    renderTimes();
+    applyLang(saved === "en" ? "en" : "sq");
+    setInterval(renderStatus, 60000);
+    onScroll();
+
+    const curtain = document.getElementById("curtain");
+    let seen = false;
+    try { seen = sessionStorage.getItem("ostria-intro") === "1"; sessionStorage.setItem("ostria-intro", "1"); } catch (e) {}
+    const start = () => { document.body.classList.remove("lock"); document.getElementById("hero").classList.add("go"); };
+    if (REDUCED || seen) { curtain.remove(); start(); }
+    else {
+        setTimeout(() => { curtain.classList.add("up"); start(); }, 1300);
+        curtain.addEventListener("transitionend", () => curtain.remove(), { once: true });
+    }
+})();
+</script>
+</body>
+</html>

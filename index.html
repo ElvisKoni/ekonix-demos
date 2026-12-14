@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKONIX website concepts</title>
+<meta name="description" content="Five website concepts by EKONIX Digital Studio for fictional Albanian businesses: a dental clinic, a boutique hotel, a seafood restaurant with a QR menu, a real estate agency and a village products shop.">
+<style>
+  :root { --ink: #08090d; --muted: #5d6070; --line: #e4e5ec; --violet: #6f5bea; --violet-soft: #f0edff; --bg: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 72px 24px 64px; }
+  header p { color: var(--muted); max-width: 60ch; margin: 12px 0 0; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  h1 a { color: inherit; text-decoration: none; border-bottom: 3px solid var(--violet); }
+  ol { list-style: none; padding: 0; margin: 48px 0 0; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; }
+  .kind { color: var(--muted); font-size: .95rem; margin: 2px 0 10px; }
+  .what { margin: 0; max-width: 58ch; }
+  .open { grid-row: 1 / span 3; grid-column: 2; align-self: center; display: inline-flex; flex-direction: column; gap: 8px; }
+  .open a { display: inline-block; text-align: center; white-space: nowrap; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; }
+  .open a.main { background: var(--ink); color: #fff; }
+  .open a.extra { background: var(--violet-soft); color: var(--violet); }
+  .open a:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+  footer { color: var(--muted); font-size: .9rem; margin-top: 40px; }
+  footer a { color: var(--violet); }
+  @media (max-width: 620px) {
+    main { padding-top: 48px; }
+    li { grid-template-columns: 1fr; }
+    .open { grid-row: auto; grid-column: 1; flex-direction: row; flex-wrap: wrap; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Website concepts by <a href="https://ekonixstudio.com/">EKONIX</a></h1>
+    <p>Five sites designed and built for fictional Albanian businesses, each one showing what a real client in that trade would need on day one. Every business, name and contact detail is invented.</p>
+  </header>
+
+  <ol>
+    <li>
+      <h2>Lumé Dental</h2>
+      <p class="kind">Dental clinic, Tirana</p>
+      <p class="what">A treatment cost calculator, before-and-after comparisons, the dentists' profiles and online booking by day and time, in Albanian, English and Italian.</p>
+      <div class="open"><a class="main" href="lume-dental/">Open demo</a></div>
+    </li>
+    <li>
+      <h2>Mare Alto</h2>
+      <p class="kind">Boutique hotel, Dhërmi</p>
+      <p class="what">A 12-room hotel on the Riviera: video opening, rooms chosen by their view, and direct booking with the price for your dates.</p>
+      <div class="open"><a class="main" href="mare-alto/">Open demo</a></div>
+    </li>
+    <li>
+      <h2>Ostria</h2>
+      <p class="kind">Seafood restaurant, Durrës</p>
+      <p class="what">The day's catch, table reservations, and a QR menu for the tables in four languages, with allergen filters and the Wi-Fi password one tap away.</p>
+      <div class="open"><a class="main" href="ostria/">Open demo</a><a class="extra" href="ostria/menu/">QR menu</a></div>
+    </li>
+    <li>
+      <h2>Prime Albania</h2>
+      <p class="kind">Real estate agency, Tirana, Durrës, Vlorë and Sarandë</p>
+      <p class="what">Property search with filters across four cities, a featured listing, a valuation request and viewings booked over WhatsApp.</p>
+      <div class="open"><a class="main" href="prime-albania/">Open demo</a></div>
+    </li>
+    <li>
+      <h2>Terra Alba</h2>
+      <p class="kind">Online shop for village products</p>
+      <p class="what">Olive oil, mountain honey, tea and raki from named farmers and villages, with a seasonal selection, a gift box, a cart and cash on delivery.</p>
+      <div class="open"><a class="main" href="terra-alba/">Open demo</a></div>
+    </li>
+  </ol>
+
+  <footer>
+    Built by Elvis Koni at <a href="https://ekonixstudio.com/">EKONIX Digital Studio</a>. Photos from Unsplash, videos from Mixkit.
+  </footer>
+</main>
+</body>
+</html>
